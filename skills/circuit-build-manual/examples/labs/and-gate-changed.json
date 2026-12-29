@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "and-gate-changed",
+  "revision": 1,
+  "title": "AND gate",
+  "mode": "build",
+  "board": {"id": "T01", "revision": 2},
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "X1", "part": "P56", "revision": 1, "holes": ["G-8"], "dir": "right", "nets": ["A", "B", "MID", "MID", "MID", "OUT", "GND",null, "GND", "GND",null, "GND", "GND", "VCC"], "step": "supply"},
+    {"id": "C1", "part": "P04", "revision": 2, "holes": ["C-8", "B-8"], "nets": ["VCC", "GND"], "step": "supply"},
+    {"id": "R1", "part": "P12", "revision": 1, "holes": ["F-7", "F-3"], "nets": ["A", "GND"], "step": "resistors"},
+    {"id": "R2", "part": "P12", "revision": 1, "holes": ["H-8", "H-4"], "nets": ["B", "GND"], "step": "resistors"},
+    {"id": "R3", "part": "P01", "revision": 2, "holes": ["I-13", "I-17"], "nets": ["OUT", "LED"], "step": "resistors"},
+    {"id": "SW1", "part": "P55", "revision": 1, "holes": ["J-5"], "dir": "down", "state": ["on", "on"], "nets": ["VCC", "VCC", "B", "A"], "step": "switches"},
+    {"id": "LED1", "part": "P06", "revision": 2, "holes": ["G-17", "F-17"], "nets": ["LED", "GND"], "step": "led"},
+    {"id": "U1", "part": "P54", "revision": 1, "into": "X1", "step": "insert"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "MID", "paths": [["G-11", "G-10"], ["G-12", "G-11"]], "step": "route", "color": "#007d80"},
+    {"id": "path1", "net": "GND", "paths": [["F-3", "C-3"], ["H-4", "F-4", "F-3"], ["B-8", "B-4", "C-4", "C-3"], ["D-9", "B-9", "B-8"], ["D-10", "D-9"], ["D-12", "C-12", "C-9"], ["D-13", "D-12"], ["G-14", "E-14", "E-13", "D-13"], ["F-17", "F-14"]], "step": "route", "color": "#977622"},
+    {"id": "path2", "net": "VCC", "paths": [["C-8", "C-5"], ["D-8", "C-8"], ["J-5", "C-5"], ["K-5", "J-5"]], "step": "route", "color": "#b84036"},
+    {"id": "path3", "net": "A", "paths": [["F-7", "G-7", "G-8"], ["J-8", "I-8", "I-7", "G-7"]], "step": "route", "color": "#354963"},
+    {"id": "path4", "net": "B", "paths": [["H-8", "H-9", "G-9"], ["K-8", "K-9", "H-9"]], "step": "route", "color": "#873c83"},
+    {"id": "path5", "net": "OUT", "paths": [["I-13", "G-13"]], "step": "route", "color": "#2f6f4e"},
+    {"id": "path6", "net": "LED", "paths": [["G-17", "I-17"]], "step": "route", "color": "#bd7a23"}
+  ],
+  "solder": {"joints": "join"},
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "AND gate", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Terminal, socket and capacitor", "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Fit the 14-pin socket with pin 1 at {X1.1} and pin 14 at {X1.14}. Leave the chip out. Fit the 100 nF capacitor (104) at {C1.1} and {C1.2}, either way."},
+    {"id": "resistors", "phase": "place", "title": "Resistors", "say": "Fit R1, 10 kΩ (brown-black-orange), at {R1.1} and {R1.2}. Fit R2, 10 kΩ (brown-black-orange), at {R2.1} and {R2.2}. Fit R3, 1 kΩ (brown-black-red), at {R3.1} and {R3.2}."},
+    {"id": "switches", "phase": "place", "title": "DIP switch", "say": "Fit SW1 with switch 1 at {SW1.1} and {SW1.4}, and switch 2 at {SW1.2} and {SW1.3}. Slide both switches to ON."},
+    {"id": "led", "phase": "place", "title": "Red LED", "say": "Put the long leg at {LED1.1} and the flat edge at {LED1.2}."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power and the chip out, check each path for continuity. Then check every pair in the solder bridge table on the lab page. Then apply 5 V DC and read the voltage from {X1.7} to {X1.14}, the supply pins of the chip. It should be 5 V. Then disconnect power."},
+    {"id": "insert", "phase": "finish", "title": "Insert the 74HC00", "say": "Touch a grounded metal object first. With power disconnected, line up the pin 1 mark with {X1.1} and press the chip in evenly. Then apply 5 V DC."}
+  ]
+}

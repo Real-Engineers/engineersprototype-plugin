@@ -1,0 +1,42 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "description": "555 flasher with a pause button",
+  "aliases": [
+    "hold to pause flasher",
+    "555 reset pin flasher",
+    "pausable LED flasher"
+  ],
+  "difficulty": "beginner",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "reference": "SLFS022K, sections 5.3, 5.5 and 6.4 (Table 6-1 function table), Figure 5-4, astable operation (6.3.2) and supply bypass guidance (7.3)",
+  "patterns": [
+    { "id": "W01", "revision": 1 },
+    { "id": "W02", "revision": 1 },
+    { "id": "W03", "revision": 1 }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "At nominal values the red LED is lit for 0.333 s and dark for 0.326 s, about 1.52 Hz. Component tolerances change the rate. Holding SW1 pulls RESET low: the LED is dark until release, then lights again after about 0.35 s or less at nominal values, and up to about 1 s at the data sheet limits. With SW1 up at power-on and C1 discharged, the first flash lasts about 0.53 s.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": ["draft design", "source comparison", "nominal design calculation"],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Build it and confirm it flashes, pauses dark while SW1 is held and resumes on release.",
+      "Measure the flash rate and check that power-on with the button held stays dark.",
+      "Measure the board drill and clearances, check the terminal and socket, dry-fit the switch and the formed capacitor.",
+      "Review the supply capacitor's ground return, about 20 mm of bare wire to socket pin 1.",
+      "Confirm with a meter that the pre-power resistance reading on a good board climbs past 200 kΩ.",
+      "Obtain an independent pin-by-pin circuit and manual review before release."
+    ]
+  }
+}

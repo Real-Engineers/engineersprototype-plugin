@@ -1,0 +1,37 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "modules",
+  "description": "Uno button counter with LCD",
+  "aliases": [
+    "Uno button counter with LCD",
+    "I2C counter"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+  "patterns": [],
+  "supply": {
+    "volts": 5,
+    "kind": "USB only"
+  },
+  "expected": "With firmware, left increments the count and right resets it. A4 carries SDA and A5 carries SCL.",
+  "firmware": {
+    "available": false,
+    "requirements": "D2 increment and D3 reset use internal pull-ups and debounce. Use a 16 × 2 I2C library and the measured address."
+  },
+  "review": {
+    "preparedBy": "Codex",
+    "date": "2026-12-20",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use.",
+      "Assembly only. Firmware is not included. D2 increment and D3 reset use internal pull-ups and debounce. Use a 16 × 2 I2C library and the measured address."
+    ]
+  }
+}

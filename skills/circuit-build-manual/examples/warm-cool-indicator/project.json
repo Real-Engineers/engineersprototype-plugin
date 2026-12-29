@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "solder": {
+    "joints": "joints",
+    "bridges": "bridges"
+  },
+  "id": "B17",
+  "title": "Warm and cool indicator",
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Fine flat screwdriver for the trimpot",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder, bare tinned wire, a short insulated wire and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P12",
+      "revision": 1,
+      "step": "resistors",
+      "holes": [
+        "K-19",
+        "K-15"
+      ],
+      "nets": [
+        "RAIL",
+        "SENSE"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P01",
+      "revision": 2,
+      "step": "resistors",
+      "holes": [
+        "C-7",
+        "G-7"
+      ],
+      "nets": [
+        "RAIL",
+        "L1"
+      ]
+    },
+    {
+      "id": "R3",
+      "part": "P01",
+      "revision": 2,
+      "step": "resistors",
+      "holes": [
+        "E-17",
+        "I-17"
+      ],
+      "nets": [
+        "RAIL",
+        "L2"
+      ]
+    },
+    {
+      "id": "D1",
+      "part": "P58",
+      "revision": 1,
+      "step": "guard",
+      "holes": [
+        "I-5",
+        "E-5"
+      ],
+      "nets": [
+        "VCC",
+        "RAIL"
+      ]
+    },
+    {
+      "id": "X1",
+      "part": "P08",
+      "revision": 2,
+      "step": "socket",
+      "holes": [
+        "F-9"
+      ],
+      "nets": [
+        "HOT",
+        "REF",
+        "SENSE",
+        "GND",
+        "REF",
+        "SENSE",
+        "COOL",
+        "RAIL"
+      ],
+      "dir": "down"
+    },
+    {
+      "id": "C1",
+      "part": "P04",
+      "revision": 2,
+      "step": "capacitor",
+      "holes": [
+        "D-12",
+        "D-13"
+      ],
+      "nets": [
+        "RAIL",
+        "GND"
+      ]
+    },
+    {
+      "id": "TH1",
+      "part": "P61",
+      "revision": 1,
+      "step": "thermistor",
+      "holes": [
+        "J-6",
+        "J-5"
+      ],
+      "nets": [
+        "SENSE",
+        "GND"
+      ]
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "step": "lamps",
+      "holes": [
+        "D-9",
+        "D-10"
+      ],
+      "nets": [
+        "L1",
+        "HOT"
+      ]
+    },
+    {
+      "id": "LED2",
+      "part": "P13",
+      "revision": 1,
+      "step": "lamps",
+      "holes": [
+        "H-15",
+        "G-15"
+      ],
+      "nets": [
+        "L2",
+        "COOL"
+      ]
+    },
+    {
+      "id": "RV1",
+      "part": "P34",
+      "revision": 1,
+      "step": "trimpot",
+      "holes": [
+        "M-11",
+        "M-12",
+        "M-13"
+      ],
+      "nets": [
+        "GND",
+        "REF",
+        "RAIL"
+      ]
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "U1",
+      "part": "P63",
+      "revision": 1,
+      "step": "insert",
+      "into": "X1"
+    }
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "step": "wire",
+      "net": "SENSE",
+      "path": [
+        "K-7",
+        "K-14"
+      ],
+      "color": "#007d80"
+    }
+  ],
+  "bridges": [
+    [
+      "K-14",
+      "K-15"
+    ]
+  ],
+  "rails": [
+    {
+      "id": "zero",
+      "net": "GND",
+      "step": "power",
+      "color": "#34465c",
+      "paths": [
+        [
+          "C-3",
+          "N-3",
+          "N-11",
+          "M-11"
+        ],
+        [
+          "I-9",
+          "N-9"
+        ],
+        [
+          "J-3",
+          "J-5"
+        ],
+        [
+          "C-3",
+          "B-3",
+          "B-13",
+          "D-13"
+        ]
+      ]
+    },
+    {
+      "id": "input",
+      "net": "VCC",
+      "step": "power",
+      "color": "#c43f36",
+      "paths": [
+        [
+          "C-5",
+          "C-4",
+          "I-4",
+          "I-5"
+        ]
+      ]
+    },
+    {
+      "id": "guarded",
+      "net": "RAIL",
+      "step": "power",
+      "color": "#007d80",
+      "paths": [
+        [
+          "E-5",
+          "E-6",
+          "C-6",
+          "C-12",
+          "F-12"
+        ],
+        [
+          "E-12",
+          "E-19",
+          "M-19",
+          "M-13"
+        ]
+      ]
+    },
+    {
+      "id": "senseLeft",
+      "net": "SENSE",
+      "step": "inputs",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "H-9",
+          "H-7",
+          "K-7"
+        ],
+        [
+          "J-7",
+          "J-6"
+        ]
+      ]
+    },
+    {
+      "id": "senseRight",
+      "net": "SENSE",
+      "step": "inputs",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "H-12",
+          "H-14",
+          "K-14"
+        ]
+      ]
+    },
+    {
+      "id": "reference",
+      "net": "REF",
+      "step": "inputs",
+      "color": "#176e87",
+      "paths": [
+        [
+          "G-9",
+          "G-11",
+          "I-11",
+          "I-12",
+          "M-12"
+        ]
+      ]
+    },
+    {
+      "id": "hotLamp",
+      "net": "L1",
+      "step": "outputs",
+      "color": "#5b7a1f",
+      "paths": [
+        [
+          "G-7",
+          "E-7",
+          "E-9",
+          "D-9"
+        ]
+      ]
+    },
+    {
+      "id": "hot",
+      "net": "HOT",
+      "step": "outputs",
+      "color": "#007d80",
+      "paths": [
+        [
+          "F-9",
+          "F-10",
+          "D-10"
+        ]
+      ]
+    },
+    {
+      "id": "cool",
+      "net": "COOL",
+      "step": "outputs",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "G-12",
+          "G-15"
+        ]
+      ]
+    },
+    {
+      "id": "coolLamp",
+      "net": "L2",
+      "step": "outputs",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "H-15",
+          "H-17",
+          "I-17"
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Warm and cool indicator",
+      "say": "A green lamp shows cool and a red lamp shows warm. Pinch the thermistor between two fingers and the lamps swap. A trimpot sets the temperature where they change over.\nDraft for review. Not bench tested. Use only a regulated 5 V DC supply that is isolated from mains, because you touch the thermistor. D1 is there to block a reversed supply. It does not protect a chip fitted backwards. Use it in a room between about 20 and 30 °C. It is a demonstration, not a safety alarm or a thermometer."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect power. Use isolated pads, 20 columns by 14 rows, with the long edge facing you. Rows run A to N from the far edge. Columns run 1 to 20 from the left. F-5 means row F, column 5. Hole names stay the same when you turn the board over."
+    },
+    {
+      "id": "wire",
+      "phase": "place",
+      "title": "Lay the insulated wire",
+      "say": "Cut W1 as shown below. Strip 4 mm at each end, bend the ends down and push them into K-7 and K-14. Lay the insulated part flat on top. It joins the two halves of the thermistor signal."
+    },
+    {
+      "id": "guard",
+      "phase": "place",
+      "title": "Fit the protection diode",
+      "say": "Read the marking on the glass: D1 is BAT85S. Hold each lead beside the glass while you bend it. Put the plain end at {D1.1} and the black band end at {D1.2}."
+    },
+    {
+      "id": "resistors",
+      "phase": "place",
+      "title": "Fit three resistors",
+      "say": "Put 10 kΩ R1 (brown, black, orange) at {R1.1} and {R1.2}. Put 1 kΩ R2 (brown, black, red) at {R2.1} and {R2.2}. Put 1 kΩ R3 at {R3.1} and {R3.2}."
+    },
+    {
+      "id": "socket",
+      "phase": "place",
+      "title": "Fit the eight-pin socket",
+      "say": "Place X1 with its notch toward row A and pin 1 at {X1.1}. Pin 8 goes at {X1.8}. Leave the chip out until the checks are done."
+    },
+    {
+      "id": "capacitor",
+      "phase": "place",
+      "title": "Fit the supply capacitor",
+      "say": "Put the 100 nF ceramic C1 (104) at {C1.1} and {C1.2}, either way round."
+    },
+    {
+      "id": "thermistor",
+      "phase": "place",
+      "title": "Fit the thermistor",
+      "say": "TH1 is the grey bead with a blue dot. It fits either way round, at {TH1.1} and {TH1.2}. Leave about 5 mm of lead between the bead and the board so you can pinch it. Keep the bare leads dry."
+    },
+    {
+      "id": "lamps",
+      "phase": "place",
+      "title": "Fit both LEDs",
+      "say": "Put the red LED1 with its long lead at {LED1.1} and its short lead at {LED1.2}. Put the green LED2 with its long lead at {LED2.1} and its short lead at {LED2.2}."
+    },
+    {
+      "id": "trimpot",
+      "phase": "place",
+      "title": "Centre and fit the trimpot",
+      "say": "Before fitting RV1, set the meter to ohms and turn the screw until pin 1 to pin 2 reads about 5 kΩ. The screw turns about 25 times from end to end. Fit pin 1 at {RV1.1}, pin 2 at {RV1.2} and pin 3 at {RV1.3}."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Fit the supply terminal",
+      "say": "Fit J1 with its wire openings toward row A. Test the pins at {J1.1} and {J1.2} and stop if they do not slide in freely. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder and trim the leads",
+      "say": "Tape the parts in place and turn the board over its long edge. Solder {joints} joints, each lead to its own pad. W1 has two of them. Let each joint cool, then trim the leads just above the solder. Wear eye protection and hold each lead while you cut it. Look for stray solder between pads."
+    },
+    {
+      "id": "bridges",
+      "phase": "solder",
+      "flip": true,
+      "title": "Bridge one pair",
+      "say": "Join the {bridges} pair listed below. It links W1 to R1."
+    },
+    {
+      "id": "power",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire power and ground",
+      "say": "Shape bare tinned wire along the routes below. Do the ground routes first. VCC is the short route from the terminal to D1. RAIL is the protected supply after D1. Solder at each named lead and keep the three nets apart."
+    },
+    {
+      "id": "inputs",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the comparator inputs",
+      "say": "Join each end of the SENSE signal to W1. The REF wire crosses between the two rows of socket pins, so keep it clear of the pins on both sides. Do not let bare wires of different nets touch."
+    },
+    {
+      "id": "outputs",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the lamps",
+      "say": "Link each LED to its resistor and to its comparator output along the four routes below. Trim any loose ends."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Look at the component side first. The black band of D1 is at {D1.2}. The flat edge of LED1 is at {LED1.2}. The flat edge of LED2 is at {LED2.2}. The socket notch points toward row A. Fix anything that differs before you go on.\nLeave the chip out. Set the meter to continuity. Short the meter probes together first so you know its beep. A short chirp while a capacitor charges is normal. Red probe on {J1.2} and black on {J1.1} must not keep beeping. Verify continuity from {J1.1} to {X1.4}, {TH1.2}, {RV1.1} and {C1.2}, from {J1.2} to {D1.1}, from {D1.2} to {X1.8}, {C1.1}, {RV1.3}, {R1.1}, {R2.1} and {R3.1}, from {X1.3} to both {X1.6} and {TH1.1}, from {X1.2} to both {X1.5} and {RV1.2}, from {X1.1} to {LED1.2}, and from {X1.7} to {LED2.2}. These pairs must not keep beeping: {D1.2} and {D1.1}; {D1.2} and {J1.1}; {X1.1} and {X1.2}; {X1.2} and {X1.3}; {X1.3} and {X1.4}; {X1.5} and {X1.4}; {X1.5} and {X1.6}; {X1.6} and {X1.7}; {X1.7} and {X1.8}; {X1.2} and {X1.7}; {X1.2} and {X1.8}; {X1.1} and {X1.8}; {X1.1} and {X1.4}; {X1.7} and {X1.4}; {X1.3} and {X1.8}; {X1.3} and {D1.1}; {LED1.1} and {LED1.2}; {LED2.1} and {LED2.2}; {LED1.1} and {X1.8}; {LED2.1} and {X1.8}; {LED1.1} and {X1.4}; {LED2.1} and {X1.4}; {LED1.1} and {X1.3}; {LED2.1} and {X1.3}; {LED1.1} and {X1.2}. Set the meter to ohms. From {D1.2} to {X1.3} it should settle near 6.7 kΩ in a room near 25 °C. From {D1.2} to {LED1.1} it should read near 1 kΩ. From {D1.2} to {LED2.1} it should read near 1 kΩ. Stop if any check fails."
+    },
+    {
+      "id": "insert",
+      "phase": "finish",
+      "title": "Insert the comparator",
+      "say": "With power off, read the marking: U1 is LM393P, not a 555. Match its notch to the socket and put pin 1 at {X1.1}. Look twice: a chip fitted backwards gets its supply reversed and can be destroyed, and D1 cannot prevent that."
+    },
+    {
+      "id": "set",
+      "phase": "finish",
+      "title": "Set the changeover point",
+      "say": "With power off, connect regulated 5 V to {J1.2} and return to {J1.1}. Set a current limit near 50 mA if the supply has one. One lamp should light. Leave the thermistor alone for two minutes. If red is lit, turn RV1 counterclockwise until green takes over. If green is lit, turn RV1 clockwise until red takes over, then back until green returns. In a room below about 28 °C, turn a further quarter turn counterclockwise. In a warmer room, leave that out.\nPinch only the dry grey bead. Skin across the bare leads also lowers the reading and looks like warming. Within about half a minute red should take over. Let go and green should return as it cools. If your fingers are cold, warm them first. In a room near 30 °C your fingers are hardly warmer than the bead. In a hotter room it may not change over at all. Try it somewhere cooler. Both lamps may glow at the changeover point. Disconnect at once if anything gets hot."
+    }
+  ]
+}

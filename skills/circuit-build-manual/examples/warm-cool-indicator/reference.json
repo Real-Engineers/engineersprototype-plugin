@@ -1,0 +1,45 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Warm and cool indicator with a comparator",
+  "aliases": [
+    "temperature indicator",
+    "thermistor comparator",
+    "LM393 thermostat lamp",
+    "warm finger lamp"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+  "patterns": [
+    {
+      "id": "W01",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "For rooms between about 20 and 30 °C. The thermistor voltage falls about 50 mV per °C near 25 °C. One trimpot turn moves the changeover about 3.7 °C. Each LED takes about 2.6 mA from an output specified at 4 mA.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Check the comparator below 20 °C, where both inputs can pass its guaranteed input limit.",
+      "Check for flicker at the changeover point. The circuit has no hysteresis.",
+      "Measure how long a fingertip takes to swap the lamps, and whether it still does in a room above 30 °C.",
+      "Confirm that D1 blocks a reversed 5 V supply.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

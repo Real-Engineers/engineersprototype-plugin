@@ -1,0 +1,42 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "555 intermittent beeper",
+  "aliases": [
+    "intermittent beeper",
+    "555 beeper",
+    "pulsing sounder",
+    "beep pause alarm tone"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "reference": "TI SLFS022K sections 5.5 and 6.3.2, Figure 6-5; Hunston MB1295-23S5P data sheet F10-13; Microchip 2N7000 DS20005695A",
+  "patterns": [
+    { "id": "W01", "revision": 1 },
+    { "id": "W02", "revision": 1 }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "While power is on the buzzer sounds for about 0.33 s and pauses for about 0.33 s (nominal, about 1.5 Hz). The red LED is lit while it sounds. The first beep after power-on lasts about 0.53 s. Component tolerances change the rate from about 1.2 to 2.0 Hz.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": ["draft design", "source comparison", "nominal design calculation"],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Scope the 2N7000 drain at switch-off. R4 limits the spike to the buzzer pin current times 220 ohm, and the buzzer data sheet gives no peak current.",
+      "The buzzer data sheet gives no internal suppression and no reverse voltage rating for its pins. Confirm that repeated switching does not damage it.",
+      "Check that the buzzer's supply noise does not disturb the timer, and measure the beep rate and supply current.",
+      "Read the resistance of a real buzzer alone, both probe directions. The data sheet gives none, so the pre-power reading across the buzzer pins (R4 in parallel) has no confirmed value.",
+      "Confirm the buzzer polarity marking, the transistor pinout, the lead fit and the board clearances on the actual parts, then obtain an independent pin-by-pin circuit and manual review."
+    ]
+  }
+}

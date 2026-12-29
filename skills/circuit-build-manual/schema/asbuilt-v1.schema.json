@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:engineersprototype:asbuilt:1",
+  "title": "Estimated photo documentation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mode": {
+      "const": "asbuilt"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ]
+    },
+    "evidence": {
+      "enum": [
+        "photos",
+        "reported"
+      ]
+    },
+    "alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rotate": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        },
+        "mirror": {
+          "const": true
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 2,
+          "maxItems": 6,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "rotate",
+        "mirror",
+        "landmarks"
+      ]
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/part"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "under": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trace"
+      },
+      "minItems": 0,
+      "maxItems": 80
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "minItems": 2,
+      "maxItems": 40
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "mode",
+    "id",
+    "revision",
+    "title",
+    "board",
+    "evidence",
+    "questions",
+    "parts",
+    "steps"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(?!constructor$|prototype$)[a-zA-Z][A-Za-z0-9_-]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 420,
+      "pattern": "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"
+    },
+    "confidence": {
+      "enum": [
+        "observed",
+        "inferred",
+        "uncertain"
+      ]
+    },
+    "hole": {
+      "type": "string",
+      "pattern": "^[A-Z]{1,2}-[1-9][0-9]{0,2}$"
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "step": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "res",
+            "led",
+            "cap",
+            "tact",
+            "zif",
+            "dip",
+            "header",
+            "to92",
+            "buzzer"
+          ]
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hole"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "dir": {
+          "enum": [
+            "up",
+            "right",
+            "down",
+            "left"
+          ]
+        },
+        "color": {
+          "enum": [
+            "green",
+            "red",
+            "yellow",
+            "blue"
+          ]
+        },
+        "size": {
+          "enum": [
+            3,
+            5
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "step",
+        "type",
+        "holes",
+        "value",
+        "confidence",
+        "note"
+      ]
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "step": {
+          "$ref": "#/$defs/id"
+        },
+        "pts": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 100
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 32
+        },
+        "bare": {
+          "type": "boolean"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      },
+      "required": [
+        "id",
+        "step",
+        "pts",
+        "note",
+        "confidence"
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "phase": {
+          "enum": [
+            "cover",
+            "top",
+            "under",
+            "review"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"
+        },
+        "say": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800,
+          "pattern": "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"
+        }
+      },
+      "required": [
+        "id",
+        "phase",
+        "title",
+        "say"
+      ]
+    }
+  }
+}

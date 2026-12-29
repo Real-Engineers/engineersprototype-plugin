@@ -1,0 +1,46 @@
+{
+  "W01": {
+    "revision": 1, "status": "draft", "description": "Supply entry and local decoupling",
+    "aliases": ["battery input", "power supply bypass", "9 V entry"],
+    "ports": { "supply": "Positive supply", "return": "Supply return" },
+    "parts": {
+      "entry": { "prefix": "J", "part": "P09", "revision": 2, "nets": ["return", "supply"] },
+      "bypass": { "prefix": "C", "part": "P04", "revision": 2, "nets": ["supply", "return"] }
+    },
+    "constraints": [
+      "Face the wire openings toward an accessible edge. Mark pin 1 negative and pin 2 positive.",
+      "Place the 100 nF ceramic close to the IC supply pin. Keep the high-frequency return path short.",
+      "Route each port explicitly to its rail. Check polarity and absence of a sustained short before applying power."
+    ],
+    "example": {
+      "build": "B01", "bindings": { "supply": "VCC", "return": "GND" },
+      "placements": {
+        "entry": { "step": "terminal", "holes": ["C-3"], "dir": "right" },
+        "bypass": { "step": "caps", "holes": ["D-12", "D-13"] }
+      }
+    }
+  },
+  "W02": {
+    "revision": 1, "status": "draft", "description": "Red LED with a 330 Ω series resistor",
+    "aliases": ["LED indicator", "LED current limiter"],
+    "ports": { "signal": "Active-high drive", "return": "Cathode return" },
+    "privateNets": ["LED"],
+    "parts": {
+      "limit": { "prefix": "R", "part": "P03", "revision": 2, "nets": ["LED", "signal"] },
+      "lamp": { "prefix": "LED", "part": "P06", "revision": 2, "nets": ["LED", "return"] }
+    },
+    "bridges": [["lamp.1", "limit.1"]],
+    "constraints": [
+      "Place the anode adjacent to the resistor's first lead. Bridge only those two pads.",
+      "Route the other resistor lead to the driver and the short LED lead to return.",
+      "Example uses a nominal 9 V timer output. Check the driver, LED current, temperature and resistor dissipation for any new supply."
+    ],
+    "example": {
+      "build": "B01", "bindings": { "signal": "OUT", "return": "GND" },
+      "placements": {
+        "limit": { "step": "lamp", "holes": ["I-4", "I-8"] },
+        "lamp": { "step": "led", "holes": ["I-3", "H-3"] }
+      }
+    }
+  }
+}

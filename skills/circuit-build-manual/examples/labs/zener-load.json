@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "zener-load",
+  "revision": 1,
+  "title": "Loaded Zener",
+  "mode": "build",
+  "board": {"id": "T01", "revision": 2},
+  "supplies": [
+    {"kind": "external", "description": "9 V battery", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "R1", "part": "P01", "revision": 2, "holes": ["E-8", "E-12"], "nets": ["VCC", "OUT"], "step": "small"},
+    {"id": "D1", "part": "P42", "revision": 1, "holes": ["H-8", "H-12"], "nets": ["GND", "OUT"], "step": "small"},
+    {"id": "R2", "part": "P11", "revision": 1, "holes": ["K-8", "K-12"], "nets": ["GND", "OUT"], "step": "small"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "VCC", "paths": [["E-8", "C-8", "C-5"]], "step": "route", "color": "#b84036"},
+    {"id": "path1", "net": "GND", "paths": [["H-8", "F-8", "F-7", "D-7", "D-4", "C-4", "C-3"], ["K-8", "H-8"]], "step": "route", "color": "#977622"},
+    {"id": "path2", "net": "OUT", "paths": [["H-12", "E-12"], ["K-12", "H-12"]], "step": "route", "color": "#007d80"}
+  ],
+  "solder": {"joints": "join"},
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "Loaded Zener", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Screw terminal", "say": "Face J1 toward row A. Fit it at {J1.1} and {J1.2}. Mark {J1.1} negative and {J1.2} positive."},
+    {"id": "small", "phase": "place", "title": "Resistors and Zener diode", "say": "Fit R1, 1 kΩ (brown-black-red), at {R1.1} and {R1.2}. Fit D1 with its plain end at {D1.1} and its black band at {D1.2}. Fit R2, 4.7 kΩ (yellow-violet-red), at {R2.1} and {R2.2}."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power, check each path for continuity. Then check every pair in the solder bridge table on the lab page. The black band of D1 must connect to {R1.2}. Then connect a 9 V battery."}
+  ]
+}

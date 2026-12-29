@@ -1,0 +1,48 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "build",
+  "description": "555 slow beacon with a short flash",
+  "aliases": [
+    "555 beacon",
+    "short flash 555",
+    "low duty cycle 555",
+    "dummy alarm LED"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "patterns": [
+    {
+      "id": "W01",
+      "revision": 1
+    },
+    {
+      "id": "W02",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "About 0.46 s lit and 3.4 s dark at 5 V. Part tolerance alone allows 0.35 to 0.57 s and 2.6 to 4.3 s. The first flash lasts about 0.69 s.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Time the flash and the gap. The NE555 threshold limits at 5 V allow a much wider spread than part tolerance.",
+      "Measure C1 leakage. At its 25 µA limit it would shorten the gap noticeably.",
+      "Check that the first flash after power-on ends normally.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

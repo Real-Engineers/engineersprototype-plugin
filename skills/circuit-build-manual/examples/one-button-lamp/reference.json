@@ -1,0 +1,53 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "build",
+  "description": "555 push-on push-off lamp switch",
+  "aliases": [
+    "push on push off",
+    "toggle switch 555",
+    "one button on off",
+    "latching button",
+    "touch lamp switch"
+  ],
+  "difficulty": "beginner",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "patterns": [
+    {
+      "id": "W01",
+      "revision": 1
+    },
+    {
+      "id": "W02",
+      "revision": 1
+    },
+    {
+      "id": "W03",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "Each press changes the lamp and it stays that way while power is on. About 4 mA through the LED when lit. At nominal values C1 is ready again about 0.6 s after release, and up to 1.2 s at the part limits. The lamp may start lit or dark.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-29",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Confirm at least 100 presses in a row each change the lamp once, with short taps and long holds.",
+      "Press at shorter intervals and record the shortest one that never misses.",
+      "Measure the voltage at pin 5 with SW1 up and held. TI gives no limits for a loaded control pin.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "solder": {
+    "joints": "joints",
+    "bridges": "bridges"
+  },
+  "id": "B20",
+  "title": "Heads or tails coin tosser",
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder, bare tinned wire and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P12",
+      "revision": 1,
+      "step": "bias",
+      "holes": [
+        "G-9",
+        "G-5"
+      ],
+      "nets": [
+        "RAIL",
+        "MIDDLE"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P11",
+      "revision": 1,
+      "step": "drive",
+      "holes": [
+        "J-4",
+        "F-4"
+      ],
+      "nets": [
+        "MIDDLE",
+        "GND"
+      ]
+    },
+    {
+      "id": "R3",
+      "part": "P12",
+      "revision": 1,
+      "step": "bias",
+      "holes": [
+        "L-5",
+        "L-9"
+      ],
+      "nets": [
+        "MIDDLE",
+        "REF"
+      ]
+    },
+    {
+      "id": "R4",
+      "part": "P02",
+      "revision": 2,
+      "step": "bias",
+      "holes": [
+        "I-14",
+        "E-14"
+      ],
+      "nets": [
+        "REF",
+        "TAILS"
+      ]
+    },
+    {
+      "id": "R5",
+      "part": "P02",
+      "revision": 2,
+      "step": "bias",
+      "holes": [
+        "J-5",
+        "J-9"
+      ],
+      "nets": [
+        "MIDDLE",
+        "RAMP"
+      ]
+    },
+    {
+      "id": "R6",
+      "part": "P11",
+      "revision": 1,
+      "step": "drive",
+      "holes": [
+        "G-11",
+        "K-11"
+      ],
+      "nets": [
+        "TAILS",
+        "TOSS"
+      ]
+    },
+    {
+      "id": "R7",
+      "part": "P11",
+      "revision": 1,
+      "step": "drive",
+      "holes": [
+        "E-9",
+        "E-13"
+      ],
+      "nets": [
+        "RAIL",
+        "TAILS"
+      ]
+    },
+    {
+      "id": "R8",
+      "part": "P01",
+      "revision": 2,
+      "step": "drive",
+      "holes": [
+        "G-16",
+        "C-16"
+      ],
+      "nets": [
+        "RAIL",
+        "L1"
+      ]
+    },
+    {
+      "id": "R9",
+      "part": "P01",
+      "revision": 2,
+      "step": "drive",
+      "holes": [
+        "B-18",
+        "F-18"
+      ],
+      "nets": [
+        "RAIL",
+        "L2"
+      ]
+    },
+    {
+      "id": "D1",
+      "part": "P58",
+      "revision": 1,
+      "step": "guard",
+      "holes": [
+        "C-7",
+        "C-11"
+      ],
+      "nets": [
+        "VCC",
+        "RAIL"
+      ]
+    },
+    {
+      "id": "X1",
+      "part": "P08",
+      "revision": 2,
+      "step": "socket",
+      "holes": [
+        "J-13"
+      ],
+      "nets": [
+        "TAILS",
+        "RAMP",
+        "REF",
+        "GND",
+        "RAMP",
+        "REF",
+        "HEADS",
+        "RAIL"
+      ],
+      "dir": "down"
+    },
+    {
+      "id": "C1",
+      "part": "P04",
+      "revision": 2,
+      "step": "ceramics",
+      "holes": [
+        "K-9",
+        "K-8"
+      ],
+      "nets": [
+        "RAMP",
+        "GND"
+      ]
+    },
+    {
+      "id": "C2",
+      "part": "P04",
+      "revision": 2,
+      "step": "ceramics",
+      "holes": [
+        "F-9",
+        "F-8"
+      ],
+      "nets": [
+        "RAIL",
+        "GND"
+      ]
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "step": "lamps",
+      "holes": [
+        "C-14",
+        "D-14"
+      ],
+      "nets": [
+        "L1",
+        "TAILS"
+      ]
+    },
+    {
+      "id": "LED2",
+      "part": "P13",
+      "revision": 1,
+      "step": "lamps",
+      "holes": [
+        "G-18",
+        "H-18"
+      ],
+      "nets": [
+        "L2",
+        "HEADS"
+      ]
+    },
+    {
+      "id": "SW1",
+      "part": "P14",
+      "revision": 1,
+      "step": "button",
+      "holes": [
+        "K-10"
+      ],
+      "nets": [
+        "TOSS",
+        "TOSS",
+        "RAMP",
+        "RAMP"
+      ],
+      "dir": "down"
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "U1",
+      "part": "P63",
+      "revision": 1,
+      "step": "insert",
+      "into": "X1"
+    }
+  ],
+  "wires": [],
+  "bridges": [
+    [
+      "K-11",
+      "K-10"
+    ],
+    [
+      "F-18",
+      "G-18"
+    ],
+    [
+      "J-5",
+      "J-4"
+    ],
+    [
+      "E-13",
+      "E-14"
+    ],
+    [
+      "E-14",
+      "D-14"
+    ],
+    [
+      "K-13",
+      "K-12"
+    ],
+    [
+      "J-9",
+      "K-9"
+    ],
+    [
+      "E-9",
+      "F-9"
+    ],
+    [
+      "F-9",
+      "G-9"
+    ]
+  ],
+  "rails": [
+    {
+      "id": "wvcc",
+      "net": "VCC",
+      "step": "power",
+      "color": "#c43f36",
+      "paths": [
+        [
+          "C-5",
+          "C-7"
+        ]
+      ]
+    },
+    {
+      "id": "wrail",
+      "net": "RAIL",
+      "step": "power",
+      "color": "#007d80",
+      "paths": [
+        [
+          "E-9",
+          "E-11",
+          "B-11",
+          "B-18"
+        ],
+        [
+          "B-17",
+          "G-17",
+          "G-16",
+          "J-16"
+        ]
+      ]
+    },
+    {
+      "id": "wgnd",
+      "net": "GND",
+      "step": "ground",
+      "color": "#34465c",
+      "paths": [
+        [
+          "C-3",
+          "F-3",
+          "F-8",
+          "M-8",
+          "M-13"
+        ]
+      ]
+    },
+    {
+      "id": "wheads",
+      "net": "HEADS",
+      "step": "signals",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "K-16",
+          "K-18",
+          "H-18"
+        ]
+      ]
+    },
+    {
+      "id": "wl1",
+      "net": "L1",
+      "step": "signals",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "C-16",
+          "C-14"
+        ]
+      ]
+    },
+    {
+      "id": "wref",
+      "net": "REF",
+      "step": "signals",
+      "color": "#176e87",
+      "paths": [
+        [
+          "L-14",
+          "I-14"
+        ],
+        [
+          "L-16",
+          "L-9"
+        ]
+      ]
+    },
+    {
+      "id": "wmiddle",
+      "net": "MIDDLE",
+      "step": "signals",
+      "color": "#5b7a1f",
+      "paths": [
+        [
+          "G-5",
+          "L-5"
+        ]
+      ]
+    },
+    {
+      "id": "wtails",
+      "net": "TAILS",
+      "step": "signals",
+      "color": "#007d80",
+      "paths": [
+        [
+          "J-13",
+          "E-13"
+        ],
+        [
+          "G-13",
+          "G-11"
+        ]
+      ]
+    },
+    {
+      "id": "wramp",
+      "net": "RAMP",
+      "step": "signals",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "K-12",
+          "J-12",
+          "J-9"
+        ],
+        [
+          "N-12",
+          "N-16",
+          "M-16"
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Heads or tails coin tosser",
+      "say": "Hold the button and both lamps glow while the circuit swaps between them about two thousand times a second. Let go and one stays lit: green for heads, red for tails. It keeps the result until the next toss.\nDraft for review. Not bench tested. Use only a regulated 5 V DC supply. D1 is there to block a reversed supply. It does not protect a chip fitted backwards. The two sides are not exactly even, so use it for games, not for anything that matters."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect power. Use isolated pads, 20 columns by 14 rows, with the long edge facing you. Rows run A to N from the far edge. Columns run 1 to 20 from the left. F-5 means row F, column 5. Hole names stay the same when you turn the board over."
+    },
+    {
+      "id": "guard",
+      "phase": "place",
+      "title": "Fit the protection diode",
+      "say": "Read the marking on the glass: D1 is BAT85S. Hold each lead beside the glass while you bend it. Put the plain end at {D1.1} and the black band end at {D1.2}."
+    },
+    {
+      "id": "bias",
+      "phase": "place",
+      "title": "Fit four threshold resistors",
+      "say": "Put 10 kΩ R1 (brown, black, orange) at {R1.1} and {R1.2}. Put 10 kΩ R3 at {R3.1} and {R3.2}. Put 47 kΩ R4 (yellow, violet, orange) at {R4.1} and {R4.2}. Put 47 kΩ R5 at {R5.1} and {R5.2}."
+    },
+    {
+      "id": "drive",
+      "phase": "place",
+      "title": "Fit five more resistors",
+      "say": "Put 4.7 kΩ R2 (yellow, violet, red) at {R2.1} and {R2.2}. Put 4.7 kΩ R6 at {R6.1} and {R6.2}. Put 4.7 kΩ R7 at {R7.1} and {R7.2}. Put 1 kΩ R8 (brown, black, red) at {R8.1} and {R8.2}. Put 1 kΩ R9 at {R9.1} and {R9.2}. The 4.7 kΩ and 47 kΩ parts differ only in the third band."
+    },
+    {
+      "id": "socket",
+      "phase": "place",
+      "title": "Fit the eight-pin socket",
+      "say": "Place X1 with its notch toward row A and pin 1 at {X1.1}. Pin 8 goes at {X1.8}. Leave the chip out until the checks are done."
+    },
+    {
+      "id": "ceramics",
+      "phase": "place",
+      "title": "Fit two ceramic capacitors",
+      "say": "Put a 100 nF ceramic (104) at {C1.1} and {C1.2}. Put the other at {C2.1} and {C2.2}. Either way round is fine."
+    },
+    {
+      "id": "lamps",
+      "phase": "place",
+      "title": "Fit both LEDs",
+      "say": "Put the red LED1 with its long lead at {LED1.1} and its short lead, on the flat side, at {LED1.2}. Put the green LED2 with its long lead at {LED2.1} and its short lead at {LED2.2}."
+    },
+    {
+      "id": "button",
+      "phase": "place",
+      "title": "Fit the toss button",
+      "say": "Fit the legs of SW1 at {SW1.1}, {SW1.2}, {SW1.3} and {SW1.4}. Ease them out gently to reach the holes and stop if they need force. Before soldering, check it with a meter. {SW1.1} and {SW1.2} are always joined. {SW1.3} and {SW1.4} are always joined. The two pairs join only while you press."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Fit the supply terminal",
+      "say": "Fit J1 with its wire openings toward row A. Test the pins at {J1.1} and {J1.2} and stop if they do not slide in freely. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder and trim the leads",
+      "say": "Tape the parts in place and turn the board over its long edge. Solder {joints} joints, each lead to its own pad. Let each joint cool, then trim the leads just above the solder. Wear eye protection and hold each lead while you cut it. Look for stray solder between pads."
+    },
+    {
+      "id": "bridges",
+      "phase": "solder",
+      "flip": true,
+      "title": "Bridge nine pairs",
+      "say": "Join the {bridges} neighbouring pairs listed below. Use a lead offcut if the solder will not span the gap."
+    },
+    {
+      "id": "power",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the supply",
+      "say": "Shape bare tinned wire along the routes below and solder it at each named lead. VCC is the short wire before D1. RAIL is the protected supply after D1. Keep the two apart."
+    },
+    {
+      "id": "ground",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the ground",
+      "say": "Form the ground routes and solder them at each named lead. They must not touch the supply wires."
+    },
+    {
+      "id": "signals",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the comparator",
+      "say": "Form the remaining routes one net at a time. The REF wire crosses between the two rows of socket pins, so keep it clear of the pins on both sides. The two RAMP wires meet through the joined legs of SW1. Trim any loose ends."
+    },
+    {
+      "id": "measure",
+      "phase": "solder",
+      "flip": true,
+      "title": "Measure the resistors",
+      "say": "Leave the chip out and the supply disconnected. Short the meter probes together first, then set the meter to ohms. From {X1.1} to {X1.8}, red probe first, it should settle near 4.4 kΩ, which is mostly R7. From {X1.1} to {R6.2}, red probe first, it should settle near 4.7 kΩ, which is R6. From {R1.2} to {X1.8}, red probe first, it should settle near 8.6 kΩ, which is mostly R1. From {R1.2} to {J1.1}, red probe first, it should settle near 4.7 kΩ, which is R2. From {X1.3} to {R1.2}, red probe first, it should settle near 8.6 kΩ, which is mostly R3. From {X1.3} to {X1.1}, red probe first, it should settle near 16 kΩ, which is R4 beside the other parts. From {X1.2} to {R1.2}, red probe first, it should settle near 47 kΩ, which is R5. From {X1.8} to {LED1.1}, red probe first, it should settle near 1 kΩ, which is R8. From {X1.8} to {LED2.1}, red probe first, it should settle near 1 kΩ, which is R9. A reading that is far out means a wrong value, an open joint or stray solder. Fix it before the next step."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Look at the component side first. The black band of D1 is at {D1.2}. The flat edge of LED1 is at {LED1.2}. The flat edge of LED2 is at {LED2.2}. The socket notch points toward row A. Fix anything that differs before you go on.\nSet the meter to continuity. Short the probes together so you know its beep. A short chirp while a capacitor charges is normal. Red probe on {J1.2} and black on {J1.1} must not keep beeping. Verify continuity from {X1.8} to {D1.2}, {R1.1}, {R7.1}, {R8.1}, {R9.1} and {C2.1}, from {X1.2} to {R5.2}, {X1.5}, {C1.1}, {SW1.3} and {SW1.4}, from {J1.1} to {R2.2}, {X1.4}, {C1.2} and {C2.2}, from {X1.1} to {LED1.2}, {R6.1}, {R4.2} and {R7.2}, from {R1.2} to {R2.1}, {R3.1} and {R5.1}, from {X1.3} to {R3.2}, {R4.1} and {X1.6}, from {R6.2} to {SW1.1} and {SW1.2}, from {LED1.1} to {R8.2}, from {LED2.1} to {R9.2}, from {J1.2} to {D1.1}, from {X1.7} to {LED2.2}. These pairs must not keep beeping: {J1.1} and {R1.2}; {J1.1} and {R6.2}; {J1.1} and {X1.2}; {J1.1} and {X1.3}; {J1.1} and {X1.8}; {LED1.1} and {X1.1}; {LED1.1} and {X1.8}; {LED2.1} and {X1.8}; {X1.2} and {R6.2}; {X1.2} and {X1.1}; {X1.2} and {X1.3}; {X1.3} and {R6.2}; {X1.3} and {X1.1}; {X1.7} and {LED2.1}; {X1.7} and {X1.3}; {X1.7} and {X1.8}. Hold SW1 down: {SW1.1} and {SW1.3} should beep. Let go: the beep should stop. Stop if any check fails."
+    },
+    {
+      "id": "insert",
+      "phase": "finish",
+      "title": "Insert the comparator",
+      "say": "With power off, read the marking: U1 is LM393P, not a 555. Match its notch to the socket and put pin 1 at {X1.1}. Look twice: a chip fitted backwards gets its supply reversed and can be destroyed, and D1 cannot prevent that. Check that no leg is bent under the chip."
+    },
+    {
+      "id": "power-on",
+      "phase": "finish",
+      "title": "Toss the coin",
+      "say": "With power off, connect regulated 5 V to {J1.2} and return to {J1.1}. Set a current limit near 50 mA if the supply has one. One lamp lights at once, normally the green one, because C1 starts empty. That does not count as a toss. Hold SW1 for about a second. Both lamps glow, each at about half strength. Let go and one stays lit. Green is heads and red is tails. The result stays until you press again or remove power.\nBy calculation, heads comes up about 48 times in 100 on average. Part tolerance can move that average to between about 39 and 53. Chance adds about ten either way in 100 tosses, so a count between about 30 and 62 is not a fault. If a lamp never lights, disconnect and check that its flat edge is at the listed hole. If holding SW1 never lights both, disconnect and check R6 and the wiring at SW1. Disconnect at once if anything gets hot."
+    }
+  ]
+}

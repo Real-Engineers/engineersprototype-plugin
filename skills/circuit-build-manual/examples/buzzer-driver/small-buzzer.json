@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "buzzer-small",
+  "revision": 2,
+  "mode": "build",
+  "title": "Button-controlled buzzer driver",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P01",
+      "revision": 2,
+      "step": "bias",
+      "holes": [
+        "I-6",
+        "I-10"
+      ],
+      "nets": [
+        "SW",
+        "GATE"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P12",
+      "revision": 1,
+      "step": "bias",
+      "holes": [
+        "L-8",
+        "L-12"
+      ],
+      "nets": [
+        "GND",
+        "GATE"
+      ]
+    },
+    {
+      "id": "SW1",
+      "part": "P14",
+      "revision": 1,
+      "step": "button",
+      "holes": [
+        "E-6"
+      ],
+      "nets": [
+        "VCC",
+        "VCC",
+        "SW",
+        "SW"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "Q1",
+      "part": "P15",
+      "revision": 1,
+      "step": "fet",
+      "holes": [
+        "I-11",
+        "I-12",
+        "I-13"
+      ],
+      "nets": [
+        "GND",
+        "GATE",
+        "BUZN"
+      ]
+    },
+    {
+      "id": "BZ1",
+      "part": "P17",
+      "revision": 1,
+      "step": "sounder",
+      "holes": [
+        "I-18",
+        "I-16"
+      ],
+      "nets": [
+        "VCC",
+        "BUZN"
+      ]
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    }
+  ],
+  "rails": [
+    {
+      "id": "rail0",
+      "net": "GND",
+      "step": "routes",
+      "color": "#2f4858",
+      "paths": [
+        [
+          "I-11",
+          "K-11",
+          "K-8",
+          "L-8",
+          "L-3",
+          "C-3"
+        ]
+      ]
+    },
+    {
+      "id": "rail1",
+      "net": "VCC",
+      "step": "routes",
+      "color": "#b33d36",
+      "paths": [
+        [
+          "C-5",
+          "C-18",
+          "I-18"
+        ],
+        [
+          "C-6",
+          "E-6"
+        ]
+      ]
+    },
+    {
+      "id": "rail2",
+      "net": "GATE",
+      "step": "drive",
+      "color": "#176e87",
+      "paths": [
+        [
+          "I-10",
+          "H-10",
+          "H-12",
+          "I-12",
+          "L-12"
+        ]
+      ]
+    },
+    {
+      "id": "rail3",
+      "net": "SW",
+      "step": "drive",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "G-6",
+          "I-6"
+        ]
+      ]
+    },
+    {
+      "id": "rail4",
+      "net": "BUZN",
+      "step": "drive",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "I-13",
+          "I-16"
+        ]
+      ]
+    }
+  ],
+  "solder": {
+    "joints": "joints"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Button-controlled buzzer driver",
+      "say": "A momentary switch drives a 2N7000 gate. An internally driven 5 V sounder is the load. Verify the specific driver and suppression requirements before applying power.\nDraft for review. Use a 20 × 14 isolated-pad board. Check component fit and polarity with all power disconnected."
+    },
+    {
+      "id": "bias",
+      "phase": "place",
+      "title": "Fit the gate resistors",
+      "say": "Install 1 kΩ R1 at {R1.1} and {R1.2}. Fit 10 kΩ R2 at {R2.1} and {R2.2} to hold the gate low at rest."
+    },
+    {
+      "id": "button",
+      "phase": "place",
+      "title": "Check the button pairs",
+      "say": "Set one joined pair at {SW1.1} and {SW1.2}. The other starts at {SW1.3}. Check that pressing joins both rows."
+    },
+    {
+      "id": "fet",
+      "phase": "place",
+      "title": "Match the transistor pinout",
+      "say": "Confirm source, gate and drain on your exact 2N7000. With the flat side toward row N use {Q1.1}, {Q1.2} and {Q1.3} respectively. Stop if the order differs."
+    },
+    {
+      "id": "sounder",
+      "phase": "place",
+      "title": "Fit the 9 mm sounder",
+      "say": "Keep the marked positive pin at {BZ1.1}. The negative pin now goes two intervals away at {BZ1.2}. Use an internally driven 5 V indicator only. Extend the bare drain wire to the new negative pad."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Face the connector outward",
+      "say": "Fit J1 with its openings toward row A. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "title": "Solder the leads",
+      "say": "Tape the parts in place and turn the board over. Solder {joints} joints. Inspect each pad for stray solder.",
+      "flip": true
+    },
+    {
+      "id": "routes",
+      "phase": "solder",
+      "title": "Wire the underside",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "drive",
+      "phase": "solder",
+      "title": "Wire the gate and drain",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Check the gate has a 10 kΩ return to source with the button released. Check drain continuity to buzzer negative. Confirm the load and any required transient protection before connecting power. Inspect neighboring pads for shorts before continuing."
+    },
+    {
+      "id": "power",
+      "phase": "finish",
+      "title": "Try the circuit",
+      "say": "With power off connect regulated 5 V to {J1.2} and return to {J1.1}. Confirm the signs before enabling power. Expect a tone while pressed and silence on release. If it stays on, disconnect and recheck the transistor."
+    }
+  ],
+  "source": {
+    "id": "B05",
+    "revision": 1
+  }
+}

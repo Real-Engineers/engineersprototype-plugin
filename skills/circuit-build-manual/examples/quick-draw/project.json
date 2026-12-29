@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "solder": {
+    "joints": "joints",
+    "bridges": "bridges"
+  },
+  "id": "B22",
+  "title": "Quick-draw button game",
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder, bare tinned wire and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "D1",
+      "part": "P58",
+      "revision": 1,
+      "step": "guard",
+      "holes": [
+        "B-7",
+        "B-11"
+      ],
+      "nets": [
+        "VCC",
+        "RAIL"
+      ]
+    },
+    {
+      "id": "R1",
+      "part": "P03",
+      "revision": 2,
+      "step": "lampres",
+      "holes": [
+        "D-11",
+        "D-7"
+      ],
+      "nets": [
+        "RAIL",
+        "L1"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P01",
+      "revision": 2,
+      "step": "lampres",
+      "holes": [
+        "C-11",
+        "C-15"
+      ],
+      "nets": [
+        "RAIL",
+        "WIN1"
+      ]
+    },
+    {
+      "id": "R3",
+      "part": "P03",
+      "revision": 2,
+      "step": "lampres",
+      "holes": [
+        "D-14",
+        "D-18"
+      ],
+      "nets": [
+        "RAIL",
+        "L2"
+      ]
+    },
+    {
+      "id": "R4",
+      "part": "P01",
+      "revision": 2,
+      "step": "lampres",
+      "holes": [
+        "E-14",
+        "I-14"
+      ],
+      "nets": [
+        "RAIL",
+        "WIN2"
+      ]
+    },
+    {
+      "id": "R5",
+      "part": "P11",
+      "revision": 1,
+      "step": "baseres",
+      "holes": [
+        "J-14",
+        "J-10"
+      ],
+      "nets": [
+        "WIN2",
+        "PUSH1"
+      ]
+    },
+    {
+      "id": "R6",
+      "part": "P11",
+      "revision": 1,
+      "step": "baseres",
+      "holes": [
+        "F-16",
+        "J-16"
+      ],
+      "nets": [
+        "WIN1",
+        "PUSH2"
+      ]
+    },
+    {
+      "id": "R7",
+      "part": "P02",
+      "revision": 2,
+      "step": "baseres",
+      "holes": [
+        "J-6",
+        "N-6"
+      ],
+      "nets": [
+        "BASE1",
+        "GND"
+      ]
+    },
+    {
+      "id": "R8",
+      "part": "P02",
+      "revision": 2,
+      "step": "baseres",
+      "holes": [
+        "N-16",
+        "N-12"
+      ],
+      "nets": [
+        "BASE2",
+        "GND"
+      ]
+    },
+    {
+      "id": "Q1",
+      "part": "P59",
+      "revision": 1,
+      "step": "npn",
+      "holes": [
+        "I-6",
+        "I-7",
+        "I-8"
+      ],
+      "nets": [
+        "GND",
+        "BASE1",
+        "WIN1"
+      ]
+    },
+    {
+      "id": "Q2",
+      "part": "P59",
+      "revision": 1,
+      "step": "npn",
+      "holes": [
+        "L-12",
+        "L-13",
+        "L-14"
+      ],
+      "nets": [
+        "GND",
+        "BASE2",
+        "WIN2"
+      ]
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "step": "lamps",
+      "holes": [
+        "F-7",
+        "F-8"
+      ],
+      "nets": [
+        "L1",
+        "WIN1"
+      ]
+    },
+    {
+      "id": "LED2",
+      "part": "P13",
+      "revision": 1,
+      "step": "lamps",
+      "holes": [
+        "H-18",
+        "I-18"
+      ],
+      "nets": [
+        "L2",
+        "WIN2"
+      ]
+    },
+    {
+      "id": "SW1",
+      "part": "P14",
+      "revision": 1,
+      "step": "buttons",
+      "holes": [
+        "J-7"
+      ],
+      "nets": [
+        "BASE1",
+        "BASE1",
+        "PUSH1",
+        "PUSH1"
+      ],
+      "dir": "down"
+    },
+    {
+      "id": "SW2",
+      "part": "P14",
+      "revision": 1,
+      "step": "buttons",
+      "holes": [
+        "K-16"
+      ],
+      "nets": [
+        "PUSH2",
+        "PUSH2",
+        "BASE2",
+        "BASE2"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    }
+  ],
+  "wires": [],
+  "bridges": [
+    [
+      "J-10",
+      "J-9"
+    ],
+    [
+      "J-16",
+      "K-16"
+    ],
+    [
+      "I-7",
+      "J-7"
+    ],
+    [
+      "J-7",
+      "J-6"
+    ],
+    [
+      "M-16",
+      "N-16"
+    ],
+    [
+      "I-14",
+      "J-14"
+    ],
+    [
+      "B-11",
+      "C-11"
+    ],
+    [
+      "C-11",
+      "D-11"
+    ],
+    [
+      "D-14",
+      "E-14"
+    ]
+  ],
+  "rails": [
+    {
+      "id": "wvcc",
+      "net": "VCC",
+      "step": "power",
+      "color": "#c43f36",
+      "paths": [
+        [
+          "C-5",
+          "B-5",
+          "B-7"
+        ]
+      ]
+    },
+    {
+      "id": "wrail",
+      "net": "RAIL",
+      "step": "power",
+      "color": "#007d80",
+      "paths": [
+        [
+          "D-11",
+          "D-14"
+        ]
+      ]
+    },
+    {
+      "id": "wgnd",
+      "net": "GND",
+      "step": "ground",
+      "color": "#34465c",
+      "paths": [
+        [
+          "C-3",
+          "I-3",
+          "I-6"
+        ],
+        [
+          "L-12",
+          "N-12",
+          "N-5",
+          "I-5"
+        ]
+      ]
+    },
+    {
+      "id": "wl1",
+      "net": "L1",
+      "step": "signals",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "D-7",
+          "F-7"
+        ]
+      ]
+    },
+    {
+      "id": "wl2",
+      "net": "L2",
+      "step": "signals",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "D-18",
+          "H-18"
+        ]
+      ]
+    },
+    {
+      "id": "wbase2",
+      "net": "BASE2",
+      "step": "signals",
+      "color": "#176e87",
+      "paths": [
+        [
+          "L-13",
+          "M-13",
+          "M-16"
+        ]
+      ]
+    },
+    {
+      "id": "wwin1",
+      "net": "WIN1",
+      "step": "signals",
+      "color": "#5b7a1f",
+      "paths": [
+        [
+          "F-15",
+          "C-15"
+        ],
+        [
+          "I-8",
+          "F-8",
+          "F-16"
+        ]
+      ]
+    },
+    {
+      "id": "wwin2",
+      "net": "WIN2",
+      "step": "signals",
+      "color": "#007d80",
+      "paths": [
+        [
+          "I-18",
+          "I-14"
+        ],
+        [
+          "J-14",
+          "L-14"
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Quick-draw button game",
+      "say": "Two players, two buttons. The first to press and hold lights their own lamp and locks the other player out. Two transistors make the call.\nDraft for review. Not bench tested. Use only a regulated 5 V DC supply. D1 is there to block a reversed supply. The lock lasts while the winner holds the button, so nobody lets go until the lamps have been read."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect power. Use isolated pads, 20 columns by 14 rows, with the long edge facing you. Rows run A to N from the far edge. Columns run 1 to 20 from the left. F-5 means row F, column 5. Hole names stay the same when you turn the board over."
+    },
+    {
+      "id": "guard",
+      "phase": "place",
+      "title": "Fit the protection diode",
+      "say": "Read the marking on the glass: D1 is BAT85S. Hold each lead beside the glass while you bend it. Put the plain end at {D1.1} and the black band end at {D1.2}."
+    },
+    {
+      "id": "lampres",
+      "phase": "place",
+      "title": "Fit the four lamp resistors",
+      "say": "Put 330 Ω R1 (orange, orange, brown) at {R1.1} and {R1.2}. Put 330 Ω R3 at {R3.1} and {R3.2}. Put 1 kΩ R2 (brown, black, red) at {R2.1} and {R2.2}. Put 1 kΩ R4 at {R4.1} and {R4.2}."
+    },
+    {
+      "id": "baseres",
+      "phase": "place",
+      "title": "Fit the four base resistors",
+      "say": "Put 4.7 kΩ R5 (yellow, violet, red) at {R5.1} and {R5.2}. Put 4.7 kΩ R6 at {R6.1} and {R6.2}. Put 47 kΩ R7 (yellow, violet, orange) at {R7.1} and {R7.2}. Put 47 kΩ R8 at {R8.1} and {R8.2}. The two values differ only in the third band. R7 and R8 keep each transistor off while its button is up."
+    },
+    {
+      "id": "npn",
+      "phase": "place",
+      "title": "Fit two 2N3904 transistors",
+      "say": "With the flat side toward row N, the leads are emitter, base, collector from left to right. Q1 goes at {Q1.1}, {Q1.2} and {Q1.3}. Q2 goes at {Q2.1}, {Q2.2} and {Q2.3}. A BC547 has the opposite lead order and would sit backwards here, so read the marking. Leave each body about 4 mm above the board."
+    },
+    {
+      "id": "lamps",
+      "phase": "place",
+      "title": "Fit both LEDs",
+      "say": "Put the red LED1 with its long lead at {LED1.1} and its short lead, on the flat side, at {LED1.2}. Put the green LED2 with its long lead at {LED2.1} and its short lead at {LED2.2}."
+    },
+    {
+      "id": "buttons",
+      "phase": "place",
+      "title": "Fit both buttons",
+      "say": "Fit the legs of SW1 at {SW1.1}, {SW1.2}, {SW1.3} and {SW1.4}. Ease them out gently to reach the holes and stop if they need force. Fit SW2 the same way at {SW2.1}, {SW2.2}, {SW2.3} and {SW2.4}. SW1 is the red player and SW2 is the green player.\nBefore soldering, check each button with a meter. Legs 1 and 2, listed first, are always joined. So are legs 3 and 4. The two pairs join only while you press."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Fit the supply terminal",
+      "say": "Fit J1 with its wire openings toward row A. Test the pins at {J1.1} and {J1.2} and stop if they do not slide in freely. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder and trim the leads",
+      "say": "Tape the parts in place and turn the board over its long edge. Solder {joints} joints, each lead to its own pad. Let each joint cool, then trim the leads just above the solder. Wear eye protection and hold each lead while you cut it. Look for stray solder between pads."
+    },
+    {
+      "id": "bridges",
+      "phase": "solder",
+      "flip": true,
+      "title": "Bridge nine pairs",
+      "say": "Join the {bridges} neighbouring pairs listed below. Use a lead offcut if the solder will not span the gap."
+    },
+    {
+      "id": "power",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the supply",
+      "say": "Shape bare tinned wire along the routes below and solder it at each named lead. VCC is the short wire before D1. RAIL is the protected supply after D1. Keep the two apart."
+    },
+    {
+      "id": "ground",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the ground",
+      "say": "Form the ground routes and solder them at each named lead. They must not touch the supply wires."
+    },
+    {
+      "id": "signals",
+      "phase": "solder",
+      "flip": true,
+      "title": "Cross the two sides over",
+      "say": "WIN1 runs from Q1 to R6, which feeds the green player’s button. WIN2 runs from Q2 to R5, which feeds the red player’s button. That crossover is the lock. Form the remaining routes one net at a time and trim any loose ends."
+    },
+    {
+      "id": "measure",
+      "phase": "solder",
+      "flip": true,
+      "title": "Measure the resistors",
+      "say": "Leave the supply disconnected. Short the meter probes together first, then set the meter to ohms. From {D1.2} to {LED1.1}, red probe first, it should settle near 330 Ω, which is R1. From {D1.2} to {LED2.1}, red probe first, it should settle near 330 Ω, which is R3. From {Q1.3} to {D1.2}, red probe first, it should settle near 1 kΩ, which is R2. From {Q2.3} to {D1.2}, red probe first, it should settle near 1 kΩ, which is R4. From {Q2.3} to {R5.2}, red probe first, it should settle near 4.7 kΩ, which is R5. From {Q1.3} to {R6.2}, red probe first, it should settle near 4.7 kΩ, which is R6. From {J1.1} to {Q1.2}, red probe first, it should settle near 47 kΩ, which is R7. From {J1.1} to {Q2.2}, red probe first, it should settle near 47 kΩ, which is R8. A reading that is far out means a wrong value, an open joint or stray solder. Fix it before the next step."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Look at the component side first. The black band of D1 is at {D1.2}. The flat edge of LED1 is at {LED1.2}. The flat edge of LED2 is at {LED2.2}. The flat face of Q1 looks toward row N, with the emitter at {Q1.1} and the collector at {Q1.3}. The flat face of Q2 looks toward row N, with the emitter at {Q2.1} and the collector at {Q2.3}. Fix anything that differs before you go on.\nSet the meter to continuity. Short the probes together so you know its beep. Red probe on {J1.2} and black on {J1.1} must not keep beeping. Verify continuity from {D1.2} to {R1.1}, {R2.1}, {R3.1} and {R4.1}, from {J1.1} to {Q1.1}, {Q2.1}, {R7.2} and {R8.2}, from {Q1.3} to {LED1.2}, {R6.1} and {R2.2}, from {Q2.3} to {LED2.2}, {R5.1} and {R4.2}, from {Q1.2} to {R7.1}, {SW1.1} and {SW1.2}, from {Q2.2} to {R8.1}, {SW2.3} and {SW2.4}, from {R5.2} to {SW1.3} and {SW1.4}, from {R6.2} to {SW2.1} and {SW2.2}, from {J1.2} to {D1.1}, from {LED1.1} to {R1.2}, from {LED2.1} to {R3.2}. These pairs must not keep beeping: {D1.2} and {Q1.3}; {J1.1} and {R5.2}; {LED1.1} and {Q1.3}; {LED2.1} and {Q2.3}; {Q1.2} and {J1.1}; {Q1.2} and {Q1.3}; {Q2.2} and {J1.1}; {Q2.2} and {Q2.3}; {R5.2} and {Q1.3}; {R6.2} and {Q2.3}. Hold SW1 down: {SW1.1} and {SW1.3} should beep. Let go: the beep should stop. Hold SW2 down: {SW2.1} and {SW2.3} should beep. Let go: the beep should stop. Stop if any check fails."
+    },
+    {
+      "id": "power-on",
+      "phase": "finish",
+      "title": "Play a round",
+      "say": "With power off, connect regulated 5 V to {J1.2} and return to {J1.1}. Set a current limit near 50 mA if the supply has one. Both lamps stay dark. Hold SW1 and the red lamp lights. Keep holding it and press SW2: nothing changes. Let go of both, then try it the other way round.\nTo play, one person says go. Both players press and keep holding. The lit lamp is the winner. Presses within about five milliseconds of each other are too close to call, because button contacts bounce. If the winner lets go first while the other still holds, the other lamp lights instead. If one lamp never lights, disconnect and check that its flat edge is at the listed hole, then check which way round its transistor sits. Disconnect at once if anything gets hot."
+    }
+  ]
+}

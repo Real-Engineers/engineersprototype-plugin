@@ -1,0 +1,33 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Press both buttons to light an LED (series)",
+  "aliases": [
+    "two buttons in series",
+    "both buttons LED",
+    "two button AND circuit",
+    "series switches"
+  ],
+  "difficulty": "beginner",
+  "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf",
+  "patterns": [
+    { "id": "W03", "revision": 1 }
+  ],
+  "supply": { "volts": 5, "kind": "regulated DC", "positive": "J1.2", "negative": "J1.1" },
+  "expected": "The red LED lights only while both normally open buttons are held, at about 9.4 mA with a 5 V supply and the typical 1.9 V LED drop. With one button or none it is dark.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": ["draft design", "source comparison", "nominal design calculation"],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Dry-fit the B3F-1000 legs. Their native 6.5 by 4.5 mm spacing has to be formed to 7.62 by 5.08 mm.",
+      "Run the unpowered switch checks and the four-way power test on a built board.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

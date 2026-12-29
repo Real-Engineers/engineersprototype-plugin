@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "B02",
+  "revision": 1,
+  "mode": "build",
+  "title": "5 V power indicator",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P03",
+      "revision": 2,
+      "step": "res",
+      "holes": [
+        "G-5",
+        "G-9"
+      ],
+      "nets": [
+        "VCC",
+        "LIGHT"
+      ]
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "step": "led",
+      "holes": [
+        "G-13",
+        "H-13"
+      ],
+      "nets": [
+        "LIGHT",
+        "GND"
+      ]
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    }
+  ],
+  "rails": [
+    {
+      "id": "rail0",
+      "net": "GND",
+      "step": "routes",
+      "color": "#2f4858",
+      "paths": [
+        [
+          "C-3",
+          "K-3",
+          "K-13",
+          "H-13"
+        ]
+      ]
+    },
+    {
+      "id": "rail1",
+      "net": "VCC",
+      "step": "routes",
+      "color": "#b33d36",
+      "paths": [
+        [
+          "C-5",
+          "G-5"
+        ]
+      ]
+    },
+    {
+      "id": "rail2",
+      "net": "LIGHT",
+      "step": "routes",
+      "color": "#176e87",
+      "paths": [
+        [
+          "G-9",
+          "G-13"
+        ]
+      ]
+    }
+  ],
+  "solder": {
+    "joints": "joints"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "5 V power indicator",
+      "say": "A red LED shows when the regulated supply is on. The series resistor limits its current.\nDraft for review. Use a 20 × 14 isolated-pad board. Check component fit and polarity with all power disconnected."
+    },
+    {
+      "id": "res",
+      "phase": "place",
+      "title": "Fit 330 Ω",
+      "say": "Bend the orange, orange, brown resistor to {R1.1} and {R1.2}."
+    },
+    {
+      "id": "led",
+      "phase": "place",
+      "title": "Check LED polarity",
+      "say": "Fit the long leg at {LED1.1} and the flat-side leg at {LED1.2}."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Face the connector outward",
+      "say": "Fit J1 with its openings toward row A. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "title": "Solder the leads",
+      "say": "Tape the parts in place and turn the board over. Solder {joints} joints. Inspect each pad for stray solder.",
+      "flip": true
+    },
+    {
+      "id": "routes",
+      "phase": "solder",
+      "title": "Wire the underside",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Check the return from {LED1.2} to {J1.1}. Measure about 330 Ω across R1. Confirm no short across J1. Inspect neighboring pads for shorts before continuing."
+    },
+    {
+      "id": "power",
+      "phase": "finish",
+      "title": "Try the circuit",
+      "say": "With power off connect regulated 5 V to {J1.2} and return to {J1.1}. Confirm the signs before enabling power. The LED should glow steadily. Disconnect immediately if it stays dark."
+    }
+  ]
+}

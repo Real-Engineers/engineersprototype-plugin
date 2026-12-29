@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "B15",
+  "revision": 1,
+  "mode": "build",
+  "title": "Either button lights the lamp",
+  "board": { "id": "T01", "revision": 2 },
+  "supplies": [
+    { "kind": "external", "description": "Regulated current-limited 5 V DC supply and leads", "quantity": 1 },
+    { "kind": "tool", "description": "Soldering iron with stand", "quantity": 1 },
+    { "kind": "tool", "description": "Wire cutters and stripper", "quantity": 1 },
+    { "kind": "tool", "description": "Multimeter with continuity and resistance ranges", "quantity": 1 },
+    { "kind": "tool", "description": "Small terminal screwdriver", "quantity": 1 },
+    { "kind": "consumable", "description": "Electronics solder, tape and about 30 cm of bare tinned wire", "quantity": 1 }
+  ],
+  "parts": [
+    { "id": "R1", "part": "P03", "revision": 2, "step": "res", "holes": ["E-5", "I-5"], "nets": ["VCC", "FEED"] },
+    { "id": "SW1", "part": "P14", "revision": 1, "step": "buttons", "holes": ["G-7"], "nets": ["LAMP", "LAMP", "FEED", "FEED"], "dir": "right" },
+    { "id": "SW2", "part": "P14", "revision": 1, "step": "buttons", "holes": ["G-13"], "nets": ["LAMP", "LAMP", "FEED", "FEED"], "dir": "right" },
+    { "id": "LED1", "part": "P06", "revision": 2, "step": "lamp", "holes": ["D-18", "D-19"], "nets": ["LAMP", "GND"] },
+    { "id": "J1", "part": "P09", "revision": 2, "step": "terminal", "holes": ["C-3"], "nets": ["GND", "VCC"], "dir": "right" }
+  ],
+  "rails": [
+    { "id": "rail0", "net": "GND", "step": "routes", "color": "#2f4858", "paths": [["C-3", "M-3", "M-20", "D-20", "D-19"]] },
+    { "id": "rail1", "net": "VCC", "step": "routes", "color": "#b33d36", "paths": [["C-5", "E-5"]] },
+    { "id": "rail2", "net": "FEED", "step": "feed", "color": "#176e87", "paths": [["I-5", "I-7"], ["I-5", "K-5", "K-13", "I-13"]] },
+    { "id": "rail3", "net": "LAMP", "step": "out", "color": "#8d4cbb", "paths": [["G-10", "E-10", "E-18", "D-18"], ["G-16", "E-16"]] }
+  ],
+  "solder": { "joints": "joints" },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Either button lights the lamp",
+      "say": "The red LED lights while you hold either button, or both. The buttons are wired side by side, so each one gives the current its own way through.\nDraft for review. It has not been built or tested. Use a 20 × 14 isolated-pad board and a regulated 5 V supply. This build has no reverse-polarity protection."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect all power. Keep a long edge facing you. Rows run A to N from the top and columns count from 1 on the left, so G-7 means row G, column 7."
+    },
+    {
+      "id": "res",
+      "phase": "place",
+      "title": "Fit the 330 Ω resistor",
+      "say": "Check the colour bands: orange, orange, brown, gold. Put R1 flat between {R1.1} and {R1.2}. Either way round is fine."
+    },
+    {
+      "id": "buttons",
+      "phase": "place",
+      "title": "Fit both buttons the same way",
+      "say": "Each button has legs on two opposite sides. Turn both buttons so those sides face left and right.\nThe two legs in one row are always joined inside. Pressing joins the two rows. Check this with the meter before fitting.\nPut SW1 at {SW1.1}, {SW1.2}, {SW1.3} and {SW1.4}. Put SW2 at {SW2.1}, {SW2.2}, {SW2.3} and {SW2.4}. Ease the legs out to reach. Stop if a button will not seat without force."
+    },
+    {
+      "id": "lamp",
+      "phase": "place",
+      "title": "Fit the red LED",
+      "say": "Put the long leg at {LED1.1}. Put the short leg, on the flat side of the rim, at {LED1.2}."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Face the connector outward",
+      "say": "Fit J1 with its wire openings toward row A. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder the leads",
+      "say": "Tape the parts in place and flip the board over its long edge. Row A is now nearest you and column 1 is still on the left. Solder {joints} joints. Let each joint cool, then trim each lead just above the solder. Check each pad for stray solder. Do not wash the board, because the buttons are not sealed."
+    },
+    {
+      "id": "routes",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire ground and plus",
+      "say": "Follow the route tables below. Run bare tinned wire along the named holes. Solder it at both ends and at each corner. The long ground wire runs along column 3, row M and column 20 to the LED."
+    },
+    {
+      "id": "feed",
+      "phase": "solder",
+      "flip": true,
+      "title": "Feed both buttons",
+      "say": "Run one wire from {R1.2} to {SW1.3}. Run a second from {R1.2} to row K, along to column 13 and in to {SW2.3}."
+    },
+    {
+      "id": "out",
+      "phase": "solder",
+      "flip": true,
+      "title": "Join both buttons to the LED",
+      "say": "Run a wire from {SW1.2} to row E, along to column 18 and on to {LED1.1}. Add a short wire from {SW2.2} to E-16 and solder both wires together there."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Prove each button switches",
+      "say": "Leave the supply disconnected. Stop and fix any result that differs. Where a button must be held, clip the probes on or ask someone to hold the button.\nOn continuity, {J1.1} to {J1.2} never beeps, with or without the buttons held.\nOn resistance, {J1.2} to {SW1.3} reads about 330 Ω.\nOn continuity, put the probes on {SW1.3} and {LED1.1}. With no button held it is silent. A beep here means a button is bypassed.\nHold only SW1: it beeps. Let go: silent.\nHold only SW2: it beeps. Let go: silent.\n{LED1.2} to {J1.1} beeps.\n{LED1.1} to {LED1.2} must not beep. The LED’s flat side is at {LED1.2}."
+    },
+    {
+      "id": "power",
+      "phase": "finish",
+      "title": "Try all four ways",
+      "say": "With power off, connect regulated 5 V plus to {J1.2} and minus to {J1.1}. If your supply has a current limit, set it near 50 mA. Switch on. The LED stays dark.\nHold SW1 alone: it lights. Let go. Hold SW2 alone: it lights. Let go. Hold both: it lights, no brighter than with one. Let go of both: dark.\nSwitch off if you see anything else or anything gets warm."
+    }
+  ]
+}

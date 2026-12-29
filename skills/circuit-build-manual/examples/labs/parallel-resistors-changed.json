@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "parallel-resistors-changed",
+  "revision": 1,
+  "title": "Resistors in parallel",
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "holes": [
+        "C-8"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "step": "place",
+      "dir": "right"
+    },
+    {
+      "id": "R1",
+      "part": "P01",
+      "revision": 2,
+      "holes": [
+        "F-10",
+        "F-14"
+      ],
+      "nets": [
+        "VCC",
+        "LED"
+      ],
+      "step": "place"
+    },
+    {
+      "id": "R2",
+      "part": "P02",
+      "revision": 2,
+      "holes": [
+        "J-10",
+        "J-14"
+      ],
+      "nets": [
+        "VCC",
+        "LED"
+      ],
+      "step": "place"
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "holes": [
+        "H-14",
+        "H-13"
+      ],
+      "nets": [
+        "LED",
+        "GND"
+      ],
+      "step": "place"
+    }
+  ],
+  "rails": [
+    {
+      "id": "path0",
+      "net": "VCC",
+      "paths": [
+        [
+          "C-10",
+          "F-10",
+          "J-10"
+        ]
+      ],
+      "step": "route",
+      "color": "#b84036"
+    },
+    {
+      "id": "path1",
+      "net": "LED",
+      "paths": [
+        [
+          "F-14",
+          "H-14",
+          "J-14"
+        ]
+      ],
+      "step": "route",
+      "color": "#354963"
+    },
+    {
+      "id": "path2",
+      "net": "GND",
+      "paths": [
+        [
+          "H-13",
+          "K-13",
+          "K-8",
+          "C-8"
+        ]
+      ],
+      "step": "route",
+      "color": "#977622"
+    }
+  ],
+  "solder": {
+    "joints": "join"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Resistors in parallel",
+      "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."
+    },
+    {
+      "id": "place",
+      "phase": "place",
+      "title": "Fit the parts",
+      "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Measure each resistor before fitting it; once they are joined in parallel they cannot be read one at a time. Fit R1 (1 kΩ, brown-black-red) at {R1.1} and {R1.2}. Fit R2 (47 kΩ, yellow-violet-orange) at {R2.1} and {R2.2}. LED long leg at {LED1.1}, flat edge at {LED1.2}."
+    },
+    {
+      "id": "join",
+      "phase": "solder",
+      "title": "Solder each pad",
+      "say": "Make {joints} separate joints. Trim the leads.",
+      "flip": true
+    },
+    {
+      "id": "route",
+      "phase": "solder",
+      "title": "Connect the paths",
+      "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.",
+      "flip": true
+    },
+    {
+      "id": "test",
+      "phase": "check",
+      "title": "Check before power",
+      "say": "With no power, check each path for continuity and rule out a short across J1. From {J1.2} to {LED1.1} the meter should read about 979 Ω, the two resistors in parallel. Then apply 5 V DC."
+    }
+  ]
+}

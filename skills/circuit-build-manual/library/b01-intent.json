@@ -1,0 +1,26 @@
+{
+  "reference": "TI xx555 Precision Timers SLFS022K, Table 4-1, astable operation and section 7.3",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "supply": "External 9 V battery through J1",
+  "board": "T01",
+  "parts": {
+    "R1": "P01", "R2": "P02", "R3": "P03", "C2": "P04", "C1": "P05",
+    "LED1": "P06", "U1": "P07", "X1": "P08", "J1": "P09"
+  },
+  "insert": { "chip": "U1", "socket": "X1" },
+  "connections": {
+    "VCC": ["J1.2", "X1.8", "X1.4", "R1.1", "C2.1"],
+    "GND": ["J1.1", "X1.1", "C1.2", "C2.2", "LED1.2"],
+    "DISCHARGE": ["X1.7", "R1.2", "R2.2"],
+    "TIMING": ["X1.2", "X1.6", "R2.1", "C1.1"],
+    "OUT": ["X1.3", "R3.2"],
+    "LED": ["R3.1", "LED1.1"]
+  },
+  "unused": ["X1.5"],
+  "manualChecks": [
+    "Explain counted holes and the board face before placement.",
+    "Give orientation cues for the socket, battery, LED and electrolytic.",
+    "Show the solder side and require continuity checks before inserting U1.",
+    "Describe expected blinking and state the unverified part ratings and fit."
+  ]
+}

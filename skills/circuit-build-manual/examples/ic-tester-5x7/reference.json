@@ -1,0 +1,39 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "modules",
+  "description": "74-series IC tester",
+  "aliases": [
+    "74-series IC tester",
+    "IC tester",
+    "74LS08 tester"
+  ],
+  "difficulty": "advanced",
+  "source": "https://www.ti.com/lit/ds/symlink/sn74ls08.pdf",
+  "patterns": [],
+  "supply": {
+    "volts": 5,
+    "kind": "USB only"
+  },
+  "expected": "Assembly only. A compatible tester must sample the four AND outputs and use the correct TTL levels. No pass or fail indication has been verified.",
+  "firmware": {
+    "available": false,
+    "requirements": "74LS08 outputs 3, 6, 8 and 11 go to Uno inputs D4, D7, D8 and D11. Verify the A3 ladder, display address, output levels and current limits before powering."
+  },
+  "review": {
+    "preparedBy": "Codex",
+    "date": "2026-12-20",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use.",
+      "Check 5 V gate drive and whether extra transient protection is needed for the exact internally driven buzzer. Do not power a bare coil.",
+      "Assembly only. Firmware is not included. 74LS08 outputs 3, 6, 8 and 11 go to Uno inputs D4, D7, D8 and D11. Verify the A3 ladder, display address, output levels and current limits before powering."
+    ]
+  }
+}

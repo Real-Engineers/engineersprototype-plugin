@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "solder": {
+    "joints": "joints",
+    "bridges": "bridges"
+  },
+  "id": "transistor-gain-changed",
+  "title": "Transistor current gain",
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "5 V regulated DC supply",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Solder, bare tinned wire and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P33",
+      "revision": 1,
+      "step": "resistors",
+      "holes": [
+        "F-5",
+        "F-9"
+      ],
+      "nets": [
+        "VCC",
+        "MID"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P01",
+      "revision": 2,
+      "step": "resistors",
+      "holes": [
+        "F-10",
+        "F-14"
+      ],
+      "nets": [
+        "MID",
+        "BASE"
+      ]
+    },
+    {
+      "id": "R3",
+      "part": "P03",
+      "revision": 2,
+      "step": "resistors",
+      "holes": [
+        "D-16",
+        "H-16"
+      ],
+      "nets": [
+        "VCC",
+        "COLL"
+      ]
+    },
+    {
+      "id": "Q1",
+      "part": "P59",
+      "revision": 1,
+      "step": "transistor",
+      "holes": [
+        "H-13",
+        "H-14",
+        "H-15"
+      ],
+      "nets": [
+        "GND",
+        "BASE",
+        "COLL"
+      ]
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    }
+  ],
+  "bridges": [
+    [
+      "F-9",
+      "F-10"
+    ],
+    [
+      "H-15",
+      "H-16"
+    ]
+  ],
+  "rails": [
+    {
+      "id": "supply",
+      "net": "VCC",
+      "step": "power",
+      "color": "#c43f36",
+      "paths": [
+        [
+          "C-5",
+          "C-16",
+          "D-16"
+        ],
+        [
+          "C-5",
+          "F-5"
+        ]
+      ]
+    },
+    {
+      "id": "zero",
+      "net": "GND",
+      "step": "power",
+      "color": "#34465c",
+      "paths": [
+        [
+          "C-3",
+          "J-3",
+          "J-13",
+          "H-13"
+        ]
+      ]
+    },
+    {
+      "id": "base",
+      "net": "BASE",
+      "step": "base",
+      "color": "#007d80",
+      "paths": [
+        [
+          "F-14",
+          "H-14"
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Transistor current gain",
+      "say": "A tiny base current controls a much larger collector current. Measure both and divide to find the gain of your own transistor.\nDraft for review. Not bench tested. Use only a regulated 5 V DC supply. This build has no reverse-polarity protection. A reversed 5 V supply stays inside the 2N3904’s 6 V limit, but nothing useful can be measured."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect power. Use isolated pads, 20 columns by 14 rows, with the long edge facing you. Rows run A to N from the far edge. Columns run 1 to 20 from the left. F-5 means row F, column 5. Hole names stay the same when you turn the board over."
+    },
+    {
+      "id": "resistors",
+      "phase": "place",
+      "title": "Fit three resistors",
+      "say": "Put 100 kΩ R1 (brown, black, yellow) at {R1.1} and {R1.2}. Put 1 kΩ R2 (brown, black, red) at {R2.1} and {R2.2}. Put 330 Ω R3 (orange, orange, brown) at {R3.1} and {R3.2}. Always keep R1 in place. It protects the base."
+    },
+    {
+      "id": "transistor",
+      "phase": "place",
+      "title": "Match the transistor pinout",
+      "say": "Q1 is a 2N3904. With its flat side toward row N, the leads are emitter at {Q1.1}, base at {Q1.2} and collector at {Q1.3}. A BC547 has the opposite lead order and would sit backwards here, so read the marking. Leave the body about 4 mm above the board."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Fit the supply terminal",
+      "say": "Fit J1 with its wire openings toward row A. Test the pins at {J1.1} and {J1.2} and stop if they do not slide in freely. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder and trim the leads",
+      "say": "Tape the parts in place and turn the board over its long edge. Solder {joints} joints, each lead to its own pad. Let each joint cool, then trim the leads just above the solder. Wear eye protection and hold each lead while you cut it. Look for stray solder between pads."
+    },
+    {
+      "id": "bridges",
+      "phase": "solder",
+      "flip": true,
+      "title": "Bridge two pairs",
+      "say": "Join the {bridges} neighbouring pairs listed below. One links R1 to R2 and the other links Q1 to R3."
+    },
+    {
+      "id": "power",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire power and ground",
+      "say": "Shape bare tinned wire along the routes below and solder it at each named lead."
+    },
+    {
+      "id": "base",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the base",
+      "say": "Run one short straight wire from R2 to the middle lead of Q1. Trim any loose ends."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Look at the component side first. The flat face of Q1 looks toward row N, with the emitter at {Q1.1} and the collector at {Q1.3}. Fix anything that differs before you go on.\nSet the meter to continuity. Short the meter probes together first so you know its beep. Red probe on {J1.2} and black on {J1.1} must not beep. Verify continuity from {J1.1} to {Q1.1}, from {J1.2} to both {R1.1} and {R3.1}, from {R2.2} to {Q1.2}, and from {R3.2} to {Q1.3}. These pairs must not beep: {Q1.1} and {Q1.2}; {Q1.2} and {Q1.3}; {Q1.1} and {Q1.3}; {R1.2} and {Q1.1}; {R1.1} and {R1.2}. Set the meter to ohms. From {J1.2} to {R1.2}, red probe first, it should read near 100 kΩ, which is R1. From {J1.2} to {Q1.2}, red probe first, it should read near 101 kΩ, which is R1 plus R2. From {J1.2} to {Q1.3} it should read near 330 Ω, which is R3. Then check every pair in the solder bridge table on the lab page. Stop if any check fails."
+    },
+    {
+      "id": "measure",
+      "phase": "finish",
+      "title": "Measure both currents",
+      "say": "With power off, connect regulated 5 V to {J1.2} and return to {J1.1}. Then switch on. Set the meter to DC volts before you touch a probe to the board. Never put a meter set to current across a part. Across R1, red on {R1.1} and black on {R1.2}, expect about 4.3 V. Across R3, red on {R3.1} and black on {R3.2}, expect about 2.8 V. Anything from 1.0 to 4.2 V can be normal because gain varies between transistors, and the ranges for the two settings overlap. Write down both readings. They are only worth comparing with the other setting if you keep the same transistor. If R3 reads 4.5 V or more, the transistor is fully on and the sum gives less than its real gain. Do not touch Q1 while you measure, because warmth raises its gain. Disconnect before you change anything."
+    }
+  ]
+}

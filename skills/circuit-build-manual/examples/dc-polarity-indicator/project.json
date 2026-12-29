@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "B10",
+  "revision": 1,
+  "mode": "build",
+  "title": "DC polarity indicator",
+  "board": { "id": "T01", "revision": 2 },
+  "supplies": [
+    { "kind": "external", "description": "Current-limited 5 V DC supply and leads", "quantity": 1 },
+    { "kind": "tool", "description": "Soldering iron with stand", "quantity": 1 },
+    { "kind": "tool", "description": "Wire cutters and stripper", "quantity": 1 },
+    { "kind": "tool", "description": "Multimeter with continuity mode", "quantity": 1 },
+    { "kind": "tool", "description": "Small terminal screwdriver", "quantity": 1 },
+    { "kind": "consumable", "description": "Electronics solder and tape", "quantity": 1 }
+  ],
+  "parts": [
+    { "id": "R1", "part": "P01", "revision": 2, "step": "res", "holes": ["G-5", "G-9"], "nets": ["VCC", "LIGHT"] },
+    { "id": "LED1", "part": "P13", "revision": 1, "step": "green", "holes": ["G-12", "H-12"], "nets": ["LIGHT", "GND"] },
+    { "id": "LED2", "part": "P06", "revision": 2, "step": "red", "holes": ["H-16", "G-16"], "nets": ["GND", "LIGHT"] },
+    { "id": "J1", "part": "P09", "revision": 2, "step": "terminal", "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"] }
+  ],
+  "rails": [
+    { "id": "rail0", "net": "GND", "step": "routes", "color": "#2f4858", "paths": [["C-3", "K-3", "K-16", "H-16"], ["K-12", "H-12"]] },
+    { "id": "rail1", "net": "VCC", "step": "routes", "color": "#b33d36", "paths": [["C-5", "G-5"]] },
+    { "id": "rail2", "net": "LIGHT", "step": "routes", "color": "#176e87", "paths": [["G-9", "G-16"]] }
+  ],
+  "solder": { "joints": "joints" },
+  "steps": [
+    { "id": "cover", "phase": "cover", "title": "Which wire is positive?", "say": "Green means the lead on the plus side of the terminal is positive. Red means the two leads are swapped. One 1 kΩ resistor limits the current for either light.\nDraft for review. For 5 V DC only. Measure an unknown supply first. Never connect mains or AC." },
+    { "id": "res", "phase": "place", "title": "Fit 1 kΩ", "say": "Disconnect all power. Use isolated pads, 20 columns by 14 rows, with rows A to N from the top. Bend the brown, black, red resistor to {R1.1} and {R1.2}." },
+    { "id": "green", "phase": "place", "title": "Green, long leg up", "say": "Fit the green long leg in the upper hole at {LED1.1} and the flat-side leg at {LED1.2}." },
+    { "id": "red", "phase": "place", "title": "Red, the other way round", "say": "The red LED faces the opposite way on purpose. Fit its long leg in the lower hole at {LED2.1} and the flat-side leg at {LED2.2}." },
+    { "id": "terminal", "phase": "place", "title": "Test terminal", "say": "Fit J1 with its openings toward row A. Mark {J1.1} minus and {J1.2} plus. These marks say what a correct lead order looks like. Leave all power disconnected." },
+    { "id": "joints", "phase": "solder", "title": "Solder the leads", "say": "Tape the parts in place and turn the board over. Solder {joints} joints. Let each joint cool, then trim each lead just above the solder. Inspect each pad for stray solder.", "flip": true },
+    { "id": "routes", "phase": "solder", "title": "Wire the underside", "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.", "flip": true },
+    { "id": "check", "phase": "check", "flip": true, "title": "Check without power", "say": "Confirm the two LEDs face opposite ways. Check continuity from {J1.1} to {LED1.2} and {LED2.1}, and from {LED1.1} to {LED2.2}. Measure about 1 kΩ from {J1.2} to {LED1.1}. Confirm no short across J1. Inspect neighboring pads for shorts before continuing." },
+    { "id": "test", "phase": "finish", "title": "Try it both ways", "say": "Set the supply to 5 V with a low current limit and switch it off. Connect plus to {J1.2} and minus to {J1.1}. Switch on and only green should light. Switch off, swap the two leads, switch on and only red should light. Disconnect if neither lights or anything heats up." }
+  ]
+}

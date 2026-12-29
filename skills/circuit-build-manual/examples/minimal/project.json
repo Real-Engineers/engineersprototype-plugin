@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1, "mode": "build", "id": "resistor-practice", "revision": 1,
+  "title": "Resistor practice", "board": { "id": "T01", "revision": 1 },
+  "parts": [
+    { "id": "R1", "part": "P01", "revision": 1, "step": "place", "holes": ["F-5", "F-9"], "nets": [null, null] }
+  ],
+  "solder": { "joints": "join" },
+  "steps": [
+    { "id": "cover", "phase": "cover", "title": "Practice board", "say": "One isolated resistor. Leave this board unpowered." },
+    { "id": "place", "phase": "place", "title": "Place R1", "say": "Place the 1 kΩ resistor at {R1.1} and {R1.2}." },
+    { "id": "join", "phase": "solder", "flip": true, "title": "Solder", "say": "Solder {joints} leads separately." },
+    { "id": "test", "phase": "check", "title": "Measure", "say": "Expect about 1 kΩ between {R1.1} and {R1.2}." }
+  ]
+}

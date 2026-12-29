@@ -1,0 +1,39 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Two independent push-button lights",
+  "aliases": [
+    "two push-button indicator lights",
+    "button lights"
+  ],
+  "difficulty": "beginner",
+  "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf",
+  "patterns": [
+    {
+      "id": "W03",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "Each normally open button switches its own LED. Both lights can be on together.",
+  "review": {
+    "preparedBy": "Codex",
+    "date": "2026-12-20",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "b08-ttl-adapter",
+  "revision": 1,
+  "mode": "build",
+  "title": "B08 74HCT125 sense adapter",
+  "board": {"id":"T01","revision":2},
+  "supplies": [],
+  "parts": [
+    {"id": "INPUT","part": "P29","revision": 1,"step": "headers","holes": ["A-3"],"dir": "right","nets": ["LS3","LS6","LS8","LS11","5V","GND",null]},
+    {"id": "OUTPUT","part": "P29","revision": 1,"step": "headers","holes": ["N-12"],"dir": "right","nets": ["D4","D7","D8","D11",null,null,null]},
+    {"id": "U2","part": "P31","revision": 1,"step": "buffer","holes": ["D-7"],"dir": "down","nets": ["GND","LS3","Sense4","GND","LS6","Sense7","GND","Sense8","LS8","GND","Sense11","LS11","GND","5V"]},
+    {"id": "C2","part": "P04","revision": 2,"step": "buffer","holes": ["D-11","D-12"],"nets": ["5V","GND"]},
+    {"id": "RP1","part": "P02","revision": 2,"step": "buffer","holes": ["E-6","E-2"],"nets": ["LS3","GND"]},
+    {"id": "RP2","part": "P02","revision": 2,"step": "buffer","holes": ["H-6","H-2"],"nets": ["LS6","GND"]},
+    {"id": "RP3","part": "P02","revision": 2,"step": "buffer","holes": ["I-11","I-15"],"nets": ["LS8","GND"]},
+    {"id": "RP4","part": "P02","revision": 2,"step": "buffer","holes": ["F-12","F-16"],"nets": ["LS11","GND"]},
+    {"id": "RO1","part": "P01","revision": 2,"step": "buffer","holes": ["F-6","F-2"],"nets": ["Sense4","D4"]},
+    {"id": "RO2","part": "P01","revision": 2,"step": "buffer","holes": ["I-6","I-2"],"nets": ["Sense7","D7"]},
+    {"id": "RO3","part": "P01","revision": 2,"step": "buffer","holes": ["J-11","J-15"],"nets": ["Sense8","D8"]},
+    {"id": "RO4","part": "P01","revision": 2,"step": "buffer","holes": ["G-12","G-16"],"nets": ["Sense11","D11"]}
+  ],
+  "rails": [
+    {"id": "BufferSense4","step": "buffer-routes","net": "Sense4","color": "#38649b","paths": [["F-7","F-6"]]},
+    {"id": "BufferLS8","step": "buffer-routes","net": "LS8","color": "#38649b","paths": [["A-5","D-8","F-8","G-9","H-9","I-10"],["I-10","I-11"]]},
+    {"id": "BufferD11","step": "buffer-routes","net": "D11","color": "#38649b","paths": [["N-15","K-15","J-16","G-16"]]},
+    {"id": "BufferLS11","step": "buffer-routes","net": "LS11","color": "#38649b","paths": [["A-6","D-9","E-9","F-10"],["F-10","F-12"]]},
+    {"id": "BufferD4","step": "buffer-routes","net": "D4","color": "#38649b","paths": [["N-12","N-11","K-8","K-7","F-2"]]},
+    {"id": "Buffer5V","step": "rail-5v","net": "5V","color": "#e0463b","paths": [["A-7","D-10"],["D-10","D-11"]]},
+    {"id": "BufferSense11","step": "buffer-routes","net": "Sense11","color": "#38649b","paths": [["G-10","G-12"]]},
+    {"id": "BufferLS6","step": "buffer-routes","net": "LS6","color": "#38649b","paths": [["A-4","C-4","D-5","G-5","H-6"],["H-6","H-7"]]},
+    {"id": "BufferD8","step": "buffer-routes","net": "D8","color": "#38649b","paths": [["N-14","K-14","J-15"]]},
+    {"id": "BufferD7","step": "buffer-routes","net": "D7","color": "#38649b","paths": [["N-13","M-12","M-11"],["M-9","M-7","L-6","L-5","I-2"]]},
+    {"id": "BufferSense8","step": "buffer-routes","net": "Sense8","color": "#38649b","paths": [["J-10","J-11"]]},
+    {"id": "BufferSense7","step": "buffer-routes","net": "Sense7","color": "#38649b","paths": [["I-7","I-6"]]},
+    {"id": "BufferLS3","step": "buffer-routes","net": "LS3","color": "#38649b","paths": [["A-3","B-3"],["B-5","C-5","D-6","E-6"],["E-6","E-7"]]},
+    {"id": "BufferGND","step": "rail-gnd","net": "GND","color": "#3d4a5c","paths": [["A-8","C-10","C-11","D-12"],["D-12","E-11","E-10"],["D-12","D-13","E-14","E-15","F-16"],["F-16","G-15","I-15"],["H-15","H-10"],["H-12","J-12","K-11","K-10","J-9","J-7"],["J-8","H-8","G-7"],["C-6","D-7"],["G-7","G-6"],["G-4","E-2"],["E-2","F-1","G-1","H-2"]]}
+  ],
+  "solder": {"joints":"joints"},
+  "steps": [
+    {"id": "cover","phase": "cover","title": "Build the B08 sense adapter","say": "Disconnect USB and all other power. Use the 20 × 14 isolated-pad board. This adapter is for the B08 74LS08 tester. Both boards share one supply and ground."},
+    {"id": "headers","phase": "place","title": "Fit the two headers","say": "Place the INPUT strip from {INPUT.1} and the OUTPUT strip from {OUTPUT.1}. Mark the ends and label each contact from the pin tables. Leave the unused contacts unconnected."},
+    {"id": "buffer","phase": "place","title": "Fit the buffer and resistors","say": "Fit the four 47 kΩ RP resistors and four 1 kΩ RO resistors. Set the 74HCT125 notch toward row A, with pin 1 at {U2.1}. Fit the 100 nF bypass at {C2.1} and {C2.2}."},
+    {"id": "wire-buffer","phase": "place","title": "Add the insulated wires","say": "Cut the top-side insulated wires to the listed lengths, including 4 mm of stripped conductor at each end. Route each wire through the holes in its table."},
+    {"id": "joints","phase": "solder","title": "Solder the leads","say": "Flip the board and solder {joints} lead and wire ends. Keep the joints on neighbouring isolated pads separate.","flip": true},
+    {"id": "rail-5v","phase": "solder","title": "Add the 5 V routes","say": "Keep power disconnected. Follow the 5 V table, including the short connection between {U2.14} and {C2.1}.","flip": true},
+    {"id": "rail-gnd","phase": "solder","title": "Add the ground routes","say": "Check the ground table. Pins 1, 4, 7, 10 and 13 of U2 go to ground, along with C2 return and the four input pull-downs.","flip": true},
+    {"id": "buffer-routes","phase": "solder","title": "Connect the four signal channels","say": "Follow each signal path. INPUT contacts 1 through 4 reach U2 inputs 2, 5, 9 and 12. Outputs 3, 6, 8 and 11 each reach their OUTPUT contact through a 1 kΩ resistor.","flip": true},
+    {"id": "check","phase": "check","title": "Check the adapter unpowered","say": "Check 5 V and ground for a sustained short. Verify each INPUT signal reaches its buffer input and 47 kΩ pull-down. Check each 1 kΩ resistor between its buffer output and OUTPUT contact. Check continuity within each net and isolation between neighbouring nets before connecting USB."}
+  ],
+  "bridges": [],
+  "links": [],
+  "wires": [
+    {"id": "WB1","step": "wire-buffer","net": "D7","path": ["M-11","M-9"],"color": "#38649b"},
+    {"id": "WB2","step": "wire-buffer","net": "LS3","path": ["B-3","B-5"],"color": "#38649b"},
+    {"id": "WB3","step": "wire-buffer","net": "GND","path": ["B-9","B-6","C-6"],"color": "#38649b"},
+    {"id": "WB4","step": "wire-buffer","net": "GND","path": ["G-6","G-4"],"color": "#38649b"}
+  ]
+}

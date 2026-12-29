@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "op-amp-amplifier",
+  "revision": 1,
+  "title": "Op-amp amplifier",
+  "mode": "build",
+  "board": {"id": "T01", "revision": 2},
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "X1", "part": "P08", "revision": 2, "holes": ["F-10"], "dir": "up", "nets": ["OUT", "FB", "IN", "GND", "GND", "HOLD", "HOLD", "VCC"], "step": "supply"},
+    {"id": "C1", "part": "P04", "revision": 2, "holes": ["B-9", "B-10"], "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "R1", "part": "P12", "revision": 1, "holes": ["H-3", "H-7"], "nets": ["VCC", "IN"], "step": "resistors"},
+    {"id": "R2", "part": "P01", "revision": 2, "holes": ["J-3", "J-7"], "nets": ["GND", "IN"], "step": "resistors"},
+    {"id": "R3", "part": "P12", "revision": 1, "holes": ["H-16", "H-12"], "nets": ["GND", "FB"], "step": "resistors"},
+    {"id": "R4", "part": "P12", "revision": 1, "holes": ["F-16", "F-12"], "nets": ["OUT", "FB"], "step": "resistors"},
+    {"id": "U1", "part": "P47", "revision": 1, "into": "X1", "step": "insert"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "GND", "paths": [["C-7", "B-7", "B-4", "C-4", "C-3"], ["B-9", "B-7"], ["C-10", "C-9", "B-9"], ["J-3", "I-3", "I-4", "C-4"], ["H-16", "G-16", "G-15", "C-15", "C-10"]], "step": "route", "color": "#977622"},
+    {"id": "path1", "net": "HOLD", "paths": [["E-7", "D-7"]], "step": "route", "color": "#007d80"},
+    {"id": "path2", "net": "VCC", "paths": [["F-7", "F-6", "C-6", "C-5"], ["H-3", "H-2", "K-2", "K-4", "J-4", "J-5", "F-5", "F-6"], ["B-10", "A-10", "A-3", "B-3", "B-2", "H-2"]], "step": "route", "color": "#b84036"},
+    {"id": "path3", "net": "IN", "paths": [["H-7", "G-7", "G-8", "D-8", "D-10"], ["J-7", "H-7"]], "step": "route", "color": "#354963"},
+    {"id": "path4", "net": "FB", "paths": [["F-12", "E-12", "E-10"], ["H-12", "F-12"]], "step": "route", "color": "#873c83"},
+    {"id": "path5", "net": "OUT", "paths": [["F-16", "F-17", "I-17", "I-11", "F-11", "F-10"]], "step": "route", "color": "#2f6f4e"}
+  ],
+  "solder": {"joints": "join"},
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "Op-amp amplifier", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Terminal, socket and capacitor", "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Fit the 8-pin socket with pin 1 at {X1.1} and pin 8 at {X1.8}. Leave the chip out. Fit the 100 nF capacitor (104) at {C1.1} and {C1.2}, either way."},
+    {"id": "resistors", "phase": "place", "title": "Resistors", "say": "Fit R1, 10 kΩ (brown-black-orange), at {R1.1} and {R1.2}. Fit R2, 1 kΩ (brown-black-red), at {R2.1} and {R2.2}. Fit R3, 10 kΩ (brown-black-orange), at {R3.1} and {R3.2}. Fit R4, 10 kΩ (brown-black-orange), at {R4.1} and {R4.2}."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power and the chip out, check each path for continuity. Then check every pair in the solder bridge table on the lab page. Then apply 5 V DC. From {X1.4} to {X1.8}, the supply pins of the chip, the meter should read 5 V. From {X1.4} to {X1.3} it should read about 0.45 V. Then disconnect power."},
+    {"id": "insert", "phase": "finish", "title": "Insert the LM358P", "say": "With power disconnected, line up the pin 1 mark with {X1.1} and press the chip in evenly. Then apply 5 V DC."}
+  ]
+}

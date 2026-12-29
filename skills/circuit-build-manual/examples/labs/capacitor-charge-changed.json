@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "capacitor-charge-changed",
+  "revision": 1,
+  "title": "Capacitor charging",
+  "mode": "build",
+  "board": {"id": "T01", "revision": 2},
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "SW1", "part": "P36", "revision": 1, "holes": ["F-7"], "dir": "right", "nets": ["CAP", "CAP", "DUMP", "DUMP"], "step": "switching"},
+    {"id": "R1", "part": "P02", "revision": 2, "holes": ["D-12", "D-16"], "nets": ["VCC", "CAP"], "step": "small"},
+    {"id": "R2", "part": "P03", "revision": 2, "holes": ["K-7", "K-3"], "nets": ["DUMP", "GND"], "step": "small"},
+    {"id": "C1", "part": "P39", "revision": 1, "holes": ["H-14", "H-16"], "nets": ["CAP", "GND"], "step": "capacitor"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "VCC", "paths": [["D-12", "C-12", "C-5"]], "step": "route", "color": "#b84036"},
+    {"id": "path1", "net": "CAP", "paths": [["H-14", "F-14", "F-10"], ["D-16", "F-16", "F-14"]], "step": "route", "color": "#007d80"},
+    {"id": "path2", "net": "DUMP", "paths": [["K-7", "H-7"]], "step": "route", "color": "#354963"},
+    {"id": "path3", "net": "GND", "paths": [["K-3", "C-3"], ["H-16", "I-16", "I-13", "G-13", "G-3"]], "step": "route", "color": "#977622"}
+  ],
+  "solder": {"joints": "join"},
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "Capacitor charging", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Screw terminal", "say": "Face J1 toward row A. Fit it at {J1.1} and {J1.2}. Mark {J1.1} negative and {J1.2} positive."},
+    {"id": "small", "phase": "place", "title": "Resistors", "say": "Fit R1, 47 kΩ (yellow-violet-orange), at {R1.1} and {R1.2}. Fit R2, 330 Ω (orange-orange-brown), at {R2.1} and {R2.2}."},
+    {"id": "switching", "phase": "place", "title": "Button", "say": "Fit SW1 at {SW1.1}, {SW1.2}, {SW1.3} and {SW1.4}. Check that the first two holes join only the last two when pressed."},
+    {"id": "capacitor", "phase": "place", "title": "Capacitor", "say": "Fit C1, 1000 µF, with its long + leg at {C1.1} and its striped − leg at {C1.2}. Backwards, it can burst."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power, check each path for continuity. Then check every pair in the solder bridge table on the lab page. Check the stripe on C1 once more: it must face {C1.2}. Then apply 5 V DC."}
+  ]
+}

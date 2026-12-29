@@ -1,0 +1,404 @@
+{
+  "W03": {
+    "revision": 1,
+    "status": "draft",
+    "description": "Normally open button input",
+    "aliases": [
+      "momentary switch",
+      "tactile pair"
+    ],
+    "ports": {
+      "supply": "supply connection",
+      "signal": "signal connection"
+    },
+    "parts": {
+      "button": {
+        "part": "P14",
+        "revision": 1,
+        "prefix": "SW",
+        "nets": [
+          "supply",
+          "supply",
+          "signal",
+          "signal"
+        ]
+      }
+    },
+    "privateNets": [],
+    "constraints": [
+      "Each row is one contact when dir is right. Rotate the joined pairs into columns with down.",
+      "Here the LED and resistor load the switched branch. A logic input instead needs a defined bias such as an internal pull-up with the common contact grounded."
+    ],
+    "example": {
+      "build": "B03",
+      "bindings": {
+        "supply": "VCC",
+        "signal": "SW1"
+      },
+      "placements": {
+        "button": {
+          "step": "buttons",
+          "holes": [
+            "E-7"
+          ],
+          "dir": "right"
+        }
+      }
+    }
+  },
+  "W04": {
+    "revision": 1,
+    "status": "draft",
+    "description": "555 one-shot timing network",
+    "aliases": [
+      "monostable",
+      "timed pulse"
+    ],
+    "ports": {
+      "supply": "supply connection",
+      "return": "return connection",
+      "trigger": "trigger connection",
+      "output": "output connection"
+    },
+    "parts": {
+      "socket": {
+        "part": "P08",
+        "revision": 2,
+        "prefix": "X",
+        "nets": [
+          "return",
+          "trigger",
+          "output",
+          "supply",
+          null,
+          "TIME",
+          "TIME",
+          "supply"
+        ]
+      },
+      "timer": {
+        "part": "P07",
+        "revision": 2,
+        "prefix": "U",
+        "into": "socket"
+      },
+      "series": {
+        "part": "P01",
+        "revision": 2,
+        "prefix": "R",
+        "nets": [
+          "MID",
+          "TIME"
+        ]
+      },
+      "timing": {
+        "part": "P02",
+        "revision": 2,
+        "prefix": "R",
+        "nets": [
+          "supply",
+          "MID"
+        ]
+      },
+      "pullup": {
+        "part": "P12",
+        "revision": 1,
+        "prefix": "R",
+        "nets": [
+          "trigger",
+          "supply"
+        ]
+      },
+      "capacitor": {
+        "part": "P05",
+        "revision": 2,
+        "prefix": "C",
+        "nets": [
+          "TIME",
+          "return"
+        ]
+      },
+      "bypass": {
+        "part": "P04",
+        "revision": 2,
+        "prefix": "C",
+        "nets": [
+          "supply",
+          "return"
+        ]
+      }
+    },
+    "privateNets": [
+      "TIME",
+      "MID"
+    ],
+    "constraints": [
+      "Use a short active-low trigger pulse and a separate switch. Keep reset high and tie threshold and discharge together.",
+      "Route supply bypass near the socket. Confirm timing capacitor polarity. Insert the timer only after checking the unpowered assembly."
+    ],
+    "example": {
+      "build": "B04",
+      "bindings": {
+        "supply": "VCC",
+        "return": "GND",
+        "trigger": "TRIG",
+        "output": "OUT"
+      },
+      "placements": {
+        "socket": {
+          "step": "socket",
+          "holes": [
+            "F-9"
+          ],
+          "dir": "down"
+        },
+        "timer": {
+          "step": "insert"
+        },
+        "series": {
+          "step": "timing",
+          "holes": [
+            "I-18",
+            "I-14"
+          ]
+        },
+        "timing": {
+          "step": "timing",
+          "holes": [
+            "F-14",
+            "F-18"
+          ]
+        },
+        "pullup": {
+          "step": "other",
+          "holes": [
+            "E-5",
+            "E-9"
+          ]
+        },
+        "capacitor": {
+          "step": "caps",
+          "holes": [
+            "J-15",
+            "K-15"
+          ]
+        },
+        "bypass": {
+          "step": "caps",
+          "holes": [
+            "D-12",
+            "D-13"
+          ]
+        }
+      }
+    }
+  },
+  "W05": {
+    "revision": 1,
+    "status": "draft",
+    "description": "Low-side buzzer driver",
+    "aliases": [
+      "2N7000 driver",
+      "active sounder"
+    ],
+    "ports": {
+      "supply": "supply connection",
+      "return": "return connection",
+      "drive": "drive connection"
+    },
+    "parts": {
+      "gate": {
+        "part": "P01",
+        "revision": 2,
+        "prefix": "R",
+        "nets": [
+          "drive",
+          "GATE"
+        ]
+      },
+      "bias": {
+        "part": "P12",
+        "revision": 1,
+        "prefix": "R",
+        "nets": [
+          "return",
+          "GATE"
+        ]
+      },
+      "driver": {
+        "part": "P15",
+        "revision": 1,
+        "prefix": "Q",
+        "nets": [
+          "return",
+          "GATE",
+          "BUZN"
+        ]
+      },
+      "load": {
+        "part": "P16",
+        "revision": 1,
+        "prefix": "BZ",
+        "nets": [
+          "supply",
+          "BUZN"
+        ]
+      }
+    },
+    "privateNets": [
+      "GATE",
+      "BUZN"
+    ],
+    "constraints": [
+      "Use a verified 5 V internally driven load. Confirm suppression requirements and rated current. Do not use a bare coil.",
+      "Check source, gate, drain and the flat face. The pull-down keeps the gate low until the switch closes."
+    ],
+    "example": {
+      "build": "B05",
+      "bindings": {
+        "supply": "VCC",
+        "return": "GND",
+        "drive": "SW"
+      },
+      "placements": {
+        "gate": {
+          "step": "bias",
+          "holes": [
+            "I-6",
+            "I-10"
+          ]
+        },
+        "bias": {
+          "step": "bias",
+          "holes": [
+            "L-8",
+            "L-12"
+          ]
+        },
+        "driver": {
+          "step": "fet",
+          "holes": [
+            "I-11",
+            "I-12",
+            "I-13"
+          ]
+        },
+        "load": {
+          "step": "sounder",
+          "holes": [
+            "I-18",
+            "I-15"
+          ]
+        }
+      }
+    }
+  },
+  "W06": {
+    "revision": 1,
+    "status": "draft",
+    "description": "Classic Nano on two socket strips",
+    "aliases": [
+      "module to header mapping",
+      "Nano headers"
+    ],
+    "ports": {
+      "red": "red connection",
+      "yellow": "yellow connection",
+      "green": "green connection",
+      "button": "button connection",
+      "return": "return connection"
+    },
+    "parts": {
+      "digital": {
+        "part": "P20",
+        "revision": 1,
+        "prefix": "HA",
+        "numbered": false,
+        "nets": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "button",
+          "green",
+          "yellow",
+          "red",
+          "return",
+          null,
+          null,
+          null
+        ]
+      },
+      "analog": {
+        "part": "P20",
+        "revision": 1,
+        "prefix": "HB",
+        "numbered": false,
+        "nets": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "controller": {
+        "part": "P19",
+        "revision": 1,
+        "prefix": "MCU",
+        "numbered": false,
+        "hosts": [
+          "digital",
+          "analog"
+        ]
+      }
+    },
+    "privateNets": [],
+    "constraints": [
+      "Use 15 female positions per row, six intervals apart. The D12 and D13 ends face USB.",
+      "Leave the module out during soldering. Check orientation, ground, adjacent pins and USB clearance before inserting it. Use INPUT_PULLUP for D5."
+    ],
+    "example": {
+      "build": "B06",
+      "bindings": {
+        "red": "D2",
+        "yellow": "D3",
+        "green": "D4",
+        "button": "D5",
+        "return": "GND"
+      },
+      "placements": {
+        "digital": {
+          "step": "headers",
+          "holes": [
+            "I-3"
+          ],
+          "dir": "right"
+        },
+        "analog": {
+          "step": "headers",
+          "holes": [
+            "O-3"
+          ],
+          "dir": "right"
+        },
+        "controller": {
+          "step": "insert"
+        }
+      }
+    }
+  }
+}

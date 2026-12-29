@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "B03",
+  "revision": 1,
+  "mode": "build",
+  "title": "Two independent push-button lights",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P03",
+      "revision": 2,
+      "step": "res",
+      "holes": [
+        "H-7",
+        "L-7"
+      ],
+      "nets": [
+        "SW1",
+        "L1"
+      ]
+    },
+    {
+      "id": "SW1",
+      "part": "P14",
+      "revision": 1,
+      "step": "buttons",
+      "holes": [
+        "E-7"
+      ],
+      "nets": [
+        "VCC",
+        "VCC",
+        "SW1",
+        "SW1"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "step": "lights",
+      "holes": [
+        "L-10",
+        "L-11"
+      ],
+      "nets": [
+        "L1",
+        "GND"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P03",
+      "revision": 2,
+      "step": "res",
+      "holes": [
+        "H-14",
+        "L-14"
+      ],
+      "nets": [
+        "SW2",
+        "L2"
+      ]
+    },
+    {
+      "id": "SW2",
+      "part": "P14",
+      "revision": 1,
+      "step": "buttons",
+      "holes": [
+        "E-14"
+      ],
+      "nets": [
+        "VCC",
+        "VCC",
+        "SW2",
+        "SW2"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "LED2",
+      "part": "P13",
+      "revision": 1,
+      "step": "lights",
+      "holes": [
+        "L-17",
+        "L-18"
+      ],
+      "nets": [
+        "L2",
+        "GND"
+      ]
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    }
+  ],
+  "rails": [
+    {
+      "id": "rail0",
+      "net": "GND",
+      "step": "routes",
+      "color": "#2f4858",
+      "paths": [
+        [
+          "C-3",
+          "N-3",
+          "N-18",
+          "L-18"
+        ],
+        [
+          "N-11",
+          "L-11"
+        ]
+      ]
+    },
+    {
+      "id": "rail1",
+      "net": "VCC",
+      "step": "routes",
+      "color": "#b33d36",
+      "paths": [
+        [
+          "C-5",
+          "E-5",
+          "E-14"
+        ]
+      ]
+    },
+    {
+      "id": "rail2",
+      "net": "SW1",
+      "step": "branches",
+      "color": "#176e87",
+      "paths": [
+        [
+          "G-7",
+          "H-7"
+        ]
+      ]
+    },
+    {
+      "id": "rail3",
+      "net": "L1",
+      "step": "branches",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "L-7",
+          "L-10"
+        ]
+      ]
+    },
+    {
+      "id": "rail4",
+      "net": "SW2",
+      "step": "branches",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "G-14",
+          "H-14"
+        ]
+      ]
+    },
+    {
+      "id": "rail5",
+      "net": "L2",
+      "step": "branches",
+      "color": "#377651",
+      "paths": [
+        [
+          "L-14",
+          "L-17"
+        ]
+      ]
+    }
+  ],
+  "solder": {
+    "joints": "joints"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Two independent push-button lights",
+      "say": "Press the left button for red or the right for green. Each branch has its own current limiter.\nDraft for review. Use a 20 × 14 isolated-pad board. Check component fit and polarity with all power disconnected."
+    },
+    {
+      "id": "res",
+      "phase": "place",
+      "title": "Fit two 330 Ω resistors",
+      "say": "Fit R1 from {R1.1} to {R1.2} and R2 from {R2.1} to {R2.2}."
+    },
+    {
+      "id": "buttons",
+      "phase": "place",
+      "title": "Measure the switch pairs",
+      "say": "Check the two pins along each row are joined at rest. Start SW1 at {SW1.1} and SW2 at {SW2.1}. Only a press should join the rows."
+    },
+    {
+      "id": "lights",
+      "phase": "place",
+      "title": "Install red, then green",
+      "say": "Put the red long leg at {LED1.1} and the green long leg at {LED2.1}. The flat sides go to {LED1.2} and {LED2.2}."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Face the connector outward",
+      "say": "Fit J1 with its openings toward row A. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "title": "Solder the leads",
+      "say": "Tape the parts in place and turn the board over. Solder {joints} joints. Inspect each pad for stray solder.",
+      "flip": true
+    },
+    {
+      "id": "routes",
+      "phase": "solder",
+      "title": "Wire the underside",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "branches",
+      "phase": "solder",
+      "title": "Wire each light separately",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Check each button is open between rows at rest. Press one at a time and check that only its own rows connect. Inspect neighboring pads for shorts before continuing."
+    },
+    {
+      "id": "power",
+      "phase": "finish",
+      "title": "Try the circuit",
+      "say": "With power off connect regulated 5 V to {J1.2} and return to {J1.1}. Confirm the signs before enabling power. At rest both LEDs stay dark. Press SW1 for red and SW2 for green. Release to switch off."
+    }
+  ]
+}

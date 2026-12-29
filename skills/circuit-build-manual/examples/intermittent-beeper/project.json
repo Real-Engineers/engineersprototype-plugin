@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "B16",
+  "revision": 1,
+  "mode": "build",
+  "title": "555 intermittent beeper",
+  "board": { "id": "T01", "revision": 2 },
+  "supplies": [
+    { "kind": "external", "description": "Regulated current-limited 5 V DC supply and leads", "quantity": 1 },
+    { "kind": "tool", "description": "Soldering iron with stand", "quantity": 1 },
+    { "kind": "tool", "description": "Wire cutters and stripper", "quantity": 1 },
+    { "kind": "tool", "description": "Multimeter with continuity and resistance modes", "quantity": 1 },
+    { "kind": "tool", "description": "Small terminal screwdriver", "quantity": 1 },
+    { "kind": "consumable", "description": "Electronics solder and tape", "quantity": 1 }
+  ],
+  "parts": [
+    { "id": "R1", "part": "P01", "revision": 2, "step": "timing", "holes": ["F-14", "F-18"], "nets": ["VCC", "DISCHARGE"] },
+    { "id": "R2", "part": "P02", "revision": 2, "step": "timing", "holes": ["H-14", "H-18"], "nets": ["TIMING", "DISCHARGE"] },
+    { "id": "R3", "part": "P03", "revision": 2, "step": "loads", "holes": ["I-4", "I-8"], "nets": ["LAMP", "OUT"] },
+    { "id": "R4", "part": "P10", "revision": 1, "step": "loads", "holes": ["A-20", "E-20"], "nets": ["VCC", "BUZN"] },
+    { "id": "X1", "part": "P08", "revision": 2, "step": "socket", "holes": ["F-9"], "dir": "down", "nets": ["GND", "TIMING", "OUT", "VCC", "CTRL", "TIMING", "DISCHARGE", "VCC"] },
+    { "id": "Q1", "part": "P15", "revision": 1, "step": "fet", "holes": ["K-17", "K-18", "K-19"], "nets": ["GND", "DISCHARGE", "BUZN"] },
+    { "id": "C2", "part": "P04", "revision": 2, "step": "caps", "holes": ["D-12", "D-13"], "nets": ["VCC", "GND"] },
+    { "id": "C3", "part": "P04", "revision": 2, "step": "caps", "holes": ["J-12", "J-13"], "nets": ["CTRL", "GND"] },
+    { "id": "C1", "part": "P05", "revision": 2, "step": "caps", "holes": ["J-15", "K-15"], "nets": ["TIMING", "GND"] },
+    { "id": "LED1", "part": "P06", "revision": 2, "step": "lamp", "holes": ["I-3", "H-3"], "nets": ["LAMP", "GND"] },
+    { "id": "BZ1", "part": "P16", "revision": 1, "step": "sounder", "holes": ["C-15", "C-18"], "nets": ["VCC", "BUZN"] },
+    { "id": "J1", "part": "P09", "revision": 2, "step": "terminal", "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"] },
+    { "id": "U1", "part": "P07", "revision": 2, "step": "insert", "into": "X1" }
+  ],
+  "wires": [
+    { "id": "W1", "step": "wire", "net": "VCC", "path": ["E-6", "E-12"], "color": "#c43f36" }
+  ],
+  "bridges": [["I-3", "I-4"], ["D-12", "E-12"], ["E-12", "F-12"], ["I-12", "J-12"]],
+  "links": [
+    { "path": ["F-14", "F-12"], "what": "R1 to socket pin 8" },
+    { "path": ["I-8", "H-8", "H-9"], "what": "R3 to socket pin 3" }
+  ],
+  "rails": [
+    { "id": "positive", "net": "VCC", "step": "power", "color": "#cf413b", "paths": [["C-5", "E-5", "E-6", "M-6", "M-9", "I-9"], ["E-12", "E-15", "A-15", "A-20"]] },
+    { "id": "zero", "net": "GND", "step": "ground", "color": "#34465c", "paths": [["C-3", "B-3", "B-13", "D-13"], ["B-9", "F-9"], ["B-3", "H-3"], ["B-3", "B-2", "N-2", "N-17", "K-17"], ["N-13", "J-13"], ["N-15", "K-15"]] },
+    { "id": "discharge", "net": "DISCHARGE", "step": "signals", "color": "#bd7a23", "paths": [["F-18", "H-18"], ["G-12", "G-18"], ["H-18", "K-18"]] },
+    { "id": "timingNet", "net": "TIMING", "step": "charge", "color": "#007d80", "paths": [["G-9", "G-10", "H-10", "H-14", "J-14", "J-15"]] },
+    { "id": "buzz", "net": "BUZN", "step": "buzz", "color": "#8d4cbb", "paths": [["K-19", "K-20", "C-20", "C-18"]] }
+  ],
+  "solder": { "joints": "solder", "bridges": "bridge", "folds": "fold" },
+  "steps": [
+    { "id": "cover", "phase": "cover", "title": "Beep, pause, beep", "say": "A 555 timer makes a 5 V buzzer beep about one and a half times a second while power is on. A red LED lights with each beep. Tap a part to see its holes.\nDraft for review. Never built or measured. Use a regulated, current-limited 5 V supply. This build has no reverse-polarity protection." },
+    { "id": "board", "phase": "place", "title": "Read the board", "say": "Disconnect all power. Use isolated pads, 20 columns by 14 rows. Keep the long edge facing you. Count rows A to N from the top and columns from 1 on the left. F-5 means row F, column 5." },
+    { "id": "wire", "phase": "place", "title": "Insulated supply wire", "say": "Cut W1 to the length in the wire table. Strip 4 mm at each end and bend both ends down. Lay the insulated section flat on top." },
+    { "id": "timing", "phase": "place", "title": "Timing resistors", "say": "R1 is 1 kΩ, brown-black-red, from {R1.1} to {R1.2}. R2 is 47 kΩ, yellow-violet-orange, from {R2.1} to {R2.2}." },
+    { "id": "loads", "phase": "place", "title": "LED and buzzer resistors", "say": "R3 is 330 Ω, orange-orange-brown, from {R3.1} to {R3.2}. R4 is 220 Ω, red-red-brown, from {R4.1} to {R4.2}. R4 goes across the buzzer and carries the buzzer coil's current when the transistor switches off. Do not leave it out." },
+    { "id": "socket", "phase": "place", "title": "Eight-pin socket", "say": "Place the socket with its notch toward row A and pin 1 at {X1.1}. Pin 8 goes at {X1.8}. Leave the chip out." },
+    { "id": "fet", "phase": "place", "title": "Match the transistor pinout", "say": "Touch a grounded metal object before handling the 2N7000. Confirm source, gate and drain on your exact part. Source goes in {Q1.1}, gate in {Q1.2} and drain in {Q1.3}. On a Microchip 2N7000 this puts the flat side toward row N. Stop if your part's pin order differs. Spread the outer leads gently, one pad from the middle lead." },
+    { "id": "caps", "phase": "place", "title": "Three capacitors", "say": "Put one 100 nF ceramic (104) at {C2.1} and {C2.2}, and the other at {C3.1} and {C3.2}, either way round. Gently spread the 10 µF capacitor's 2 mm leads to 2.54 mm without pulling on the base. Put its striped negative lead at {C1.2} and the positive lead at {C1.1}." },
+    { "id": "lamp", "phase": "place", "title": "Red LED", "say": "Put the long leg at {LED1.1} and the short leg, on the flat side, at {LED1.2}." },
+    { "id": "sounder", "phase": "place", "title": "Buzzer, plus toward the socket", "say": "Use the 12 mm 5 V active buzzer with its own drive circuit, not a bare coil or a passive sounder. Find the + mark on top. If it is printed on the sticker, mark that side of the case. Put the + pin at {BZ1.1} and the other pin at {BZ1.2}. Leave the sticker on until the soldering is done." },
+    { "id": "terminal", "phase": "place", "title": "Supply terminal", "say": "Face the wire openings toward row A. Fit the terminal at {J1.1} and {J1.2}. Stop if the pins do not slide in freely. Mark {J1.1} negative and {J1.2} positive. Leave the supply disconnected. Tape loose parts before flipping." },
+    { "id": "solder", "phase": "solder", "flip": true, "title": "Solder the leads", "say": "Flip over the long edge. Solder each lead to its own pad, {joints} joints in all. Leave the resistor leads named above long for folding.\nNow read R4 on its own, before any wire is run. Set the meter to ohms and probe its two joints at {R4.1} and {R4.2}. It must read about 220 Ω (209 to 231 Ω). Stop and fix the joints or the resistor if it does not." },
+    { "id": "bridge", "phase": "solder", "flip": true, "title": "Bridge adjacent pads", "say": "Join the {bridges} adjacent pairs listed below. Use a short lead offcut if needed." },
+    { "id": "fold", "phase": "solder", "flip": true, "title": "Fold resistor leads", "say": "Bend the {folds} leads along the listed routes and solder the ends." },
+    { "id": "power", "phase": "solder", "flip": true, "title": "Positive rail", "say": "Form bare wire along the two routes below. One runs from the terminal to socket pin 4. The other starts at E-12, the far end of W1, passes the buzzer's + pin and ends at R4.\nSolder each route to every pin it passes, including both ends of W1 at E-6 and E-12, the buzzer's + pin at {BZ1.1} and R4 at {R4.1}." },
+    { "id": "ground", "phase": "solder", "flip": true, "title": "Ground return", "say": "Run the routes below in order. Solder the branches to the main run, then solder all ground pins along the paths. The long run follows column 2 from B-2 to N-2, then row N to N-17, and ends at {Q1.1}." },
+    { "id": "signals", "phase": "solder", "flip": true, "title": "Discharge connection and gate", "say": "Join the two resistor ends at {R1.2} and {R2.2}. Solder the branch from socket pin 7 at {X1.7} where it meets that wire, then run from {R2.2} to the transistor gate at {Q1.2}." },
+    { "id": "charge", "phase": "solder", "flip": true, "title": "Timing connection", "say": "Follow the bends from socket pin 2 through pin 6 and R2 to the positive leg of C1." },
+    { "id": "buzz", "phase": "solder", "flip": true, "title": "Buzzer return", "say": "Run one wire from the drain at {Q1.3} to column 20, then along column 20 to R4's lead at {R4.2}. Solder it there, carry on to C-20, then across to {BZ1.2}. Solder it at {Q1.3} and {BZ1.2}. Do not let it touch {R4.1}, which is on +5 V." },
+    { "id": "check", "phase": "check", "flip": true, "title": "Check before power", "say": "Trim loose ends. No supply, no chip.\nThere must be no steady beep between: {J1.1} and {J1.2}; {Q1.1} and {Q1.2}; {Q1.2} and {Q1.3}; {X1.2} and {X1.1}; {X1.2} and {X1.3}; {X1.2} and {X1.5}; {X1.3} and {X1.4}; {X1.3} and {J1.1}; {C3.1} and {C3.2}; {LED1.1} and {LED1.2}. A short chirp while a capacitor charges is normal.\nThere must be continuity from {J1.1} to {X1.1}, {LED1.2}, {Q1.1}, {C1.2}, {C2.2} and {C3.2}. From {J1.2} to {X1.4}, {X1.8}, {BZ1.1}, {R4.1}, {C2.1} and {R1.1}. From {BZ1.2} to {R4.2} and {Q1.3}. From {X1.7} to {Q1.2}, from {X1.2} to {X1.6} and {C1.1}, from {X1.3} to {R3.2}, from {R3.1} to {LED1.1} and from {X1.5} to {C3.1}.\nSet the meter to ohms. Read about 1 kΩ from {X1.7} to {X1.8} and about 47 kΩ from {X1.6} to {X1.7}. From {BZ1.1} to {BZ1.2} expect about 220 Ω, or less because the buzzer is in parallel. Stop if it reads near zero, as with the probes touched together: the buzzer return is touching +5 V. Stop if it reads above 235 Ω: R4 is not connected. A lower reading does not by itself prove R4 is still connected, so look at its two joints again.\nFrom the component side, confirm the buzzer's + mark is on the {BZ1.1} side, C1's stripe is at {C1.2}, the LED's flat is at {LED1.2}, Q1's flat side faces row N and the socket notch faces row A. Stop if any check fails." },
+    { "id": "insert", "phase": "finish", "title": "Insert the NE555", "say": "With power still off, match the chip and socket notches. Seat U1 with pin 1 at {X1.1}. Check that no pin is bent under the body." },
+    { "id": "try", "phase": "finish", "title": "Listen for the beeps", "say": "Peel the sticker off the buzzer. Keep it away from your ear, as it is loud. Set the supply to 5 V with the current limit at about 150 mA, then switch it off. Connect minus to {J1.1} and plus to {J1.2} and switch it on. It should beep about one and a half times a second with the LED lit during each beep. The first beep is a little longer. If it sounds without a break and the LED stays dark, switch off, check that U1's notch faces row A and that every pin is in the socket, then reseat it. Disconnect if it behaves any other way or anything gets hot." }
+  ]
+}

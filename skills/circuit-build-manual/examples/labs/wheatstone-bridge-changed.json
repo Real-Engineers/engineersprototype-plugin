@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "wheatstone-bridge-changed",
+  "revision": 1,
+  "title": "Wheatstone bridge",
+  "mode": "build",
+  "board": {"id": "T01", "revision": 2},
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "R1", "part": "P12", "revision": 1, "holes": ["E-7", "E-11"], "nets": ["VCC", "LEFT"], "step": "resistors"},
+    {"id": "R2", "part": "P12", "revision": 1, "holes": ["H-7", "H-11"], "nets": ["GND", "LEFT"], "step": "resistors"},
+    {"id": "R3", "part": "P12", "revision": 1, "holes": ["E-18", "E-14"], "nets": ["VCC", "RIGHT"], "step": "resistors"},
+    {"id": "R4", "part": "P11", "revision": 1, "holes": ["H-18", "H-14"], "nets": ["GND", "RIGHT"], "step": "resistors"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "LEFT", "paths": [["H-11", "E-11"]], "step": "route", "color": "#007d80"},
+    {"id": "path1", "net": "RIGHT", "paths": [["H-14", "E-14"]], "step": "route", "color": "#354963"},
+    {"id": "path2", "net": "VCC", "paths": [["E-7", "C-7", "C-5"], ["E-18", "D-18", "D-7"]], "step": "route", "color": "#b84036"},
+    {"id": "path3", "net": "GND", "paths": [["H-7", "F-7", "F-6", "D-6", "D-4", "C-4", "C-3"], ["H-18", "I-18", "I-10", "H-10", "H-7"]], "step": "route", "color": "#977622"}
+  ],
+  "solder": {"joints": "join"},
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "Wheatstone bridge", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Screw terminal", "say": "Face J1 toward row A. Fit it at {J1.1} and {J1.2}. Mark {J1.1} negative and {J1.2} positive."},
+    {"id": "resistors", "phase": "place", "title": "Resistors", "say": "Fit R1, 10 kΩ (brown-black-orange), at {R1.1} and {R1.2}. Fit R2, 10 kΩ (brown-black-orange), at {R2.1} and {R2.2}. Fit R3, 10 kΩ (brown-black-orange), at {R3.1} and {R3.2}. Fit R4, 4.7 kΩ (yellow-violet-red), at {R4.1} and {R4.2}."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power, check each path for continuity. Then check every pair in the solder bridge table on the lab page. From {J1.1} to {J1.2} the meter should read about 8.5 kΩ. A reading under 1 kΩ means a short. Then apply 5 V DC."}
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:engineersprototype:project:1",
+  "title": "Perfboard build project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "mode": {
+      "const": "build"
+    },
+    "source": {
+      "$ref": "#/$defs/record"
+    },
+    "board": {
+      "$ref": "#/$defs/record"
+    },
+    "supplies": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["external", "tool", "consumable"] },
+          "description": { "$ref": "#/$defs/text" },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 1000 }
+        },
+        "required": ["kind", "description", "quantity"]
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/part"
+      },
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "minItems": 4,
+      "maxItems": 80
+    },
+    "solder": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "joints": {
+          "$ref": "#/$defs/id"
+        },
+        "bridges": {
+          "$ref": "#/$defs/id"
+        },
+        "folds": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "joints"
+      ]
+    },
+    "wires": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/wire"
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "bridges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/hole"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 0,
+      "maxItems": 256
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      },
+      "minItems": 0,
+      "maxItems": 128
+    },
+    "rails": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rail"
+      },
+      "minItems": 0,
+      "maxItems": 16
+    },
+    "extras": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/extra"
+      },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "jumpers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/jumper"
+      },
+      "minItems": 0,
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "title",
+    "mode",
+    "board",
+    "parts",
+    "steps",
+    "solder"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^(?!constructor$|prototype$)[a-zA-Z][A-Za-z0-9_-]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1600,
+      "pattern": "^[^<>\\u0000-\\u0008\\u000b-\\u001f]+$"
+    },
+    "hole": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6,
+      "pattern": "^[A-Z]{1,2}-[1-9][0-9]{0,2}$"
+    },
+    "net": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^(?!nc_|constructor$|prototype$)[A-Za-z0-9+][A-Za-z0-9_+.-]*$"
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hole"
+      },
+      "minItems": 2,
+      "maxItems": 32
+    },
+    "color": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 7,
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "phase": {
+          "enum": [
+            "cover",
+            "place",
+            "solder",
+            "check",
+            "finish"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "say": {
+          "$ref": "#/$defs/text"
+        },
+        "tip": {
+          "$ref": "#/$defs/text"
+        },
+        "flip": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "phase",
+        "title",
+        "say"
+      ]
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "part": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "step": {
+          "$ref": "#/$defs/id"
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hole"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "dir": {
+          "enum": [
+            "right",
+            "down",
+            "left",
+            "up"
+          ]
+        },
+        "nets": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/net"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "into": {
+          "$ref": "#/$defs/id"
+        },
+        "hosts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "formed": { "const": true },
+        "state": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": { "enum": ["on", "off"] }
+        },
+        "info": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "part",
+        "revision",
+        "step"
+      ]
+    },
+    "wire": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "step": {
+          "$ref": "#/$defs/id"
+        },
+        "net": {
+          "$ref": "#/$defs/net"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "id",
+        "step",
+        "net",
+        "path"
+      ]
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "what": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "rail": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "step": {
+          "$ref": "#/$defs/id"
+        },
+        "net": {
+          "$ref": "#/$defs/net"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "id",
+        "step",
+        "net",
+        "color",
+        "paths"
+      ]
+    },
+    "extra": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "part": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "step": {
+          "$ref": "#/$defs/id"
+        },
+        "pos": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -128,
+            "maximum": 128
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "id",
+        "part",
+        "revision",
+        "step",
+        "pos"
+      ]
+    },
+    "endpoint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hole": {
+              "$ref": "#/$defs/hole"
+            }
+          },
+          "required": [
+            "hole"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "extra": {
+              "$ref": "#/$defs/id"
+            },
+            "pin": {
+              "$ref": "#/$defs/net"
+            }
+          },
+          "required": [
+            "extra",
+            "pin"
+          ]
+        }
+      ]
+    },
+    "jumper": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/id"
+        },
+        "sig": {
+          "$ref": "#/$defs/net"
+        },
+        "kind": {
+          "enum": [
+            "M-M",
+            "M-F",
+            "F-F"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/endpoint"
+        }
+      },
+      "required": [
+        "step",
+        "sig",
+        "from",
+        "to"
+      ]
+    }
+  }
+}

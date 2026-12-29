@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "divider",
+  "revision": 1,
+  "title": "Voltage divider",
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "holes": [
+        "C-8"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "step": "place",
+      "dir": "right"
+    },
+    {
+      "id": "RV1",
+      "part": "P34",
+      "revision": 1,
+      "holes": [
+        "H-8",
+        "H-9",
+        "H-10"
+      ],
+      "nets": [
+        "GND",
+        null,
+        "VCC"
+      ],
+      "step": "place"
+    }
+  ],
+  "rails": [
+    {
+      "id": "path0",
+      "net": "VCC",
+      "paths": [
+        [
+          "C-10",
+          "H-10"
+        ]
+      ],
+      "step": "route",
+      "color": "#b84036"
+    },
+    {
+      "id": "path1",
+      "net": "GND",
+      "paths": [
+        [
+          "C-8",
+          "H-8"
+        ]
+      ],
+      "step": "route",
+      "color": "#354963"
+    }
+  ],
+  "solder": {
+    "joints": "join"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Voltage divider",
+      "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."
+    },
+    {
+      "id": "place",
+      "phase": "place",
+      "title": "Fit the parts",
+      "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Place RV1 pins 1, 2 and 3 at {RV1.1}, {RV1.2} and {RV1.3}. H-9 is the wiper probe point. With power off, set resistance from pin 1 to the wiper to 25% of the end-to-end reading."
+    },
+    {
+      "id": "join",
+      "phase": "solder",
+      "title": "Solder each pad",
+      "say": "Make {joints} separate joints. Trim the leads.",
+      "flip": true
+    },
+    {
+      "id": "route",
+      "phase": "solder",
+      "title": "Connect the paths",
+      "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.",
+      "flip": true
+    },
+    {
+      "id": "test",
+      "phase": "check",
+      "title": "Check before power",
+      "say": "Check each path for continuity and rule out a short across J1 before applying 5 V DC."
+    }
+  ]
+}

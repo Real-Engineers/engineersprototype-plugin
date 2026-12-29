@@ -1,0 +1,40 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Button-controlled buzzer driver",
+  "aliases": [
+    "buzzer driver",
+    "button controlled buzzer"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://hunston.com.hk/product/Buzzer/Magnetic%20Buzzer/MB1295-23S5P",
+  "patterns": [
+    {
+      "id": "W05",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "The button biases the MOSFET on. Check the load current, available gate voltage and protection with the actual parts.",
+  "review": {
+    "preparedBy": "Codex",
+    "date": "2026-12-20",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use.",
+      "Check 5 V gate drive and whether extra transient protection is needed for the exact internally driven buzzer. Do not power a bare coil."
+    ]
+  }
+}

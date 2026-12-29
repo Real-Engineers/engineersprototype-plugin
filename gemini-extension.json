@@ -1,0 +1,10 @@
+{
+  "name": "engineersprototype",
+  "version": "1.0.0",
+  "description": "Look up electronic parts, check perfboard and breadboard layouts, and make step-by-step 3D build guides. Includes the EngineersPrototype MCP server and the circuit-build-manual skill.",
+  "mcpServers": {
+    "engineersprototype": {
+      "httpUrl": "https://engineersprototype.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "engineersprototype",
+  "version": "1.0.0",
+  "description": "Look up electronic parts, check perfboard and breadboard layouts, and make step-by-step 3D build guides. Includes the EngineersPrototype MCP server and the circuit-build-manual skill.",
+  "author": {
+    "name": "Real Engineers",
+    "url": "https://engineersprototype.com"
+  },
+  "homepage": "https://engineersprototype.com",
+  "repository": "https://github.com/Real-Engineers/engineersprototype-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "electronics",
+    "circuits",
+    "perfboard",
+    "breadboard",
+    "soldering",
+    "prototyping",
+    "3d",
+    "datasheet",
+    "components",
+    "pcb",
+    "maker",
+    "mcp"
+  ],
+  "displayName": "EngineersPrototype",
+  "logo": "assets/icon.png",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

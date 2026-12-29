@@ -1,0 +1,761 @@
+{
+  "schemaVersion": 1,
+  "id": "photo-tester",
+  "mode": "asbuilt",
+  "revision": 1,
+  "title": "Soldered tester",
+  "board": {
+    "id": "T03",
+    "revision": 1
+  },
+  "evidence": "photos",
+  "alignment": {
+    "rotate": 180,
+    "mirror": true,
+    "landmarks": [
+      "The projecting socket lever moves from upper left to lower left.",
+      "The short edge header beside the three switch footprints stays on the right, above the socket rows."
+    ]
+  },
+  "questions": [
+    "Which resistance values are fitted? Photograph the bands closely or measure each isolated resistor.",
+    "What is the three-lead device and its pin order? Read its flat-face marking and check the exact part documentation.",
+    "Which header pins carry supply and return? Trace the joints with the board disconnected. Yellow insulation alone does not identify a net.",
+    "What are the LED polarities, capacitor value and sounder rating? Inspect the markings and component leads from both faces.",
+    "Where are the hidden ZIF-side leads? Count the contact rows and inspect the joints by the lever."
+  ],
+  "parts": [
+    {
+      "id": "ZIF",
+      "type": "zif",
+      "step": "socket",
+      "holes": [
+        "Z-8"
+      ],
+      "value": null,
+      "confidence": "inferred",
+      "note": "Green lever points past the lower edge. Count and anchor are estimates.",
+      "n": 18,
+      "dir": "up"
+    },
+    {
+      "id": "R7",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "T-2",
+        "T-4"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Left bank beside the socket. The inner lead is obscured."
+    },
+    {
+      "id": "R8",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "U-2",
+        "U-4"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Left bank beside the socket. The inner lead is obscured."
+    },
+    {
+      "id": "R9",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "V-2",
+        "V-4"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Left bank beside the socket. The inner lead is obscured."
+    },
+    {
+      "id": "R10",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "W-2",
+        "W-4"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Left bank beside the socket. The inner lead is obscured."
+    },
+    {
+      "id": "R11",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "X-2",
+        "X-4"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Left bank beside the socket. The inner lead is obscured."
+    },
+    {
+      "id": "R12",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "Y-2",
+        "Y-4"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Left bank beside the socket. The inner lead is obscured."
+    },
+    {
+      "id": "R1",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "Z-10",
+        "Z-13"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Right bank between the socket and the long header."
+    },
+    {
+      "id": "R2",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "Y-10",
+        "Y-13"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Right bank between the socket and the long header."
+    },
+    {
+      "id": "R3",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "X-10",
+        "X-13"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Right bank between the socket and the long header."
+    },
+    {
+      "id": "R4",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "W-10",
+        "W-13"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Right bank between the socket and the long header."
+    },
+    {
+      "id": "R5",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "V-10",
+        "V-13"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Right bank between the socket and the long header."
+    },
+    {
+      "id": "R6",
+      "type": "res",
+      "step": "socket",
+      "holes": [
+        "U-10",
+        "U-13"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Right bank between the socket and the long header."
+    },
+    {
+      "id": "H_LEFT",
+      "type": "header",
+      "step": "headers",
+      "holes": [
+        "T-1"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Long strip along the left edge.",
+      "dir": "down",
+      "n": 7
+    },
+    {
+      "id": "H_RIGHT",
+      "type": "header",
+      "step": "headers",
+      "holes": [
+        "T-14"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Strip to the right of the socket bank.",
+      "dir": "down",
+      "n": 7
+    },
+    {
+      "id": "H_PWR",
+      "type": "header",
+      "step": "aux",
+      "holes": [
+        "A-2"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Short strip near the upper left mounting hole. Supply assignment unknown.",
+      "dir": "right",
+      "n": 2
+    },
+    {
+      "id": "H_AUX",
+      "type": "header",
+      "step": "aux",
+      "holes": [
+        "A-15"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Three contacts above the upright resistors.",
+      "dir": "right",
+      "n": 3
+    },
+    {
+      "id": "H_BTN",
+      "type": "header",
+      "step": "aux",
+      "holes": [
+        "M-30"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Short strip beside the switches. No confirmed pinout.",
+      "dir": "down",
+      "n": 2
+    },
+    {
+      "id": "RA",
+      "type": "res",
+      "step": "leds",
+      "holes": [
+        "E-15",
+        "I-15"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Possibly in series with an indicator."
+    },
+    {
+      "id": "RB",
+      "type": "res",
+      "step": "leds",
+      "holes": [
+        "E-17",
+        "I-17"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Possibly in series with an indicator."
+    },
+    {
+      "id": "RC",
+      "type": "res",
+      "step": "sound",
+      "holes": [
+        "E-20",
+        "I-20"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Part of the group near the sounder."
+    },
+    {
+      "id": "RD",
+      "type": "res",
+      "step": "sound",
+      "holes": [
+        "E-22",
+        "I-22"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Part of the group near the sounder."
+    },
+    {
+      "id": "LED_G",
+      "type": "led",
+      "step": "leds",
+      "holes": [
+        "K-14",
+        "L-14"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Green lens. Polarity and diameter unconfirmed.",
+      "color": "green",
+      "size": 5
+    },
+    {
+      "id": "LED_R",
+      "type": "led",
+      "step": "leds",
+      "holes": [
+        "J-19",
+        "K-19"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Red lens. Polarity and diameter unconfirmed.",
+      "color": "red",
+      "size": 5
+    },
+    {
+      "id": "Q1",
+      "type": "to92",
+      "step": "sound",
+      "holes": [
+        "C-25",
+        "C-26",
+        "C-27"
+      ],
+      "value": null,
+      "confidence": "uncertain",
+      "note": "Three-lead package. Device marking and pin order unreadable."
+    },
+    {
+      "id": "BZ1",
+      "type": "buzzer",
+      "step": "sound",
+      "holes": [
+        "E-28",
+        "H-28"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Round black sounder. Drive type, polarity and voltage unknown."
+    },
+    {
+      "id": "SW1",
+      "type": "tact",
+      "step": "buttons",
+      "holes": [
+        "P-17"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Momentary button. Contact pairs and function unconfirmed."
+    },
+    {
+      "id": "SW2",
+      "type": "tact",
+      "step": "buttons",
+      "holes": [
+        "P-21"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Momentary button. Contact pairs and function unconfirmed."
+    },
+    {
+      "id": "SW3",
+      "type": "tact",
+      "step": "buttons",
+      "holes": [
+        "P-25"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Momentary button. Contact pairs and function unconfirmed."
+    },
+    {
+      "id": "RE",
+      "type": "res",
+      "step": "buttons",
+      "holes": [
+        "M-20",
+        "M-24"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Above the middle switch."
+    },
+    {
+      "id": "RF",
+      "type": "res",
+      "step": "buttons",
+      "holes": [
+        "N-20",
+        "N-24"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Below RE near the switches."
+    },
+    {
+      "id": "RG",
+      "type": "res",
+      "step": "buttons",
+      "holes": [
+        "K-27",
+        "O-27"
+      ],
+      "value": null,
+      "confidence": "observed",
+      "note": "Possible vertical resistor near the right-hand switch."
+    },
+    {
+      "id": "C1",
+      "type": "cap",
+      "step": "buttons",
+      "holes": [
+        "J-27",
+        "J-29"
+      ],
+      "value": null,
+      "confidence": "uncertain",
+      "note": "Small disc below the sounder. Marking unreadable."
+    }
+  ],
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "A soldered tester",
+      "say": "The socket is at lower left, the three buttons at lower right and the round sounder at upper right. Use the arrows to explore or tap a part to inspect it."
+    },
+    {
+      "id": "socket",
+      "phase": "top",
+      "title": "Lever socket and resistor banks",
+      "say": "The lever overhangs the bottom edge. Six axial bodies flank each side. Some inner leads disappear beneath the housing."
+    },
+    {
+      "id": "headers",
+      "phase": "top",
+      "title": "Two long headers",
+      "say": "The black strips run parallel to the socket. Their apparent alignment suggests access to the socket pins through the resistor banks."
+    },
+    {
+      "id": "aux",
+      "phase": "top",
+      "title": "Three short headers",
+      "say": "Two short strips sit along the top edge and one beside the buttons. Their functions need tracing."
+    },
+    {
+      "id": "leds",
+      "phase": "top",
+      "title": "Two indicators",
+      "say": "A green lens sits slightly lower than a red lens. The nearby resistors may limit LED current."
+    },
+    {
+      "id": "sound",
+      "phase": "top",
+      "title": "Sounder and small package",
+      "say": "The black cylinder is consistent with a buzzer. A nearby three-lead package may drive it. Its markings are unreadable."
+    },
+    {
+      "id": "buttons",
+      "phase": "top",
+      "title": "Button cluster",
+      "say": "Three tactile switches sit below two horizontal resistors. The network could encode the buttons on a single line."
+    },
+    {
+      "id": "under",
+      "phase": "under",
+      "title": "Underside wire paths",
+      "say": "The mirrored solder-side photo is aligned to the component grid. Yellow runs are visible. Silver paths are interpretations of exposed leads. A crossing does not establish a joint."
+    },
+    {
+      "id": "review",
+      "phase": "review",
+      "title": "Unpowered checks",
+      "say": "Disconnect all power. Trace each end of the long edge wire, then each short yellow link. Measure the resistor banks individually with one end isolated when parallel paths affect readings."
+    },
+    {
+      "id": "questions",
+      "phase": "review",
+      "title": "What remains unknown",
+      "say": "Keep the board disconnected until the pinout, polarity and supply requirements are independently identified. Record any measurements alongside the photos."
+    }
+  ],
+  "under": [
+    {
+      "id": "W1",
+      "step": "under",
+      "pts": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1.6
+        ],
+        [
+          -0.7,
+          3
+        ]
+      ],
+      "note": "Yellow lead from the upper left strip towards the edge.",
+      "bare": false,
+      "confidence": "observed"
+    },
+    {
+      "id": "W2",
+      "step": "under",
+      "pts": [
+        [
+          -1.2,
+          6.2
+        ],
+        [
+          -1.5,
+          15
+        ],
+        [
+          -1.5,
+          24.8
+        ]
+      ],
+      "note": "Long yellow run along the left edge.",
+      "bare": false,
+      "confidence": "observed"
+    },
+    {
+      "id": "W3",
+      "step": "under",
+      "pts": [
+        [
+          -1.5,
+          25
+        ],
+        [
+          1,
+          25.4
+        ],
+        [
+          3.7,
+          25.2
+        ]
+      ],
+      "note": "Short return near the lever end of the socket.",
+      "bare": false,
+      "confidence": "observed"
+    },
+    {
+      "id": "W4",
+      "step": "under",
+      "pts": [
+        [
+          -0.2,
+          5.9
+        ],
+        [
+          5,
+          8.2
+        ],
+        [
+          10,
+          9.8
+        ],
+        [
+          17,
+          10.9
+        ],
+        [
+          24.5,
+          11.2
+        ]
+      ],
+      "note": "Diagonal yellow lead from the left edge towards the button group.",
+      "bare": false,
+      "confidence": "observed"
+    },
+    {
+      "id": "W5",
+      "step": "under",
+      "pts": [
+        [
+          31,
+          19.6
+        ],
+        [
+          27,
+          14
+        ],
+        [
+          23,
+          8.1
+        ]
+      ],
+      "note": "From the right edge towards the sounder area.",
+      "bare": false,
+      "confidence": "observed"
+    },
+    {
+      "id": "W6",
+      "step": "under",
+      "pts": [
+        [
+          31,
+          19.4
+        ],
+        [
+          25,
+          17
+        ],
+        [
+          19.3,
+          15.4
+        ]
+      ],
+      "note": "From the right junction towards the switches.",
+      "bare": false,
+      "confidence": "observed"
+    },
+    {
+      "id": "W7",
+      "step": "under",
+      "pts": [
+        [
+          31.5,
+          19.6
+        ],
+        [
+          31,
+          16.5
+        ],
+        [
+          30,
+          13.4
+        ]
+      ],
+      "note": "Short right-edge lead towards the two-contact header.",
+      "bare": false,
+      "confidence": "observed"
+    },
+    {
+      "id": "W8",
+      "step": "under",
+      "pts": [
+        [
+          8,
+          19
+        ],
+        [
+          10,
+          19
+        ],
+        [
+          12.6,
+          19
+        ]
+      ],
+      "note": "Short yellow link near the socket and right strip.",
+      "bare": false,
+      "confidence": "observed"
+    },
+    {
+      "id": "L0",
+      "step": "under",
+      "pts": [
+        [
+          13,
+          19
+        ],
+        [
+          22,
+          19.2
+        ],
+        [
+          31.3,
+          19.5
+        ]
+      ],
+      "note": "Possible bare connection from the long header towards the right junction.",
+      "bare": true,
+      "confidence": "inferred"
+    },
+    {
+      "id": "L1",
+      "step": "under",
+      "pts": [
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          4
+        ]
+      ],
+      "note": "Possible bare lead from the three-contact header towards RA.",
+      "bare": true,
+      "confidence": "inferred"
+    },
+    {
+      "id": "L2",
+      "step": "under",
+      "pts": [
+        [
+          15,
+          0
+        ],
+        [
+          15.4,
+          2
+        ],
+        [
+          16,
+          4
+        ]
+      ],
+      "note": "Possible middle lead towards RB.",
+      "bare": true,
+      "confidence": "inferred"
+    },
+    {
+      "id": "L3",
+      "step": "under",
+      "pts": [
+        [
+          16,
+          0
+        ],
+        [
+          17,
+          2.2
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          21,
+          4
+        ]
+      ],
+      "note": "Possible fork towards RC and RD. Confirm the joint at the crossing.",
+      "bare": true,
+      "confidence": "inferred"
+    }
+  ]
+}

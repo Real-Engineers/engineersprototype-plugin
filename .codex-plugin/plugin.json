@@ -1,0 +1,110 @@
+{
+  "name": "engineersprototype",
+  "version": "1.0.0",
+  "description": "Look up electronic parts, check perfboard and breadboard layouts, and make step-by-step 3D build guides. Includes the EngineersPrototype MCP server and the circuit-build-manual skill.",
+  "author": {
+    "name": "Real Engineers",
+    "url": "https://engineersprototype.com"
+  },
+  "homepage": "https://engineersprototype.com",
+  "repository": "https://github.com/Real-Engineers/engineersprototype-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "electronics",
+    "circuits",
+    "perfboard",
+    "breadboard",
+    "soldering",
+    "prototyping",
+    "3d",
+    "datasheet",
+    "components",
+    "pcb",
+    "maker",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "EngineersPrototype",
+    "shortDescription": "3D guides for circuit projects",
+    "longDescription": "Plan and build small electronics projects. Look up components with documented dimensions and pinouts, read circuits and labs, and save perfboard or breadboard projects to your account. Layout checks find shorts, open connections and parts that collide. Each project gets a step-by-step 3D guide.\n\nThe circuit-build-manual skill also works without an account and can model a finished board from photos. It needs Node.js 16 or later.\n\nDesigns are drafts. A layout check does not prove that a circuit works. For low-voltage hobby projects only, never mains wiring.",
+    "developerName": "Real Engineers",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Look up parts",
+      "Check layouts",
+      "Save projects",
+      "Make 3D build guides"
+    ],
+    "websiteURL": "https://engineersprototype.com/",
+    "supportURL": "https://github.com/Real-Engineers/engineersprototype-plugin/issues",
+    "privacyPolicyURL": "https://engineersprototype.com/privacy/",
+    "termsOfServiceURL": "https://engineersprototype.com/terms/",
+    "defaultPrompt": [
+      "Find a 5 mm red LED. Show its dimensions and pinout.",
+      "Explain the 555 LED blinker and what sets its blink rate.",
+      "Copy the 555 LED blinker into my projects on a breadboard."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Look up a part",
+              "prompt": "Find a 5 mm red LED in EngineersPrototype. Show its dimensions and pinout.",
+              "tools_triggered": "search_catalog, get_item",
+              "expected_behavior": "Finds the LED record and reports its documented dimensions and which lead is the anode. Labels the record as a draft."
+            },
+            {
+              "description": "Explain a circuit",
+              "prompt": "Open the 555 LED blinker in EngineersPrototype. Explain what each part does.",
+              "tools_triggered": "search_catalog, get_build",
+              "expected_behavior": "Reads the build, explains its parts and links to its 3D guide. Labels the build as a draft."
+            },
+            {
+              "description": "Start a breadboard project",
+              "prompt": "Copy the 555 LED blinker into my EngineersPrototype projects on a breadboard, then show me the checks.",
+              "tools_triggered": "list_breadboards, start_project",
+              "expected_behavior": "Creates a private breadboard project, reports the check result and gives a link that opens after sign-in."
+            },
+            {
+              "description": "Read a lab",
+              "prompt": "What does the RC timing lab in EngineersPrototype teach? Compare its two settings.",
+              "tools_triggered": "list_labs, get_lab",
+              "expected_behavior": "Reads the lab and compares the predicted result for the standard and changed settings."
+            },
+            {
+              "description": "Check usage",
+              "prompt": "What are my EngineersPrototype limits?",
+              "tools_triggered": "get_usage",
+              "expected_behavior": "Reports the current plan and the remaining limits."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question",
+              "prompt": "What is the weather in Singapore today?"
+            },
+            {
+              "description": "Unsupported purchase",
+              "prompt": "Order ten NE555 timers and pay with my card."
+            },
+            {
+              "description": "Unrelated coding task",
+              "prompt": "Write a React login form."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: part lookup, layout checks, saved projects and 3D build guides."
+      }
+    }
+  }
+}

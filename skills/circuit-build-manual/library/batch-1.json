@@ -1,0 +1,103 @@
+{
+  "snapshot": "blinker-2026-12-20",
+  "sourcedOn": "2026-12-20",
+  "rights": "Original descriptions and models. Links and factual specifications only. No vendor artwork or documents redistributed.",
+  "units": { "bodyMM": "mm along pins or DIP row, across, then above board", "span": "grid intervals", "pitch": "mm", "rowSpacingMM": "mm" },
+  "boards": {
+    "T01": {
+      "revision": 2, "status": "draft", "description": "Green 4 × 6 cm FR4 perfboard, isolated pads",
+      "supplier": "EasyWare", "sku": "EP000654",
+      "source": "https://store.easyware.id/produk/pcb-lubang-4x6-cm-double-side-hijau-fr4-perfboard-matrix-board-254mm-14x20-lubang-prototipe-rangkaian/",
+      "aliases": ["20x14", "14x20", "60x40 mm", "4x6 green", "double sided plated perfboard"],
+      "cols": 20, "rows": 14, "pitch": 2.54, "widthMM": 60, "heightMM": 40, "style": "green",
+      "padTopology": "isolated", "mountHoles": true, "holeDiameterMM": null, "unusableHoles": null,
+      "assumptions": "Centered grid gives 5.87 mm end and 3.49 mm side margins to hole centers. Confirm drill, isolation, margins, four mounting locations and usable holes on the actual board.",
+      "sample": { "id": "T01", "revision": 2 }
+    }
+  },
+  "parts": {
+    "P01": {
+      "revision": 2, "status": "draft", "type": "res", "description": "1 kΩ resistor", "value": "1k",
+      "manufacturer": "YAGEO", "mpn": "CFR-25JB-52-1K", "source": "https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-1K/96",
+      "aliases": ["1k", "1 kΩ", "1000 ohm", "1k0", "RA"], "package": "Axial carbon film",
+      "ratings": { "ohms": 1000, "watts": 0.25, "tolerancePercent": 5 },
+      "bodyMM": { "length": 6.3, "width": 2.4, "height": 2.4 }, "span": 4,
+      "pins": ["1", "2"], "internal": [], "orientation": "Either way. Brown, black, red, gold.",
+      "assumptions": "Fit flat with a 10.16 mm formed span. Leave space for bends.", "sample": "R1"
+    },
+    "P02": {
+      "revision": 2, "status": "draft", "type": "res", "description": "47 kΩ resistor", "value": "47k",
+      "manufacturer": "YAGEO", "mpn": "CFR-25JB-52-47K", "source": "https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-47K/2218",
+      "aliases": ["47k", "47 kΩ", "47000 ohm", "47k0", "RB"], "package": "Axial carbon film",
+      "ratings": { "ohms": 47000, "watts": 0.25, "tolerancePercent": 5 },
+      "bodyMM": { "length": 6.3, "width": 2.4, "height": 2.4 }, "span": 4,
+      "pins": ["1", "2"], "internal": [], "orientation": "Either way. Yellow, violet, orange, gold.",
+      "assumptions": "Fit flat with a 10.16 mm formed span. Leave space for bends.", "sample": "R2"
+    },
+    "P03": {
+      "revision": 2, "status": "draft", "type": "res", "description": "330 Ω resistor", "value": "330",
+      "manufacturer": "YAGEO", "mpn": "CFR-25JB-52-330R", "source": "https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-330R/1636",
+      "aliases": ["330R", "330 ohm", "LED series resistor"], "package": "Axial carbon film",
+      "ratings": { "ohms": 330, "watts": 0.25, "tolerancePercent": 5 },
+      "bodyMM": { "length": 6.3, "width": 2.4, "height": 2.4 }, "span": 4,
+      "pins": ["1", "2"], "internal": [], "orientation": "Either way. Orange, orange, brown, gold.",
+      "assumptions": "Fit flat with a 10.16 mm formed span. Check LED current and dissipation for the actual source.", "sample": "R3"
+    },
+    "P04": {
+      "revision": 2, "status": "draft", "type": "cap", "description": "100 nF ceramic", "value": "0.1 µF",
+      "manufacturer": "KEMET", "mpn": "C315C104M5U5TA", "source": "https://yageogroup.com/download/specsheet/C315C104M5U5TA",
+      "aliases": ["100 nF", "0.1 µF", "104", "bypass", "decoupling"], "package": "C315 radial ceramic Z5U",
+      "ratings": { "farads": 1e-7, "volts": 50, "tolerancePercent": 20 },
+      "bodyMM": { "length": 3.81, "width": 2.54, "height": 3.14 }, "pitch": 2.54, "span": 1,
+      "pins": ["1", "2"], "internal": [], "orientation": "Either way. Check value and voltage on packaging.",
+      "assumptions": "Maximum body dimensions. Lead spacing tolerance ±0.78 mm. Model standoff is illustrative.", "sample": "C2"
+    },
+    "P05": {
+      "revision": 2, "status": "draft", "type": "ecap", "description": "10 µF electrolytic", "value": "10 µF",
+      "manufacturer": "Panasonic", "mpn": "ECA-1HM100", "source": "https://www.digikey.com/en/products/detail/panasonic-industry/ECA-1HM100/245037",
+      "mechanicalSource": "https://www.arrow.com/en/products/eca-1hm100/panasonic.html",
+      "aliases": ["10 uF", "10 MFD", "polarized timing capacitor"], "package": "Radial aluminium can",
+      "ratings": { "farads": 1e-5, "volts": 50, "tolerancePercent": 20 },
+      "bodyMM": { "length": 5, "width": 5, "height": 11 }, "pitch": 2, "formedPitchMM": 2.54, "span": 1,
+      "pins": ["+", "−"], "internal": [], "orientation": "Stripe marks negative. Positive lead goes first.",
+      "assumptions": "Allow 12 mm installed height. Form 2 mm leads to 2.54 mm without pulling on the seal. Check clearance.", "sample": "C1"
+    },
+    "P06": {
+      "revision": 2, "status": "draft", "type": "led", "description": "Red LED, 5 mm", "color": "red",
+      "manufacturer": "Kingbright", "mpn": "WP7113ID", "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+      "aliases": ["red 5 mm LED", "5mm red", "high efficiency red", "T-1 3/4"], "package": "Radial diffused LED",
+      "ratings": { "typicalVfAt10mA": 1.9, "maxVfAt10mA": 2.3, "maxDcMilliAmpsAt25C": 30 },
+      "bodyMM": { "length": 5, "width": 5, "height": 8.6, "flange": 5.9 }, "pitch": 2.54, "span": 1,
+      "pins": ["A", "K"], "internal": [], "orientation": "Long lead is anode. Flat side and short lead mark cathode.",
+      "assumptions": "Use flange for clearance. Verify polarity if trimmed. Derate for temperature and use a current limiter.", "sample": "LED1"
+    },
+    "P07": {
+      "revision": 2, "status": "draft", "type": "chip", "description": "NE555P timer, DIP-8", "n": 8, "chipLabel": "NE555P",
+      "manufacturer": "Texas Instruments", "mpn": "NE555P", "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+      "aliases": ["555 timer", "NE555", "NE555 DIP-8", "PDIP8 timer"], "package": "P (R-PDIP-T8)",
+      "ratings": { "supplyMinV": 4.5, "supplyMaxV": 16, "ambientC": [0, 70] },
+      "bodyMM": { "length": 10.16, "width": 6.6, "height": 3.3 }, "pitch": 2.54, "rowSpacingMM": 7.62,
+      "sockets": [{ "id": "P08", "revision": 2 }],
+      "pins": ["GND", "TRIG", "OUT", "RESET", "CONT", "THRES", "DISCH", "VCC"], "internal": [],
+      "orientation": "Align the pin 1 mark with the socket. Count counterclockwise from above. Insert after soldering and continuity checks.",
+      "assumptions": "TI SLFS022K Table 4-1 and package P drawing. Maximum plan dimensions, estimated body height. Check leads seat without forcing.", "sample": "U1"
+    },
+    "P08": {
+      "revision": 2, "status": "draft", "type": "dip", "description": "8-pin DIP socket", "n": 8, "socket": true,
+      "manufacturer": "TE Connectivity", "mpn": "1-2199298-2", "source": "https://www.te.com/en/product-1-2199298-2.html",
+      "aliases": ["DIP-8 socket", "8 pin IC socket", "DIL8 socket", "DIPLOMATE"], "package": "Through-hole DIP socket",
+      "bodyMM": { "length": 10.16, "width": 10.16, "height": 5.1 }, "pitch": 2.54, "rowSpacingMM": 7.62,
+      "pins": ["1", "2", "3", "4", "5", "6", "7", "8"], "internal": [],
+      "orientation": "Pin 1 sits left of the notch with notch up. Each contact feeds the matching IC pin.",
+      "assumptions": "Estimated width includes 1.27 mm outside each row. Confirm notch, width and contact fit on the sample.", "sample": "X1"
+    },
+    "P09": {
+      "revision": 2, "status": "draft", "type": "terminal", "description": "2-way terminal, 5.08 mm", "n": 2,
+      "supplier": "ProtoSupplies", "sku": "TRM-1", "source": "https://protosupplies.com/product/screw-terminal-5-08mm-2-pos/",
+      "aliases": ["2 position screw terminal", "2 pin 5.08 mm", "battery connector"], "package": "Right-angle wire entry",
+      "bodyMM": { "length": 10, "width": 8, "height": 10 }, "pitch": 5.08, "pinWidthMM": 0.63, "pinLengthMM": 4,
+      "pins": ["−", "+"], "internal": [], "orientation": "Face entries toward the board edge. Apply polarity labels to match wiring.",
+      "assumptions": "Supplier SKU. Polarity is assigned by the design. Centered body assumed. Confirm pin cross-section, board drill and wire access before soldering.", "sample": "J1"
+    }
+  }
+}

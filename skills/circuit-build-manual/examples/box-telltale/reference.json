@@ -1,0 +1,54 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Light-triggered memory lamp that shows a box was opened",
+  "aliases": [
+    "box opened indicator",
+    "tamper light",
+    "light latch",
+    "cookie jar guard",
+    "light memory lamp"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+  "patterns": [
+    {
+      "id": "W01",
+      "revision": 1
+    },
+    {
+      "id": "W02",
+      "revision": 1
+    },
+    {
+      "id": "W03",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "By estimate, the lamp lights and latches once white LED light at the sensor passes about 20 lux, between 2 and 80 depending on the sensor and part tolerance. By calculation, after SW1 is released it waits about 4 s with light on the sensor, 2.9 to 5.3 s with part tolerance, and about 6.5 s in the dark. LED current is about 2.8 mA.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-29",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure the white LED light level that trips it, with more than one sensor.",
+      "Measure C1 leakage near 2.3 V. The maker’s 25 µA limit applies at 25 V. That much here would let the lamp clear itself when the lid shuts.",
+      "Leave it armed in a closed box overnight and confirm it stays dark, then open the box and confirm the lamp holds.",
+      "Measure the output low voltage at pin 1. It sinks about 4.5 mA and is specified at 4 mA.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

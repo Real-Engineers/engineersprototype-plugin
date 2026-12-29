@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "engineersprototype": {
+      "type": "streamable-http",
+      "url": "https://engineersprototype.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://engineersprototype.com/api/auth/oauth2/authorize",
+            "tokenUrl": "https://engineersprototype.com/api/auth/oauth2/token",
+            "registrationUrl": "https://engineersprototype.com/api/auth/oauth2/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

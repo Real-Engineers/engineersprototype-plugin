@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "solder": {
+    "joints": "joints",
+    "bridges": "bridges"
+  },
+  "id": "diode-drop-changed",
+  "title": "Diode forward voltage",
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "5 V regulated DC supply",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Solder, bare tinned wire and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P01",
+      "revision": 2,
+      "step": "resistor",
+      "holes": [
+        "F-5",
+        "F-9"
+      ],
+      "nets": [
+        "VCC",
+        "DROP"
+      ]
+    },
+    {
+      "id": "D1",
+      "part": "P58",
+      "revision": 1,
+      "step": "diode",
+      "holes": [
+        "F-10",
+        "F-14"
+      ],
+      "nets": [
+        "DROP",
+        "GND"
+      ]
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    }
+  ],
+  "bridges": [
+    [
+      "F-9",
+      "F-10"
+    ]
+  ],
+  "rails": [
+    {
+      "id": "supply",
+      "net": "VCC",
+      "step": "power",
+      "color": "#c43f36",
+      "paths": [
+        [
+          "C-5",
+          "F-5"
+        ]
+      ]
+    },
+    {
+      "id": "zero",
+      "net": "GND",
+      "step": "power",
+      "color": "#34465c",
+      "paths": [
+        [
+          "C-3",
+          "H-3",
+          "H-14",
+          "F-14"
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Diode forward voltage",
+      "say": "Send a small current through a Schottky diode and measure the voltage it keeps for itself.\nDraft for review. Not bench tested. Use only a regulated 5 V DC supply. This build has no reverse-polarity protection. A reversed supply does no harm here, but D1 then blocks the current and you read about 5 V across it."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect power. Use isolated pads, 20 columns by 14 rows, with the long edge facing you. Rows run A to N from the far edge. Columns run 1 to 20 from the left. F-5 means row F, column 5. Hole names stay the same when you turn the board over."
+    },
+    {
+      "id": "resistor",
+      "phase": "place",
+      "title": "Fit the resistor",
+      "say": "Put 1 kΩ R1 (brown, black, red) at {R1.1} and {R1.2}. It limits the current."
+    },
+    {
+      "id": "diode",
+      "phase": "place",
+      "title": "Fit the diode",
+      "say": "Read the marking on the glass: D1 is BAT85S. Hold each lead beside the glass while you bend it. Put the plain end at {D1.1} and the black band end at {D1.2}."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Fit the supply terminal",
+      "say": "Fit J1 with its wire openings toward row A. Test the pins at {J1.1} and {J1.2} and stop if they do not slide in freely. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder and trim the leads",
+      "say": "Tape the parts in place and turn the board over its long edge. Solder {joints} joints, each lead to its own pad. Let each joint cool, then trim the leads just above the solder. Wear eye protection and hold each lead while you cut it. Look for stray solder between pads."
+    },
+    {
+      "id": "bridges",
+      "phase": "solder",
+      "flip": true,
+      "title": "Bridge one pair",
+      "say": "Join the {bridges} pair listed below. It links R1 to D1."
+    },
+    {
+      "id": "power",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire power and ground",
+      "say": "Shape bare tinned wire along the routes below and solder it at each named lead."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Look at the component side first. The black band of D1 is at {D1.2}. Fix anything that differs before you go on.\nSet the meter to continuity. Short the meter probes together first so you know its beep. Red probe on {J1.2} and black on {J1.1} must not beep. Verify continuity from {J1.1} to {D1.2}, and from {J1.2} to {R1.1}. These pairs must not beep: {R1.1} and {R1.2}; {D1.2} and {D1.1}. Set the meter to ohms. From {J1.2} to {D1.1} it should read near 1 kΩ, which is R1. Then check every pair in the solder bridge table on the lab page. Stop if any check fails."
+    },
+    {
+      "id": "measure",
+      "phase": "finish",
+      "title": "Measure the drop",
+      "say": "With power off, connect regulated 5 V to {J1.2} and return to {J1.1}. Then switch on. Set the meter to DC volts before you touch a probe to the board. Never put a meter set to current across a part. On the component side, touch red to the bent lead at {D1.1} and black to the bent lead at {D1.2}. Expect about 0.32 V, and 0.27 to 0.40 V is normal. If you read close to 5 V, D1 is reversed or a joint is open. Disconnect before you change anything."
+    }
+  ]
+}

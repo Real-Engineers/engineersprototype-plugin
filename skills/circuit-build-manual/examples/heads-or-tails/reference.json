@@ -1,0 +1,53 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Electronic coin toss with a comparator",
+  "aliases": [
+    "coin flipper",
+    "heads or tails",
+    "electronic coin toss",
+    "random LED",
+    "decision maker"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+  "patterns": [
+    {
+      "id": "W01",
+      "revision": 1
+    },
+    {
+      "id": "W02",
+      "revision": 1
+    },
+    {
+      "id": "W03",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "While SW1 is held the lamps swap at about 2 kHz and both look lit. On release one stays lit at about 2.7 mA until the next press. By calculation, part tolerance at room temperature puts the average between about 39 and 53 heads in 100, 48 at nominal values. Counts also vary by chance.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-29",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Count at least 1,000 tosses on more than one board and compare the average with 39 to 53 heads in 100. At 200 tosses chance alone gives about seven either way per hundred.",
+      "Check that the result holds for an hour, with a hand near the board and with the supply leads moved.",
+      "Measure the output low voltage at pin 1 while SW1 is held. It sinks about 4 to 5 mA and is specified at 4 mA.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "boards": {
+    "T03": {
+      "revision": 1,
+      "status": "draft",
+      "description": "green perfboard 31 × 26, isolated pads",
+      "supplier": "Repository fixture",
+      "sku": "T03",
+      "source": "https://github.com/Real-Engineers/engineersprototype/blob/79f7e51/circuit-build-manual/examples/as-built-7x9/project.js",
+      "aliases": [
+        "31x26",
+        "26x31",
+        "7x9 cm"
+      ],
+      "cols": 31,
+      "rows": 26,
+      "pitch": 2.54,
+      "widthMM": 90,
+      "heightMM": 70,
+      "style": "green",
+      "padTopology": "isolated",
+      "holeDiameterMM": null,
+      "unusableHoles": null,
+      "assumptions": "Fixture dimensions only. Count the rows and columns, inspect pad isolation and dry-fit the actual leads. Drill, margins and mounting holes are unmeasured.",
+      "sample": {
+        "id": "T03",
+        "revision": 1
+      }
+    }
+  },
+  "parts": {
+    "P24": {
+      "revision": 1,
+      "status": "draft",
+      "type": "led",
+      "description": "Red LED, 3 mm",
+      "manufacturer": "Kingbright",
+      "mpn": "WP710A10ID",
+      "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf",
+      "aliases": [
+        "red 3 mm LED",
+        "red LED 3 mm",
+        "3mm red LED"
+      ],
+      "package": "Radial diffused LED",
+      "bodyMM": {
+        "length": 3,
+        "width": 3,
+        "height": 4.6,
+        "flange": 3.8
+      },
+      "pins": [
+        "A",
+        "K"
+      ],
+      "internal": [],
+      "orientation": "Long lead is anode. Flat side and short lead mark cathode.",
+      "assumptions": "Use flange for clearance. Verify polarity if trimmed. Derate for temperature and use a current limiter. Nominal lens and flange model. Confirm luminous intensity and current limits against the exact bin.",
+      "pitch": 2.54,
+      "span": 1,
+      "color": "red"
+    },
+    "P25": {
+      "revision": 1,
+      "status": "draft",
+      "type": "led",
+      "description": "Green LED, 3 mm",
+      "manufacturer": "Kingbright",
+      "mpn": "WP710A10GD",
+      "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10GD.pdf",
+      "aliases": [
+        "green 3 mm LED",
+        "green LED 3 mm",
+        "3mm green LED"
+      ],
+      "package": "Radial diffused LED",
+      "bodyMM": {
+        "length": 3,
+        "width": 3,
+        "height": 4.6,
+        "flange": 3.8
+      },
+      "pins": [
+        "A",
+        "K"
+      ],
+      "internal": [],
+      "orientation": "Long lead is anode. Flat side and short lead mark cathode.",
+      "assumptions": "Use flange for clearance. Verify polarity if trimmed. Derate for temperature and use a current limiter. Nominal lens and flange model. Confirm luminous intensity and current limits against the exact bin.",
+      "pitch": 2.54,
+      "span": 1,
+      "color": "green"
+    },
+    "P26": {
+      "revision": 1,
+      "status": "draft",
+      "type": "zif",
+      "description": "18-pin narrow ZIF test socket",
+      "manufacturer": "Generic fixture",
+      "mpn": "ZIF18-300",
+      "source": "https://gizduino.com/gizmoshop/index.php?product_id=49515&route=product%2Fproduct",
+      "aliases": [
+        "18 pin ZIF",
+        "ZIF socket"
+      ],
+      "package": "Narrow lever socket",
+      "bodyMM": {
+        "length": 32.5,
+        "width": 15,
+        "height": 7.62
+      },
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "internal": [],
+      "orientation": "Pin 1 is nearest the lever. Lock only after checking chip orientation.",
+      "assumptions": "Planning ID. Geometry comes from the IC tester fixture. Check the actual 7.62 mm row spacing, lever sweep and edge overhang. No exact vendor match established.",
+      "pitch": 2.54,
+      "rowSpacingMM": 7.62,
+      "n": 18
+    },
+    "P27": {
+      "revision": 1,
+      "status": "draft",
+      "type": "chip",
+      "family": "logic",
+      "description": "74LS08 quad AND gate",
+      "manufacturer": "Texas Instruments",
+      "mpn": "SN74LS08N",
+      "source": "https://www.ti.com/lit/ds/symlink/sn74ls08.pdf",
+      "aliases": [
+        "74LS08",
+        "quad AND DIP-14"
+      ],
+      "package": "PDIP-14",
+      "bodyMM": {
+        "length": 19.3,
+        "width": 6.35,
+        "height": 4.6
+      },
+      "pins": [
+        "1A",
+        "1B",
+        "1Y",
+        "2A",
+        "2B",
+        "2Y",
+        "GND",
+        "3Y",
+        "3A",
+        "3B",
+        "4Y",
+        "4A",
+        "4B",
+        "VCC"
+      ],
+      "internal": [],
+      "orientation": "Notch at the lever. Use the seven positions closest to it on each row.",
+      "assumptions": "5 V logic only. Verify supply, direction and current limits before driving any pin. Outputs must never be driven by the tester.",
+      "n": 14,
+      "chipLabel": "74LS08",
+      "pitch": 2.54,
+      "rowSpacingMM": 7.62,
+      "sockets": [
+        {
+          "id": "P26",
+          "revision": 1
+        }
+      ]
+    },
+    "P28": {
+      "revision": 1,
+      "status": "draft",
+      "type": "header",
+      "description": "1 × 1 female header",
+      "manufacturer": "Samtec",
+      "mpn": "SSQ-101-03-G-S",
+      "source": "https://www.samtec.com/products/SSQ-101-03-G-S",
+      "aliases": [
+        "1 pin female header",
+        "1x1 header",
+        "female socket strip 1"
+      ],
+      "package": "Single-row socket strip",
+      "bodyMM": {
+        "length": 2.54,
+        "width": 2.54,
+        "height": 8.5
+      },
+      "pins": [
+        "1"
+      ],
+      "internal": [],
+      "orientation": "Pin 1 starts the row. Check the open sockets face up.",
+      "assumptions": "Nominal model of a straight female strip. Verify housing height, pin tail, trim length and hole fit. Count each strip separately.",
+      "n": 1,
+      "pitch": 2.54,
+      "kind": "female"
+    },
+    "P29": {
+      "revision": 1,
+      "status": "draft",
+      "type": "header",
+      "description": "1 × 7 female header",
+      "manufacturer": "Samtec",
+      "mpn": "SSQ-107-03-G-S",
+      "source": "https://www.samtec.com/products/SSQ-107-03-G-S",
+      "aliases": [
+        "7 pin female header",
+        "1x7 header",
+        "female socket strip 7"
+      ],
+      "package": "Single-row socket strip",
+      "bodyMM": {
+        "length": 17.78,
+        "width": 2.54,
+        "height": 8.5
+      },
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "internal": [],
+      "orientation": "Pin 1 starts the row. Check the open sockets face up.",
+      "assumptions": "Nominal model of a straight female strip. Verify housing height, pin tail, trim length and hole fit. Count each strip separately.",
+      "n": 7,
+      "pitch": 2.54,
+      "kind": "female"
+    },
+    "P30": {
+      "revision": 1,
+      "status": "draft",
+      "type": "header",
+      "description": "1 × 8 female header",
+      "manufacturer": "Samtec",
+      "mpn": "SSQ-108-03-G-S",
+      "source": "https://www.samtec.com/products/SSQ-108-03-G-S",
+      "aliases": [
+        "8 pin female header",
+        "1x8 header",
+        "female socket strip 8"
+      ],
+      "package": "Single-row socket strip",
+      "bodyMM": {
+        "length": 20.32,
+        "width": 2.54,
+        "height": 8.5
+      },
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "internal": [],
+      "orientation": "Pin 1 starts the row. Check the open sockets face up.",
+      "assumptions": "Nominal model of a straight female strip. Verify housing height, pin tail, trim length and hole fit. Count each strip separately.",
+      "n": 8,
+      "pitch": 2.54,
+      "kind": "female"
+    }
+  }
+}

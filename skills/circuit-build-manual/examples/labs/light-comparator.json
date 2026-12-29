@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "light-comparator",
+  "revision": 1,
+  "title": "Light comparator",
+  "mode": "build",
+  "board": { "id": "T01", "revision": 2 },
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "X1", "part": "P08", "revision": 2, "holes": ["F-10"], "dir": "up", "nets": ["OUT", "REF", "SENSE", "GND", "GND", "HOLD", "HOLD", "VCC"], "step": "supply"},
+    {"id": "C1", "part": "P04", "revision": 2, "holes": ["F-5", "F-6"], "nets": ["VCC", "GND"], "step": "supply"},
+    {"id": "R1", "part": "P11", "revision": 1, "holes": ["K-9", "G-9"], "nets": ["VCC", "SENSE"], "step": "resistors"},
+    {"id": "R2", "part": "P03", "revision": 2, "holes": ["F-11", "F-15"], "nets": ["OUT", "LED"], "step": "resistors"},
+    {"id": "LDR1", "part": "P44", "revision": 1, "holes": ["D-11", "D-13"], "nets": ["SENSE", "GND"], "step": "sensor"},
+    {"id": "RV1", "part": "P34", "revision": 1, "holes": ["H-13", "H-12", "H-11"], "nets": ["GND", "REF", "VCC"], "step": "sensor"},
+    {"id": "LED1", "part": "P06", "revision": 2, "holes": ["D-15", "D-14"], "nets": ["LED", "GND"], "step": "led"},
+    {"id": "U1", "part": "P47", "revision": 1, "into": "X1", "step": "insert"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "GND", "paths": [["C-10", "C-7"], ["C-7", "C-6", "F-6"], ["C-10", "C-13", "D-13"], ["D-13", "D-14"], ["D-13", "H-13"], ["C-6", "B-6", "B-3", "C-3"]], "step": "route", "color": "#977622"},
+    {"id": "path1", "net": "VCC", "paths": [["F-5", "C-5"], ["F-5", "G-5", "G-7", "F-7"], ["G-7", "H-7", "H-11"], ["H-9", "K-9"]], "step": "route", "color": "#b84036"},
+    {"id": "path2", "net": "OUT", "paths": [["F-10", "F-11"]], "step": "route", "color": "#007d80"},
+    {"id": "path3", "net": "REF", "paths": [["H-12", "E-12", "E-10"]], "step": "route", "color": "#354963"},
+    {"id": "path4", "net": "SENSE", "paths": [["D-11", "D-10"], ["D-10", "D-9", "G-9"]], "step": "route", "color": "#873c83"},
+    {"id": "path5", "net": "HOLD", "paths": [["D-7", "E-7"]], "step": "route", "color": "#2f6f4e"},
+    {"id": "path6", "net": "LED", "paths": [["D-15", "F-15"]], "step": "route", "color": "#bd7a23"}
+  ],
+  "solder": { "joints": "join" },
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "Light comparator", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Terminal, socket and capacitor", "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Fit the 8-pin socket with pin 1 at {X1.1} and pin 8 at {X1.8}. Leave the chip out. Fit the 100 nF capacitor (104) at {C1.1} and {C1.2}, either way."},
+    {"id": "resistors", "phase": "place", "title": "Resistors", "say": "Fit R1, 4.7 kΩ (yellow-violet-red), at {R1.1} and {R1.2}. Fit R2, 330 Ω (orange-orange-brown), at {R2.1} and {R2.2}."},
+    {"id": "sensor", "phase": "place", "title": "Light sensor and trimpot", "say": "Fit LDR1 with its window up at {LDR1.1} and {LDR1.2}. Fit trimpot RV1 with pin 1 at {RV1.1}, the wiper at {RV1.2} and pin 3 at {RV1.3}. With power off, turn the screw until pin 1 to the wiper reads 20% of pin 1 to pin 3."},
+    {"id": "led", "phase": "place", "title": "Red LED", "say": "Put the long leg at {LED1.1} and the flat edge at {LED1.2}."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power and the chip out, check each path for continuity and rule out a short across J1. Then apply 5 V DC and read the voltage from {J1.1} to {X1.2}. It should be about 1.00 V. Turn RV1 if it is not. Then disconnect power."},
+    {"id": "insert", "phase": "finish", "title": "Insert the LM358P", "say": "With power disconnected, line up the pin 1 mark with {X1.1} and press the chip in evenly. Then apply 5 V DC."}
+  ]
+}

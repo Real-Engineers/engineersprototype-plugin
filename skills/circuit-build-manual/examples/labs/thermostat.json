@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "thermostat",
+  "revision": 1,
+  "title": "Thermostat",
+  "mode": "build",
+  "board": {"id": "T01", "revision": 2},
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "X1", "part": "P08", "revision": 2, "holes": ["F-10"], "dir": "up", "nets": ["OUT", "SENSE", "REF", "GND", "GND", "HOLD", "HOLD", "VCC"], "step": "supply"},
+    {"id": "C1", "part": "P04", "revision": 2, "holes": ["B-9", "B-10"], "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "R1", "part": "P12", "revision": 1, "holes": ["G-14", "G-10"], "nets": ["VCC", "SENSE"], "step": "resistors"},
+    {"id": "TH1", "part": "P46", "revision": 1, "holes": ["K-10", "K-9"], "nets": ["SENSE", "GND"], "step": "sensor"},
+    {"id": "RV1", "part": "P34", "revision": 1, "holes": ["I-3", "I-4", "I-5"], "nets": ["GND", "REF", "VCC"], "step": "sensor"},
+    {"id": "R2", "part": "P03", "revision": 2, "holes": ["F-12", "F-16"], "nets": ["OUT", "LED"], "step": "resistors"},
+    {"id": "LED1", "part": "P06", "revision": 2, "holes": ["D-16", "D-15"], "nets": ["LED", "GND"], "step": "led"},
+    {"id": "U1", "part": "P47", "revision": 1, "into": "X1", "step": "insert"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "HOLD", "paths": [["E-7", "D-7"]], "step": "route", "color": "#007d80"},
+    {"id": "path1", "net": "VCC", "paths": [["F-7", "F-6", "C-6", "C-5"], ["I-5", "F-5", "F-6"], ["B-10", "A-10", "A-8", "B-8", "B-6", "C-6"], ["G-14", "B-14", "B-10"]], "step": "route", "color": "#b84036"},
+    {"id": "path2", "net": "SENSE", "paths": [["G-10", "G-9", "E-9", "E-10"], ["K-10", "G-10"]], "step": "route", "color": "#354963"},
+    {"id": "path3", "net": "REF", "paths": [["I-4", "J-4", "J-6", "G-6", "G-8", "D-8", "D-10"]], "step": "route", "color": "#873c83"},
+    {"id": "path4", "net": "OUT", "paths": [["F-12", "F-10"]], "step": "route", "color": "#2f6f4e"},
+    {"id": "path5", "net": "LED", "paths": [["D-16", "F-16"]], "step": "route", "color": "#bd7a23"},
+    {"id": "path6", "net": "GND", "paths": [["I-3", "C-3"], ["K-9", "K-3", "I-3"], ["D-15", "L-15", "L-9", "K-9"], ["C-10", "C-11", "E-11", "E-13", "H-13", "H-15"], ["B-9", "C-9", "C-10"], ["C-7", "C-9"]], "step": "route", "color": "#977622"}
+  ],
+  "solder": {"joints": "join"},
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "Thermostat", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Terminal, socket and capacitor", "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Fit the 8-pin socket with pin 1 at {X1.1} and pin 8 at {X1.8}. Leave the chip out. Fit the 100 nF capacitor (104) at {C1.1} and {C1.2}, either way."},
+    {"id": "resistors", "phase": "place", "title": "Resistors", "say": "Fit R1, 10 kΩ (brown-black-orange), at {R1.1} and {R1.2}. Fit R2, 330 Ω (orange-orange-brown), at {R2.1} and {R2.2}."},
+    {"id": "sensor", "phase": "place", "title": "Thermistor and trimpot", "say": "Fit TH1 at {TH1.1} and {TH1.2}, either way, with its bead clear of the board. Fit trimpot RV1 with pin 1 at {RV1.1}, the wiper at {RV1.2} and pin 3 at {RV1.3}. With power off, turn the screw until pin 1 to the wiper reads 42% of pin 1 to pin 3."},
+    {"id": "led", "phase": "place", "title": "Red LED", "say": "Put the long leg at {LED1.1} and the flat edge at {LED1.2}."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power and the chip out, check each path for continuity. Then check every pair in the solder bridge table on the lab page. Then apply 5 V DC. From {X1.4} to {X1.8}, the supply pins of the chip, the meter should read 5 V. From {X1.4} to {X1.3} it should read about 2.10 V. If it does not, disconnect power, turn RV1 a little, connect power and measure again. Then disconnect power."},
+    {"id": "insert", "phase": "finish", "title": "Insert the LM358P", "say": "With power disconnected, line up the pin 1 mark with {X1.1} and press the chip in evenly. Then apply 5 V DC."}
+  ]
+}

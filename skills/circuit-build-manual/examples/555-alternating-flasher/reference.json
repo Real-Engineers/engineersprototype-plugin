@@ -1,0 +1,40 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "description": "555 two-LED alternating flasher",
+  "aliases": [
+    "two LED flasher",
+    "alternating LED flasher",
+    "red green blinker",
+    "wig-wag flasher"
+  ],
+  "difficulty": "beginner",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "reference": "SLFS022K, sections 5.3 and 5.5, Figure 5-4, astable operation (6.3.2) and supply bypass guidance (7.3)",
+  "patterns": [
+    { "id": "W01", "revision": 1 },
+    { "id": "W02", "revision": 1 }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "At nominal values the red LED is lit for 0.333 s while the output is high, then the green LED for 0.326 s while it is low. About 1.52 Hz. Component tolerances change the rate.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": ["draft design", "source comparison", "nominal design calculation"],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Check on the bench that the green LED stays dark while the output is high and the red LED stays dark while it is low, at the actual supply voltage and temperature.",
+      "Compare the brightness of the two LEDs. The branch currents differ by design because the output high and low levels differ.",
+      "Measure the board drill and clearances, check the terminal and socket and dry-fit the formed capacitor.",
+      "Review the supply bypass return route and the open control pin, then obtain an independent pin-by-pin circuit and manual review before release."
+    ]
+  }
+}

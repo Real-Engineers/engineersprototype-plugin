@@ -1,0 +1,20 @@
+{
+  "revision": 2, "status": "draft", "description": "555 red LED blinker",
+  "aliases": ["make a red LED blink with a 555", "555 blinker", "astable timer", "flashing red LED"],
+  "difficulty": "beginner",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "reference": "SLFS022K, Table 4-1, astable operation and supply bypass guidance",
+  "patterns": [{ "id": "W01", "revision": 1 }, { "id": "W02", "revision": 1 }],
+  "supply": { "volts": 9, "kind": "external battery", "positive": "J1.2", "negative": "J1.1" },
+  "expected": "At nominal values high for 0.333 s and low for 0.326 s. About 1.52 Hz. Component tolerances change the rate.",
+  "review": {
+    "preparedBy": "Codex", "date": "2026-12-20", "revision": 2,
+    "scope": ["source comparison", "pin list comparison", "nominal design calculation"],
+    "dimensionsReviewed": null, "circuitReviewed": null, "physicallyTested": null,
+    "open": [
+      "Measure the board drill and clearances, check the terminal and socket and dry-fit the formed capacitor.",
+      "Review the supply bypass return route, the open control pin and LED current at the actual battery voltage and temperature.",
+      "Obtain an independent pin-by-pin circuit and manual review before release."
+    ]
+  }
+}

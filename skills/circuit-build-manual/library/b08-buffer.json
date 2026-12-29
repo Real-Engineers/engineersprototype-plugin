@@ -1,0 +1,127 @@
+{
+  "P31": {
+    "revision": 1,
+    "status": "draft",
+    "type": "dip",
+    "family": "logic",
+    "description": "74HCT125 quad noninverting buffer",
+    "manufacturer": "Texas Instruments",
+    "mpn": "SN74HCT125N",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74hct125.pdf",
+    "aliases": [
+      "74HCT125",
+      "TTL-compatible quad buffer"
+    ],
+    "package": "PDIP-14",
+    "bodyMM": {
+      "length": 19.31,
+      "width": 6.35,
+      "height": 4.57
+    },
+    "pins": [
+      "1OE_N",
+      "1A",
+      "1Y",
+      "2OE_N",
+      "2A",
+      "2Y",
+      "GND",
+      "3Y",
+      "3A",
+      "3OE_N",
+      "4Y",
+      "4A",
+      "4OE_N",
+      "VCC"
+    ],
+    "orientation": "Pin 1 is beside the notch. Pins 1, 4, 10 and 13 enable the four channels when grounded.",
+    "assumptions": "Use the HCT variant for TTL-compatible inputs. Fit the local bypass and leave the Uno sense pins as inputs without pull-ups.",
+    "pitch": 2.54,
+    "rowSpacingMM": 7.62,
+    "n": 14,
+    "socket": false,
+    "chip": "74HCT125"
+  },
+  "P32": {
+    "revision": 1,
+    "status": "draft",
+    "type": "module",
+    "description": "B08 74HCT125 sense adapter",
+    "manufacturer": "Engineers Prototype",
+    "sku": "B08-HCT125",
+    "marking": "74HCT125",
+    "source": "https://github.com/Real-Engineers/engineersprototype/blob/main/circuit-build-manual/examples/ic-tester-5x7/adapter.json",
+    "aliases": [
+      "74LS08 to Uno buffer",
+      "B08 level adapter",
+      "74HCT125 sense adapter"
+    ],
+    "package": "T01 perfboard with two seven-contact socket strips",
+    "bodyMM": {
+      "length": 60,
+      "width": 40,
+      "height": 10
+    },
+    "pins": [
+      "LS3",
+      "LS6",
+      "LS8",
+      "LS11",
+      "5V",
+      "GND",
+      "D4",
+      "D7",
+      "D8",
+      "D11"
+    ],
+    "connector": "female",
+    "signals": {},
+    "headers": [
+      {
+        "from": [
+          10.95,
+          3.49
+        ],
+        "names": [
+          "LS3",
+          "LS6",
+          "LS8",
+          "LS11",
+          "5V",
+          "GND",
+          "NC1"
+        ]
+      },
+      {
+        "from": [
+          33.81,
+          36.51
+        ],
+        "names": [
+          "D4",
+          "D7",
+          "D8",
+          "D11",
+          "NC2",
+          "NC3",
+          "NC4"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "at": [
+          24.92,
+          18.73
+        ],
+        "size": [
+          6.35,
+          4.57,
+          19.31
+        ]
+      }
+    ],
+    "orientation": "INPUT row A takes LS3, LS6, LS8, LS11, 5V and GND from the tester. OUTPUT row N goes to the four Uno inputs.",
+    "assumptions": "Build the adapter from the included project. Use the same USB 5 V supply and ground as the tester. Observe the input and output labels."
+  }
+}

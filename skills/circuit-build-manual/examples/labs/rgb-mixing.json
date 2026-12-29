@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "rgb-mixing",
+  "revision": 1,
+  "title": "RGB colour mixing",
+  "mode": "build",
+  "board": { "id": "T01", "revision": 2 },
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "R1", "part": "P03", "revision": 2, "holes": ["B-1", "F-1"], "nets": ["VCC", "RED"], "step": "resistors"},
+    {"id": "R2", "part": "P03", "revision": 2, "holes": ["B-7", "F-7"], "nets": ["VCC", "GREEN"], "step": "resistors"},
+    {"id": "R3", "part": "P03", "revision": 2, "holes": ["E-6", "I-6"], "nets": ["VCC", "BLUE"], "step": "resistors"},
+    {"id": "LED1", "part": "P48", "revision": 1, "holes": ["F-2"], "dir": "right", "nets": ["RED", "GND", "BLUE", "GREEN"], "step": "led"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "GND", "paths": [["C-3", "F-3"]], "step": "route", "color": "#977622"},
+    {"id": "path1", "net": "VCC", "paths": [["E-6", "C-6", "C-5"], ["C-6", "B-6", "B-7"], ["B-6", "B-1"]], "step": "route", "color": "#b84036"},
+    {"id": "path2", "net": "RED", "paths": [["F-1", "F-2"]], "step": "route", "color": "#007d80"},
+    {"id": "path3", "net": "GREEN", "paths": [["F-5", "F-7"]], "step": "route", "color": "#354963"},
+    {"id": "path4", "net": "BLUE", "paths": [["F-4", "I-4", "I-6"]], "step": "route", "color": "#873c83"}
+  ],
+  "solder": { "joints": "join" },
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "RGB colour mixing", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Screw terminal", "say": "Face J1 toward row A. Fit it at {J1.1} and {J1.2}. Mark {J1.1} negative and {J1.2} positive."},
+    {"id": "resistors", "phase": "place", "title": "Three resistors", "say": "Fit R1 for red, 330 Ω (orange-orange-brown), at {R1.1} and {R1.2}. Fit R2 for green, 330 Ω (orange-orange-brown), at {R2.1} and {R2.2}. Fit R3 for blue, 330 Ω, at {R3.1} and {R3.2}."},
+    {"id": "led", "phase": "place", "title": "RGB LED", "say": "Touch a grounded object first: static can damage the LED. The longest lead is the cathode, pin 2. Spread the four leads gently, one hole apart. Red goes at {LED1.1}, the cathode at {LED1.2}, blue at {LED1.3} and green at {LED1.4}. Leave the lens about 5 mm above the board. Other makers use another lead order, so check your part."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power, check each path for continuity and rule out a short across J1. From {J1.2} to {LED1.1} the meter should read about 330 Ω, and about 330 Ω to {LED1.3} and {LED1.4}. Then apply 5 V DC."}
+  ]
+}

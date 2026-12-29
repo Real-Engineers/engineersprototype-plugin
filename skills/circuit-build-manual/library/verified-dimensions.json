@@ -1,0 +1,71 @@
+{
+  "entries": [
+    {
+      "id": "P6030", "manufacturer": "Analog Devices Inc.", "mpn": "ADXL326BCPZ-RL7",
+      "bodyMM": { "length": 4, "width": 4 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL326.pdf", "document": "ADXL326", "revision": "0", "drawing": "CP-16-5a", "page": "14", "copy": "Read from an archived copy of the maker's file." }
+    },
+    {
+      "id": "P6071", "manufacturer": "CUI Inc.", "mpn": "SJ-3523-SMT-TR",
+      "bodyMM": { "length": 17, "width": 6 }, "basis": "nominal", "checked": "2026-12-26",
+      "note": "Overall size: 14.5 mm body plus 2.5 mm nose.",
+      "datasheet": { "url": "https://www.cui.com/product/resource/digikeypdf/sj-352x-smt_series.pdf", "document": "SJ-352X-SMT", "page": "2" }
+    },
+    {
+      "id": "P6073", "manufacturer": "CW Industries", "mpn": "GPTS203211B",
+      "bodyMM": { "length": 12, "width": 12 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "http://switches-connectors-custom.cwind.com/Asset/GPTS203211BR2.pdf", "document": "GPTS203211B", "revision": "2", "copy": "Read from an archived copy of the maker's file." }
+    },
+    {
+      "id": "P6140", "manufacturer": "JST Sales America Inc.", "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+      "bodyMM": { "length": 7.9, "width": 8.6 }, "basis": "nominal", "checked": "2026-12-26",
+      "note": "Overall size: B = 7.9 mm by 6 + 2.6 mm.",
+      "datasheet": { "url": "http://www.jst-mfg.com/product/pdf/eng/ePH.pdf", "document": "JST PH", "page": "4" }
+    },
+    {
+      "id": "P6184", "manufacturer": "Lite-On Inc.", "mpn": "LTV-356T",
+      "bodyMM": { "length": 4.4, "width": 3.85 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "http://optoelectronics.liteon.com/upload/download/DS70-2001-010/LTV-356T%20series%20201610.pdf", "document": "DS70-2001-010", "revision": "N", "page": "2" }
+    },
+    {
+      "id": "P6249", "manufacturer": "Microchip Technology", "mpn": "MCP73871-2CCI/ML",
+      "bodyMM": { "length": 4, "width": 4 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73871-Data-Sheet-20002090E.pdf", "document": "DS20002090E", "drawing": "C04-126", "page": "32-33" }
+    },
+    {
+      "id": "P6280", "manufacturer": "NDK America, Inc.", "mpn": "NX3225GD-8MHZ-STD-CRA-3",
+      "bodyMM": { "length": 3.2, "width": 2.5 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "document": "NX3225GD sheet 2008E", "page": "1" }
+    },
+    {
+      "id": "P6286", "manufacturer": "Nordic Semiconductor ASA", "mpn": "NRF24L01P-T",
+      "bodyMM": { "length": 4, "width": 4 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "https://www.nordicsemi.com/-/media/DocLib/Other/Product_Spec/nRF24L01PPSv10.pdf", "document": "nRF24L01+ Product Specification", "revision": "1.0", "page": "71-72", "copy": "Read from an unmodified copy hosted by SparkFun." }
+    },
+    {
+      "id": "P6333", "manufacturer": "ON Semiconductor", "mpn": "MDB8S",
+      "bodyMM": { "length": 4.4, "width": 5 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "https://www.onsemi.com/pub/Collateral/MDB8S-D.pdf", "document": "MDB8S-D", "drawing": "Case 948BS", "page": "4" }
+    },
+    {
+      "id": "P6349", "manufacturer": "ON Semiconductor", "mpn": "QRE1113GR",
+      "bodyMM": { "length": 3.4, "width": 2.7 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "https://www.onsemi.com/pub/Collateral/QRE1113-D.PDF", "document": "QRE1113-D", "drawing": "Case 100CY", "page": "8" }
+    },
+    {
+      "id": "P6398", "manufacturer": "Silicon Labs", "mpn": "SI4703-C19-GM",
+      "bodyMM": { "length": 3, "width": 3 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "https://www.silabs.com/documents/public/data-sheets/Si4702-03-C19.pdf", "document": "Si4702/03-C19", "revision": "1.1", "page": "40", "copy": "Read from an archived copy of the maker's file." }
+    },
+    {
+      "id": "P6476", "manufacturer": "Texas Instruments", "mpn": "CC1101RGPR",
+      "bodyMM": { "length": 4, "width": 4 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "http://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=http%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fcc1101", "document": "SWRS061I", "drawing": "RGP0020H, RGP0020C", "page": "106, 109" }
+    },
+    {
+      "id": "P6595", "manufacturer": "Texas Instruments", "mpn": "TPD1E10B06DPYR",
+      "bodyMM": { "length": 1, "width": 0.6 }, "basis": "nominal", "checked": "2026-12-26",
+      "datasheet": { "url": "http://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=http%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftpd1e10b06", "document": "SLLSEB1G", "drawing": "DPY0002A", "page": "19" }
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "solder": {
+    "joints": "joints",
+    "bridges": "bridges"
+  },
+  "id": "B23",
+  "title": "Opened-box telltale",
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder, bare tinned wire and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "D1",
+      "part": "P58",
+      "revision": 1,
+      "step": "guard",
+      "holes": [
+        "C-7",
+        "C-11"
+      ],
+      "nets": [
+        "VCC",
+        "RAIL"
+      ]
+    },
+    {
+      "id": "R1",
+      "part": "P02",
+      "revision": 2,
+      "step": "divider",
+      "holes": [
+        "G-16",
+        "G-20"
+      ],
+      "nets": [
+        "RAIL",
+        "TOP"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P02",
+      "revision": 2,
+      "step": "divider",
+      "holes": [
+        "I-20",
+        "M-20"
+      ],
+      "nets": [
+        "TOP",
+        "VT"
+      ]
+    },
+    {
+      "id": "R3",
+      "part": "P02",
+      "revision": 2,
+      "step": "divider",
+      "holes": [
+        "N-20",
+        "N-16"
+      ],
+      "nets": [
+        "VT",
+        "SENSE"
+      ]
+    },
+    {
+      "id": "R4",
+      "part": "P02",
+      "revision": 2,
+      "step": "divider",
+      "holes": [
+        "N-15",
+        "N-11"
+      ],
+      "nets": [
+        "SENSE",
+        "GND"
+      ]
+    },
+    {
+      "id": "R6",
+      "part": "P02",
+      "revision": 2,
+      "step": "timerres",
+      "holes": [
+        "F-13",
+        "J-13"
+      ],
+      "nets": [
+        "RAIL",
+        "REF"
+      ]
+    },
+    {
+      "id": "R7",
+      "part": "P02",
+      "revision": 2,
+      "step": "timerres",
+      "holes": [
+        "G-15",
+        "C-15"
+      ],
+      "nets": [
+        "RAIL",
+        "LINK"
+      ]
+    },
+    {
+      "id": "R8",
+      "part": "P02",
+      "revision": 2,
+      "step": "timerres",
+      "holes": [
+        "B-15",
+        "B-19"
+      ],
+      "nets": [
+        "LINK",
+        "TIMER"
+      ]
+    },
+    {
+      "id": "R5",
+      "part": "P11",
+      "revision": 1,
+      "step": "others",
+      "holes": [
+        "K-10",
+        "K-14"
+      ],
+      "nets": [
+        "LAMP",
+        "REF"
+      ]
+    },
+    {
+      "id": "R9",
+      "part": "P10",
+      "revision": 1,
+      "step": "others",
+      "holes": [
+        "F-7",
+        "J-7"
+      ],
+      "nets": [
+        "TIMER",
+        "EMPTY"
+      ]
+    },
+    {
+      "id": "R10",
+      "part": "P01",
+      "revision": 2,
+      "step": "others",
+      "holes": [
+        "D-11",
+        "H-11"
+      ],
+      "nets": [
+        "RAIL",
+        "LAMP"
+      ]
+    },
+    {
+      "id": "X1",
+      "part": "P08",
+      "revision": 2,
+      "step": "socket",
+      "holes": [
+        "I-15"
+      ],
+      "nets": [
+        "LAMP",
+        "SENSE",
+        "REF",
+        "GND",
+        "TIMER",
+        "VT",
+        "LAMP",
+        "RAIL"
+      ],
+      "dir": "down"
+    },
+    {
+      "id": "C2",
+      "part": "P04",
+      "revision": 2,
+      "step": "ceramic",
+      "holes": [
+        "F-14",
+        "E-14"
+      ],
+      "nets": [
+        "RAIL",
+        "GND"
+      ]
+    },
+    {
+      "id": "PT1",
+      "part": "P60",
+      "revision": 1,
+      "step": "sensor",
+      "holes": [
+        "M-10",
+        "M-9"
+      ],
+      "nets": [
+        "SENSE",
+        "GND"
+      ]
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "step": "lamp",
+      "holes": [
+        "I-10",
+        "I-9"
+      ],
+      "nets": [
+        "LAMP",
+        "GND"
+      ]
+    },
+    {
+      "id": "SW1",
+      "part": "P14",
+      "revision": 1,
+      "step": "button",
+      "holes": [
+        "J-6"
+      ],
+      "nets": [
+        "EMPTY",
+        "EMPTY",
+        "GND",
+        "GND"
+      ],
+      "dir": "down"
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "C1",
+      "part": "P62",
+      "revision": 1,
+      "step": "delay",
+      "holes": [
+        "E-8",
+        "E-9"
+      ],
+      "nets": [
+        "TIMER",
+        "GND"
+      ]
+    },
+    {
+      "id": "U1",
+      "part": "P63",
+      "revision": 1,
+      "step": "insert",
+      "into": "X1"
+    }
+  ],
+  "wires": [],
+  "bridges": [
+    [
+      "C-15",
+      "B-15"
+    ],
+    [
+      "J-7",
+      "J-6"
+    ],
+    [
+      "K-15",
+      "K-14"
+    ],
+    [
+      "M-20",
+      "N-20"
+    ],
+    [
+      "N-16",
+      "N-15"
+    ],
+    [
+      "C-11",
+      "D-11"
+    ],
+    [
+      "G-15",
+      "G-16"
+    ],
+    [
+      "F-14",
+      "F-13"
+    ],
+    [
+      "M-8",
+      "M-9"
+    ]
+  ],
+  "rails": [
+    {
+      "id": "wvcc",
+      "net": "VCC",
+      "step": "power",
+      "color": "#c43f36",
+      "paths": [
+        [
+          "C-5",
+          "C-7"
+        ]
+      ]
+    },
+    {
+      "id": "wrail",
+      "net": "RAIL",
+      "step": "power",
+      "color": "#007d80",
+      "paths": [
+        [
+          "D-11",
+          "D-15",
+          "G-15"
+        ],
+        [
+          "F-15",
+          "F-14"
+        ],
+        [
+          "G-16",
+          "G-18",
+          "I-18"
+        ]
+      ]
+    },
+    {
+      "id": "wgnd",
+      "net": "GND",
+      "step": "ground",
+      "color": "#34465c",
+      "paths": [
+        [
+          "I-8",
+          "J-8"
+        ],
+        [
+          "N-11",
+          "N-9",
+          "L-9",
+          "L-15"
+        ],
+        [
+          "E-14",
+          "E-9",
+          "I-9",
+          "I-3",
+          "C-3"
+        ]
+      ]
+    },
+    {
+      "id": "wtop",
+      "net": "TOP",
+      "step": "signals",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "G-20",
+          "I-20"
+        ]
+      ]
+    },
+    {
+      "id": "wref",
+      "net": "REF",
+      "step": "signals",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "K-14",
+          "K-13",
+          "J-13"
+        ]
+      ]
+    },
+    {
+      "id": "wvt",
+      "net": "VT",
+      "step": "signals",
+      "color": "#176e87",
+      "paths": [
+        [
+          "K-18",
+          "K-17",
+          "M-17",
+          "M-20"
+        ]
+      ]
+    },
+    {
+      "id": "wsense",
+      "net": "SENSE",
+      "step": "signals",
+      "color": "#5b7a1f",
+      "paths": [
+        [
+          "J-15",
+          "J-16",
+          "N-16"
+        ],
+        [
+          "M-16",
+          "M-10"
+        ]
+      ]
+    },
+    {
+      "id": "wtimer",
+      "net": "TIMER",
+      "step": "signals",
+      "color": "#007d80",
+      "paths": [
+        [
+          "F-7",
+          "F-8",
+          "A-8",
+          "A-19",
+          "L-19",
+          "L-18"
+        ]
+      ]
+    },
+    {
+      "id": "wlamp",
+      "net": "LAMP",
+      "step": "signals",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "I-11",
+          "H-11"
+        ],
+        [
+          "J-18",
+          "J-17",
+          "I-17",
+          "I-10",
+          "K-10"
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Opened-box telltale",
+      "say": "Leave it in a dark box. If anyone opens the lid, light reaches the sensor and the lamp comes on. It stays on after the lid is shut, so you can tell. A button clears it and gives you a few seconds to close the box.\nDraft for review. Not bench tested. Use only a regulated 5 V DC supply. D1 is there to block a reversed supply. It does not protect a chip fitted backwards. It needs power the whole time. Use it indoors at normal room temperature. It is a toy, not a security alarm."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect power. Use isolated pads, 20 columns by 14 rows, with the long edge facing you. Rows run A to N from the far edge. Columns run 1 to 20 from the left. F-5 means row F, column 5. Hole names stay the same when you turn the board over."
+    },
+    {
+      "id": "guard",
+      "phase": "place",
+      "title": "Fit the protection diode",
+      "say": "Read the marking on the glass: D1 is BAT85S. Hold each lead beside the glass while you bend it. Put the plain end at {D1.1} and the black band end at {D1.2}."
+    },
+    {
+      "id": "divider",
+      "phase": "place",
+      "title": "Fit the four divider resistors",
+      "say": "These four are all 47 kΩ (yellow, violet, orange). Put R1 at {R1.1} and {R1.2}, R2 at {R2.1} and {R2.2}, R3 at {R3.1} and {R3.2}, and R4 at {R4.1} and {R4.2}."
+    },
+    {
+      "id": "timerres",
+      "phase": "place",
+      "title": "Fit three more 47 kΩ resistors",
+      "say": "Put 47 kΩ R6 at {R6.1} and {R6.2}, R7 at {R7.1} and {R7.2}, and R8 at {R8.1} and {R8.2}."
+    },
+    {
+      "id": "others",
+      "phase": "place",
+      "title": "Fit the last three resistors",
+      "say": "Put 4.7 kΩ R5 (yellow, violet, red) at {R5.1} and {R5.2}. Put 220 Ω R9 (red, red, brown) at {R9.1} and {R9.2}. Put 1 kΩ R10 (brown, black, red) at {R10.1} and {R10.2}. R5 differs from the 47 kΩ parts only in the third band. R9 limits the current through the button."
+    },
+    {
+      "id": "socket",
+      "phase": "place",
+      "title": "Fit the eight-pin socket",
+      "say": "Place X1 with its notch toward row A and pin 1 at {X1.1}. Pin 8 goes at {X1.8}. Leave the chip out until the checks are done."
+    },
+    {
+      "id": "ceramic",
+      "phase": "place",
+      "title": "Fit the supply capacitor",
+      "say": "Put the 100 nF ceramic C2 (104) at {C2.1} and {C2.2}, either way round."
+    },
+    {
+      "id": "sensor",
+      "phase": "place",
+      "title": "Fit the light sensor",
+      "say": "PT1 is the clear 5 mm part. It looks like a clear LED but goes the other way round. Put the shorter lead, on the flat side, at {PT1.1}. Put the longer lead at {PT1.2}. Point the dome straight up."
+    },
+    {
+      "id": "lamp",
+      "phase": "place",
+      "title": "Fit the red LED",
+      "say": "Put the long lead at {LED1.1} and the short lead, on the flat side, at {LED1.2}. Check it twice. Backwards, it would sit right at its 5 V reverse limit."
+    },
+    {
+      "id": "button",
+      "phase": "place",
+      "title": "Fit the clear button",
+      "say": "Fit the legs of SW1 at {SW1.1}, {SW1.2}, {SW1.3} and {SW1.4}. Ease them out gently to reach the holes and stop if they need force. Before soldering, check it with a meter. {SW1.1} and {SW1.2} are always joined. {SW1.3} and {SW1.4} are always joined. The two pairs join only while you press."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Fit the supply terminal",
+      "say": "Fit J1 with its wire openings toward row A. Test the pins at {J1.1} and {J1.2} and stop if they do not slide in freely. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "delay",
+      "phase": "place",
+      "title": "Fit the delay capacitor",
+      "say": "C1 is 100 µF. Put the longer positive lead at {C1.1} and the striped negative lead at {C1.2}. A reversed electrolytic can fail, so check the stripe twice."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder and trim the leads",
+      "say": "Tape the parts in place and turn the board over its long edge. Solder {joints} joints, each lead to its own pad. Let each joint cool, then trim the leads just above the solder. Wear eye protection and hold each lead while you cut it. Look for stray solder between pads."
+    },
+    {
+      "id": "bridges",
+      "phase": "solder",
+      "flip": true,
+      "title": "Bridge nine pairs",
+      "say": "Join the {bridges} neighbouring pairs listed below. Use a lead offcut if the solder will not span the gap."
+    },
+    {
+      "id": "power",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the supply",
+      "say": "Shape bare tinned wire along the routes below and solder it at each named lead. VCC is the short wire before D1. RAIL is the protected supply after D1. Keep the two apart."
+    },
+    {
+      "id": "ground",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the ground",
+      "say": "Form the ground routes and solder them at each named lead. The two groups of ground wires meet through legs 3 and 4 of SW1, so both joints must be good. They must not touch the supply wires."
+    },
+    {
+      "id": "signals",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the comparator",
+      "say": "Form the remaining routes one net at a time. The LAMP wire joins socket pins 1 and 7, at {X1.1} and {X1.7}. LAMP, SENSE and VT all pass between the two rows of socket pins, so keep them clear of the pins and of each other. Trim any loose ends."
+    },
+    {
+      "id": "measure",
+      "phase": "solder",
+      "flip": true,
+      "title": "Measure the resistors",
+      "say": "Leave the chip out and the supply disconnected. Cover PT1 with opaque black tape so light does not affect the readings. Short the meter probes together first, then set the meter to ohms. From {X1.8} to {R1.2}, red probe first, it should settle near 47 kΩ, which is R1. From {R1.2} to {X1.6}, red probe first, it should settle near 47 kΩ, which is R2. From {X1.6} to {X1.2}, red probe first, it should settle near 47 kΩ, which is R3. From {X1.2} to {J1.1}, red probe first, it should settle near 47 kΩ, which is R4. From {X1.1} to {X1.3}, red probe first, it should settle near 4.3 kΩ, which is mostly R5. From {X1.8} to {X1.3}, red probe first, it should settle near 5.1 kΩ, which is R5, R6 and R10 together. From {R7.2} to {X1.8}, red probe first, it should settle near 47 kΩ, which is R7. From {C1.1} to {R7.2}, red probe first, it should settle near 47 kΩ, which is R8. From {C1.1} to {R9.2}, red probe first, it should settle near 220 Ω, which is R9. From {X1.1} to {X1.8}, red probe first, it should settle near 980 Ω, which is mostly R10. With some meters the first four read nearer 35 kΩ, because LED1 conducts. That is fine. R7 and R8 can start near 39 kΩ and take a minute or so to climb, because C1 is charging. A reading that is far out means a wrong value, an open joint or stray solder. Fix it before the next step."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Look at the component side first. The black band of D1 is at {D1.2}. The flat edge of PT1 is at {PT1.1}. The flat edge of LED1 is at {LED1.2}. The stripe on C1 is at {C1.2}. The socket notch points toward row A. Fix anything that differs before you go on.\nSet the meter to continuity. Short the probes together so you know its beep. A short chirp while a capacitor charges is normal. Red probe on {J1.2} and black on {J1.1} must not keep beeping. Verify continuity from {J1.1} to {X1.4}, {C1.2}, {LED1.2}, {R4.2}, {C2.2}, {PT1.2}, {SW1.3} and {SW1.4}, from {X1.8} to {D1.2}, {R1.1}, {R6.1}, {R7.1}, {R10.1} and {C2.1}, from {X1.1} to {X1.7}, {LED1.1}, {R5.1} and {R10.2}, from {X1.2} to {R3.2}, {R4.1} and {PT1.1}, from {X1.5} to {C1.1}, {R9.1} and {R8.2}, from {X1.6} to {R2.2} and {R3.1}, from {X1.3} to {R6.2} and {R5.2}, from {R9.2} to {SW1.1} and {SW1.2}, from {J1.2} to {D1.1}, from {R1.2} to {R2.1}, from {R7.2} to {R8.1}. These pairs must not keep beeping: {J1.1} and {X1.1}; {J1.1} and {X1.2}; {J1.1} and {X1.3}; {J1.1} and {X1.5}; {J1.1} and {X1.8}; {R7.2} and {X1.5}; {R7.2} and {X1.8}; {R9.2} and {J1.1}; {X1.1} and {X1.2}; {X1.1} and {X1.3}; {X1.1} and {X1.5}; {X1.1} and {X1.6}; {X1.1} and {X1.8}; {X1.2} and {X1.6}; {X1.3} and {X1.2}; {X1.5} and {J1.2}; {X1.5} and {R1.2}; {X1.5} and {X1.6}; {X1.8} and {X1.5}. Hold SW1 down: {SW1.1} and {SW1.3} should beep. Let go: the beep should stop. Stop if any check fails. Remove the tape when all of them pass."
+    },
+    {
+      "id": "insert",
+      "phase": "finish",
+      "title": "Insert the comparator",
+      "say": "With power off, read the marking: U1 is LM393P, not a 555. Match its notch to the socket and put pin 1 at {X1.1}. Look twice: a chip fitted backwards gets its supply reversed and can be destroyed, and D1 cannot prevent that. Check that no leg is bent under the chip."
+    },
+    {
+      "id": "power-on",
+      "phase": "finish",
+      "title": "Test the memory",
+      "say": "With power off, connect regulated 5 V to {J1.2} and return to {J1.1}. Set a current limit near 50 mA if the supply has one. In a lit room the lamp comes on after a few seconds. Hold SW1 for about half a second and the lamp goes out. If you leave the sensor in the light, the lamp comes back after about four seconds, or three to five with part tolerance. To test the memory, wait until fifteen seconds after you let go of SW1, then cover the sensor. The lamp should stay on. Covered sooner, it can go out, because C1 is still filling.\nIf the lamp never comes on, disconnect and check the flat edges of PT1 and LED1. Disconnect at once if anything gets hot."
+    },
+    {
+      "id": "set",
+      "phase": "finish",
+      "title": "Set the trap",
+      "say": "Put the board in a box that is dark inside, with the dome facing the opening. Press SW1, let go and shut the lid within two seconds, without trapping the supply leads. Leave it shut for at least fifteen seconds. After that, open it in a lit room and the lamp is on. It stays on with the lid shut until you press SW1. An earlier opening may be forgotten. If power is lost, even for a moment, do not trust the lamp. It can come back lit or dark whether or not the box was opened. Press SW1 and set it again.\nBy estimate it needs about 20 lux of white LED light, anywhere from 2 to 80 depending on the parts. This has not been measured. The sensor sees only about 20 degrees either side of straight up. If the lamp goes out by itself when you shut the lid after those fifteen seconds, disconnect and check the stripe on C1. A leaky C1 does the same. If it lights while the box stays dark and the power stays on, disconnect and check R5 and R6. If they are right, try another LM393P. Disconnect at once if anything gets hot."
+    }
+  ]
+}

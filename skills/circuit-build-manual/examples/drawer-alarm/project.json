@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "solder": {
+    "joints": "joints",
+    "bridges": "bridges"
+  },
+  "id": "B18",
+  "title": "Light-triggered drawer alarm",
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder, bare tinned wire and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "D1",
+      "part": "P58",
+      "revision": 1,
+      "step": "diodes",
+      "holes": [
+        "E-5",
+        "E-9"
+      ],
+      "nets": [
+        "VCC",
+        "RAIL"
+      ]
+    },
+    {
+      "id": "D2",
+      "part": "P57",
+      "revision": 1,
+      "step": "diodes",
+      "holes": [
+        "K-20",
+        "G-20"
+      ],
+      "nets": [
+        "BUZN",
+        "DAMP"
+      ]
+    },
+    {
+      "id": "R1",
+      "part": "P02",
+      "revision": 2,
+      "step": "resistors",
+      "holes": [
+        "F-9",
+        "F-5"
+      ],
+      "nets": [
+        "RAIL",
+        "MID"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P02",
+      "revision": 2,
+      "step": "resistors",
+      "holes": [
+        "G-5",
+        "G-9"
+      ],
+      "nets": [
+        "MID",
+        "BASE"
+      ]
+    },
+    {
+      "id": "R3",
+      "part": "P12",
+      "revision": 1,
+      "step": "resistors",
+      "holes": [
+        "E-12",
+        "I-12"
+      ],
+      "nets": [
+        "RAIL",
+        "GATE"
+      ]
+    },
+    {
+      "id": "R4",
+      "part": "P10",
+      "revision": 1,
+      "step": "resistors",
+      "holes": [
+        "F-20",
+        "B-20"
+      ],
+      "nets": [
+        "DAMP",
+        "RAIL"
+      ]
+    },
+    {
+      "id": "Q2",
+      "part": "P59",
+      "revision": 1,
+      "step": "npn",
+      "holes": [
+        "I-9",
+        "I-10",
+        "I-11"
+      ],
+      "nets": [
+        "GND",
+        "BASE",
+        "GATE"
+      ]
+    },
+    {
+      "id": "Q1",
+      "part": "P15",
+      "revision": 1,
+      "step": "fet",
+      "holes": [
+        "K-12",
+        "K-13",
+        "K-14"
+      ],
+      "nets": [
+        "GND",
+        "GATE",
+        "BUZN"
+      ]
+    },
+    {
+      "id": "PT1",
+      "part": "P60",
+      "revision": 1,
+      "step": "sensor",
+      "holes": [
+        "L-7",
+        "L-6"
+      ],
+      "nets": [
+        "BASE",
+        "GND"
+      ]
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "BZ1",
+      "part": "P16",
+      "revision": 1,
+      "step": "sounder",
+      "holes": [
+        "C-16",
+        "F-16"
+      ],
+      "nets": [
+        "RAIL",
+        "BUZN"
+      ]
+    }
+  ],
+  "bridges": [
+    [
+      "E-9",
+      "F-9"
+    ],
+    [
+      "F-5",
+      "G-5"
+    ],
+    [
+      "I-11",
+      "I-12"
+    ],
+    [
+      "F-20",
+      "G-20"
+    ]
+  ],
+  "rails": [
+    {
+      "id": "zero",
+      "net": "GND",
+      "step": "power",
+      "color": "#34465c",
+      "paths": [
+        [
+          "C-3",
+          "N-3",
+          "N-12",
+          "K-12"
+        ],
+        [
+          "I-3",
+          "I-9"
+        ],
+        [
+          "L-3",
+          "L-6"
+        ]
+      ]
+    },
+    {
+      "id": "input",
+      "net": "VCC",
+      "step": "power",
+      "color": "#c43f36",
+      "paths": [
+        [
+          "C-5",
+          "E-5"
+        ]
+      ]
+    },
+    {
+      "id": "guarded",
+      "net": "RAIL",
+      "step": "power",
+      "color": "#007d80",
+      "paths": [
+        [
+          "E-9",
+          "B-9",
+          "B-20"
+        ],
+        [
+          "E-9",
+          "E-12"
+        ],
+        [
+          "B-16",
+          "C-16"
+        ]
+      ]
+    },
+    {
+      "id": "base",
+      "net": "BASE",
+      "step": "signals",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "G-9",
+          "G-10",
+          "L-10",
+          "L-7"
+        ]
+      ]
+    },
+    {
+      "id": "gate",
+      "net": "GATE",
+      "step": "signals",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "I-12",
+          "I-13",
+          "K-13"
+        ]
+      ]
+    },
+    {
+      "id": "drain",
+      "net": "BUZN",
+      "step": "signals",
+      "color": "#176e87",
+      "paths": [
+        [
+          "K-14",
+          "K-20"
+        ],
+        [
+          "K-16",
+          "F-16"
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Light-triggered drawer alarm",
+      "say": "Put it in a dark drawer. When the drawer opens, light reaches the sensor and the buzzer sounds. Close the drawer and it stops.\nDraft for review. Not bench tested. Use only a regulated 5 V DC supply. The buzzer’s limit is 7 V. D1 is there to block a reversed supply. Nothing protects the buzzer if it is fitted backwards, so check its + mark. It is a toy, not a security alarm."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect power. Use isolated pads, 20 columns by 14 rows, with the long edge facing you. Rows run A to N from the far edge. Columns run 1 to 20 from the left. F-5 means row F, column 5. Hole names stay the same when you turn the board over."
+    },
+    {
+      "id": "diodes",
+      "phase": "place",
+      "title": "Fit two different diodes",
+      "say": "The two glass diodes look alike, so read each marking. D1 is BAT85S: plain end at {D1.1}, black band end at {D1.2}. D2 is V4148: plain end at {D2.1}, black band end at {D2.2}. Hold each lead beside the glass while you bend it."
+    },
+    {
+      "id": "resistors",
+      "phase": "place",
+      "title": "Fit four resistors",
+      "say": "Put 47 kΩ R1 (yellow, violet, orange) at {R1.1} and {R1.2}. Put 47 kΩ R2 at {R2.1} and {R2.2}. Put 10 kΩ R3 (brown, black, orange) at {R3.1} and {R3.2}. Put 220 Ω R4 (red, red, brown) at {R4.1} and {R4.2}. R4 and D2 absorb the kick from the buzzer when it switches off, so leave neither out."
+    },
+    {
+      "id": "npn",
+      "phase": "place",
+      "title": "Fit the 2N3904",
+      "say": "Q2 is a 2N3904. With its flat side toward row N, the leads are emitter at {Q2.1}, base at {Q2.2} and collector at {Q2.3}. A BC547 has the opposite lead order and would sit backwards here, so read the marking. Leave the body about 4 mm above the board."
+    },
+    {
+      "id": "fet",
+      "phase": "place",
+      "title": "Fit the 2N7000",
+      "say": "Q1 is a 2N7000. It has the same shape as Q2, so read the marking. Confirm source, gate and drain on its data sheet. With the flat side toward row N, use {Q1.1}, {Q1.2} and {Q1.3} in that order. Touch a grounded metal object before handling it. Gently spread the outer leads one pad from the middle lead, without bending them at the body."
+    },
+    {
+      "id": "sensor",
+      "phase": "place",
+      "title": "Fit the light sensor",
+      "say": "PT1 is the clear 5 mm part. The sensor looks like a clear LED but goes the other way round. Put the shorter lead, on the flat side, at {PT1.1}. Put the longer lead at {PT1.2}. Point the dome straight up."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Fit the supply terminal",
+      "say": "Fit J1 with its wire openings toward row A. Test the pins at {J1.1} and {J1.2} and stop if they do not slide in freely. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "sounder",
+      "phase": "place",
+      "title": "Fit the active buzzer",
+      "say": "Use the 12 mm 5 V active buzzer. Put its + lead at {BZ1.1} and the other lead at {BZ1.2}. Its data sheet gives no reverse limit, so check the + mark twice. A bare coil or passive sounder is not a substitute."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder and trim the leads",
+      "say": "Tape the parts in place and turn the board over its long edge. Solder {joints} joints, each lead to its own pad. Let each joint cool, then trim the leads just above the solder. Wear eye protection and hold each lead while you cut it. Look for stray solder between pads."
+    },
+    {
+      "id": "bridges",
+      "phase": "solder",
+      "flip": true,
+      "title": "Bridge four pairs",
+      "say": "Join the {bridges} neighbouring pairs listed below. Use a lead offcut if the solder will not span the gap."
+    },
+    {
+      "id": "power",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire power and ground",
+      "say": "Shape bare tinned wire along the routes below and solder it at each named lead. VCC is the short wire before D1. RAIL is the protected supply after D1. Keep the three nets apart."
+    },
+    {
+      "id": "signals",
+      "phase": "solder",
+      "flip": true,
+      "title": "Wire the sensor and the buzzer",
+      "say": "Run the BASE wire from R2 past the base of Q2 to the sensor. Run the GATE wire from R3 to the middle lead of Q1. Run the BUZN wire from the drain of Q1 to the buzzer and D2. Trim any loose ends."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Look at the component side first. The black band of D1 is at {D1.2}. The black band of D2 is at {D2.2}. The flat edge of PT1 is at {PT1.1}. The flat face of Q2 looks toward row N, with the emitter at {Q2.1} and the collector at {Q2.3}. The flat face of Q1 looks toward row N, with the source at {Q1.1} and the drain at {Q1.3}. The + mark of BZ1 is at {BZ1.1}. Fix anything that differs before you go on.\nCover PT1 with opaque black tape so light does not affect the readings. Set the meter to continuity. Short the meter probes together first so you know its beep. Red probe on {J1.2} and black on {J1.1} must not beep. Verify continuity from {J1.1} to {Q1.1}, {Q2.1} and {PT1.2}, from {J1.2} to {D1.1}, from {D1.2} to {R1.1}, {R3.1}, {R4.2} and {BZ1.1}, from {R1.2} to {R2.1}, from {Q2.2} to both {PT1.1} and {R2.2}, from {Q1.2} to both {Q2.3} and {R3.2}, from {Q1.3} to both {BZ1.2} and {D2.1}, and from {D2.2} to {R4.1}. These pairs must not beep: {D1.2} and {D1.1}; {D1.2} and {J1.1}; {PT1.1} and {PT1.2}; {Q2.1} and {Q2.2}; {Q2.2} and {Q2.3}; {Q2.3} and {Q2.1}; {Q1.1} and {Q1.2}; {Q1.2} and {Q1.3}; {Q1.3} and {Q1.1}; {R1.1} and {R1.2}; {R2.1} and {R2.2}; {R1.1} and {R2.2}; {R1.2} and {D1.1}; {D2.2} and {D2.1}. Set the meter to ohms. From {D1.2} to {Q2.2}, red probe first, it should read near 94 kΩ, which is R1 plus R2. From {D1.2} to {Q1.2}, red probe first, it should read near 10 kΩ, which is R3. From {D1.2} to {D2.2} it should read near 220 Ω, which is R4. Stop if any check fails. Remove the tape when all of them pass."
+    },
+    {
+      "id": "power-on",
+      "phase": "finish",
+      "title": "Try it in the dark",
+      "say": "With power off, connect regulated 5 V to {J1.2} and return to {J1.1}. Set a current limit near 100 mA if the supply has one. Cover the dome with opaque black tape or a black cap and the buzzer should be silent. Uncover it under a bright light and it should sound. The sensor looks through a narrow cone, about 20 degrees either side of straight up, and it sees much less of white LED light than of an old filament bulb. If it stays silent, tilt the dome toward the light. If it never goes silent, disconnect and check which way round Q1 and Q2 sit. If it never sounds, disconnect and check the flat edge of PT1 and the + mark of the buzzer. Keep the buzzer away from your ear. Shut the drawer without trapping the supply leads. Disconnect at once if anything gets hot."
+    }
+  ]
+}

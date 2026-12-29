@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "id": "B07",
+  "revision": 1,
+  "mode": "build",
+  "title": "Uno button counter with LCD",
+  "board": {
+    "id": "T02",
+    "revision": 1
+  },
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "USB Type-B data cable and computer",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "SW1",
+      "part": "P14",
+      "revision": 1,
+      "step": "buttons",
+      "holes": [
+        "H-5"
+      ],
+      "nets": [
+        "D2",
+        "D2",
+        "GND",
+        "GND"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "SW2",
+      "part": "P14",
+      "revision": 1,
+      "step": "buttons",
+      "holes": [
+        "H-16"
+      ],
+      "nets": [
+        "D3",
+        "D3",
+        "GND",
+        "GND"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "H1",
+      "part": "P23",
+      "revision": 1,
+      "step": "header",
+      "holes": [
+        "F-11"
+      ],
+      "nets": [
+        "D2",
+        "GND",
+        "D3"
+      ],
+      "dir": "right"
+    }
+  ],
+  "rails": [
+    {
+      "id": "rail0",
+      "net": "GND",
+      "step": "routes",
+      "color": "#2f4858",
+      "paths": [
+        [
+          "F-12",
+          "J-12"
+        ],
+        [
+          "J-5",
+          "J-19"
+        ]
+      ]
+    },
+    {
+      "id": "rail1",
+      "net": "D2",
+      "step": "routes",
+      "color": "#b33d36",
+      "paths": [
+        [
+          "F-11",
+          "F-5",
+          "H-5"
+        ]
+      ]
+    },
+    {
+      "id": "rail2",
+      "net": "D3",
+      "step": "routes",
+      "color": "#176e87",
+      "paths": [
+        [
+          "F-13",
+          "F-19",
+          "H-19"
+        ]
+      ]
+    }
+  ],
+  "solder": {
+    "joints": "joints"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Uno button counter with LCD",
+      "say": "Assembly only. The two switches share a common ground. A sketch and a compatible I2C display library are required.\nDraft for review. Use a 24 × 18 isolated-pad board. Check component fit and polarity with all power disconnected."
+    },
+    {
+      "id": "buttons",
+      "phase": "place",
+      "title": "Check the buttons",
+      "say": "Press each switch across a meter. Fit the left switch at {SW1.1} and the right at {SW2.1}. Each row is one joined pair."
+    },
+    {
+      "id": "header",
+      "phase": "place",
+      "title": "Install the three-way socket",
+      "say": "Use {H1.1}, {H1.2} and {H1.3}. Label the center as ground and the outer sockets D2 and D3."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "title": "Solder the leads",
+      "say": "Tape the parts in place and turn the board over. Solder {joints} joints. Inspect each pad for stray solder.",
+      "flip": true
+    },
+    {
+      "id": "routes",
+      "phase": "solder",
+      "title": "Wire the underside",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Check each outer header contact reaches the middle only while its own button is pressed. Inspect neighboring pads for shorts before continuing."
+    },
+    {
+      "id": "hookup",
+      "phase": "finish",
+      "title": "Connect the two inputs",
+      "say": "Disconnect USB. Run three male-to-male jumpers to the Uno as shown. Use the GND socket next to 5V."
+    },
+    {
+      "id": "display",
+      "phase": "finish",
+      "title": "Wire the I2C display",
+      "say": "Use four male-to-female jumpers. Read the markings on the backpack and connect ground first. Check the 5 V rating, SDA to A4 and SCL to A5."
+    },
+    {
+      "id": "run",
+      "phase": "finish",
+      "title": "Configure the counter",
+      "say": "Supply power by USB only. Use INPUT_PULLUP on D2 and D3, debounce each falling edge and configure the actual LCD address. A compatible sketch should count up on the left and reset on the right. Firmware is not included."
+    }
+  ],
+  "extras": [
+    {
+      "id": "LCD",
+      "part": "P22",
+      "revision": 1,
+      "step": "hookup",
+      "pos": [
+        48,
+        -12
+      ]
+    },
+    {
+      "id": "UNO",
+      "part": "P21",
+      "revision": 1,
+      "step": "hookup",
+      "pos": [
+        48,
+        12
+      ]
+    }
+  ],
+  "jumpers": [
+    {
+      "sig": "D2",
+      "step": "hookup",
+      "kind": "M-M",
+      "from": {
+        "hole": "F-11"
+      },
+      "to": {
+        "extra": "UNO",
+        "pin": "D2"
+      }
+    },
+    {
+      "sig": "GND",
+      "step": "hookup",
+      "kind": "M-M",
+      "from": {
+        "hole": "F-12"
+      },
+      "to": {
+        "extra": "UNO",
+        "pin": "GND"
+      }
+    },
+    {
+      "sig": "D3",
+      "step": "hookup",
+      "kind": "M-M",
+      "from": {
+        "hole": "F-13"
+      },
+      "to": {
+        "extra": "UNO",
+        "pin": "D3"
+      }
+    },
+    {
+      "sig": "GND",
+      "step": "display",
+      "kind": "M-F",
+      "from": {
+        "extra": "LCD",
+        "pin": "GND"
+      },
+      "to": {
+        "extra": "UNO",
+        "pin": "GND2"
+      }
+    },
+    {
+      "sig": "VCC",
+      "step": "display",
+      "kind": "M-F",
+      "from": {
+        "extra": "LCD",
+        "pin": "VCC"
+      },
+      "to": {
+        "extra": "UNO",
+        "pin": "5V"
+      }
+    },
+    {
+      "sig": "SDA",
+      "step": "display",
+      "kind": "M-F",
+      "from": {
+        "extra": "LCD",
+        "pin": "SDA"
+      },
+      "to": {
+        "extra": "UNO",
+        "pin": "A4"
+      }
+    },
+    {
+      "sig": "SCL",
+      "step": "display",
+      "kind": "M-F",
+      "from": {
+        "extra": "LCD",
+        "pin": "SCL"
+      },
+      "to": {
+        "extra": "UNO",
+        "pin": "A5"
+      }
+    }
+  ]
+}

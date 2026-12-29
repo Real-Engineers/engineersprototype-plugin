@@ -1,0 +1,412 @@
+{
+  "P57": {
+    "revision": 1,
+    "status": "draft",
+    "type": "diode",
+    "manufacturer": "Vishay",
+    "package": "DO-35 (DO-204AH) glass",
+    "bodyMM": {
+      "length": 3.4,
+      "width": 1.75,
+      "height": 1.75
+    },
+    "leadDiameterMM": 0.55,
+    "span": 4,
+    "pins": [
+      "A",
+      "K"
+    ],
+    "internal": [],
+    "description": "1N4148 signal diode",
+    "value": "1N4148",
+    "mpn": "1N4148-TAP",
+    "source": "https://www.vishay.com/docs/81857/1n4148.pdf",
+    "drawing": "Rev. 1.6, 07-Nov-2024. Ratings p. 1, curves p. 2, DO-35 drawing p. 3",
+    "sourceSha256": "aefe85400a427ed886a4e1c88205ceabb9f9b38044b29c6acee4bb00146a44b7",
+    "aliases": [
+      "1N4148",
+      "4148 diode",
+      "small signal diode",
+      "switching diode",
+      "silicon diode"
+    ],
+    "ratings": {
+      "maxReverseVolts": 75,
+      "maxDcMilliAmpsAt25C": 300,
+      "maxAverageMilliAmps": 150,
+      "maxVfAt10mA": 1,
+      "typicalVfAt1mA": 0.605,
+      "typicalVfAt10mA": 0.73,
+      "typicalVfBasis": "Read from Fig. 2 at 25 °C, about ±0.01 V"
+    },
+    "orientation": "The black band marks the cathode, K. Current flows from A to K. The type marking is V4148.",
+    "assumptions": "Maximum body dimensions, leads excluded. Bend each lead at least 2 mm from the glass for a 10.16 mm span. The 300 mA DC figure has no stated lead condition. The average rating is 150 mA and the 500 mW power rating assumes 4 mm leads held at 25 °C. The body looks much like P58, so read the marking.",
+    "sourcedOn": "2026-12-25",
+    "sample": "D1",
+    "sampleProject": "diode-drop"
+  },
+  "P58": {
+    "revision": 1,
+    "status": "draft",
+    "type": "diode",
+    "manufacturer": "Vishay",
+    "package": "DO-35 (DO-204AH) glass",
+    "bodyMM": {
+      "length": 3.9,
+      "width": 1.7,
+      "height": 1.7
+    },
+    "leadDiameterMM": 0.6,
+    "span": 4,
+    "pins": [
+      "A",
+      "K"
+    ],
+    "internal": [],
+    "description": "BAT85S Schottky diode",
+    "value": "BAT85S",
+    "mpn": "BAT85S-TAP",
+    "source": "https://www.vishay.com/docs/85513/bat85s.pdf",
+    "drawing": "Rev. 2.2, 07-Nov-2024. Ratings p. 1, curves and DO-35 drawing p. 2",
+    "sourceSha256": "0152851a68f60cce52ba39846c00860c71ebfdf878b89a893255abc6d55ce050",
+    "aliases": [
+      "BAT85S",
+      "BAT85",
+      "Schottky diode",
+      "low drop diode",
+      "reverse polarity diode"
+    ],
+    "ratings": {
+      "maxReverseVolts": 30,
+      "maxDcMilliAmpsAt25C": 200,
+      "maxVfAt1mA": 0.32,
+      "maxVfAt10mA": 0.4,
+      "maxVfAt30mA": 0.5,
+      "typicalVfAt1mA": 0.27,
+      "typicalVfAt10mA": 0.35,
+      "typicalVfBasis": "Read from Fig. 1 at 25 °C, about ±0.01 V",
+      "maxReverseMicroAmpsAt25V": 2
+    },
+    "orientation": "The black band marks the cathode, K. Current flows from A to K. The type marking is BAT85S.",
+    "assumptions": "Maximum body dimensions, leads excluded. Bend each lead at least 2 mm from the glass for a 10.16 mm span. The 200 mA average rating assumes 4 mm leads on a board. The body looks much like P57, so read the marking.",
+    "sourcedOn": "2026-12-25",
+    "sample": "D1",
+    "sampleProject": "diode-drop-changed"
+  },
+  "P59": {
+    "revision": 1,
+    "status": "draft",
+    "type": "to92",
+    "description": "2N3904 NPN transistor",
+    "value": "2N3904",
+    "manufacturer": "Diotec Semiconductor",
+    "mpn": "2N3904",
+    "source": "https://diotec.com/request/datasheet/2n3904.pdf",
+    "drawing": "Version 2026-03-10. Pinout and ratings p. 1, gain table p. 2, dimensions (A) p. 3",
+    "sourceSha256": "d1f9794e0b88f70b9dac933e11e7172f71342253a7467f9bfd2c138fc86456a9",
+    "aliases": [
+      "2N3904",
+      "NPN transistor",
+      "small signal NPN",
+      "TO-92 NPN"
+    ],
+    "package": "TO-92, leads formed to 2.54 mm",
+    "bodyMM": {
+      "length": 4.6,
+      "width": 3.6,
+      "height": 4.6
+    },
+    "toleranceMM": {
+      "length": 0.1,
+      "width": 0.1,
+      "height": 0.1
+    },
+    "pitch": 2.54,
+    "span": 1,
+    "n": 3,
+    "pins": [
+      "E",
+      "B",
+      "C"
+    ],
+    "names": [
+      "E",
+      "B",
+      "C"
+    ],
+    "internal": [],
+    "ratings": {
+      "maxCollectorVolts": 40,
+      "maxBaseReverseVolts": 6,
+      "maxDcMilliAmpsAt25C": 200,
+      "maxMilliWatts": 625,
+      "gainAt1V": {
+        "0.1mA": {
+          "min": 40
+        },
+        "1mA": {
+          "min": 70
+        },
+        "10mA": {
+          "min": 100,
+          "typical": 200,
+          "max": 300
+        },
+        "50mA": {
+          "min": 60
+        },
+        "100mA": {
+          "min": 30
+        }
+      },
+      "maxSaturationVoltsAt10mA": 0.2,
+      "maxBaseSaturationVoltsAt10mA": 0.85
+    },
+    "orientation": "Flat printed face toward you, leads down. Left to right, emitter, base, collector.",
+    "assumptions": "The taped version has leads formed to 2.54 mm. The bulk version, suffix BK, has a 1.27 mm pitch and needs spreading. BC547 transistors use the opposite lead order, so check the marking. The typical gain of 200 is the figure in the data sheet header and has no test current.",
+    "sourcedOn": "2026-12-25",
+    "sample": "Q1",
+    "sampleProject": "transistor-gain"
+  },
+  "P60": {
+    "revision": 1,
+    "status": "draft",
+    "type": "photo",
+    "description": "Ambient light sensor, 5 mm phototransistor",
+    "value": "TEPT5600",
+    "manufacturer": "Vishay",
+    "mpn": "TEPT5600",
+    "source": "https://www.vishay.com/docs/84768/tept5600.pdf",
+    "drawing": "Rev. 1.9, 26-Nov-14. Ratings p. 1, photocurrent p. 2, Figs. 4 and 5 p. 3, dimensions p. 4",
+    "sourceSha256": "6f062e57734d794de6798fcaa44665dfc42894f356a95249ef425cb7c3654461",
+    "aliases": [
+      "TEPT5600",
+      "light sensor",
+      "phototransistor",
+      "LDR replacement",
+      "photoresistor alternative",
+      "ambient light sensor"
+    ],
+    "package": "T-1 3/4 clear, leaded",
+    "bodyMM": {
+      "length": 5,
+      "width": 5,
+      "height": 8.6,
+      "flange": 5.75
+    },
+    "toleranceMM": {
+      "length": 0.15,
+      "width": 0.15,
+      "height": 0.3
+    },
+    "pitch": 2.54,
+    "span": 1,
+    "pins": [
+      "C",
+      "E"
+    ],
+    "internal": [],
+    "ratings": {
+      "maxCollectorVolts": 6,
+      "maxReverseVolts": 1.5,
+      "maxMilliAmps": 20,
+      "maxMilliWatts": 100,
+      "photoMicroAmpsAt20lx": {
+        "min": 25,
+        "max": 226.8
+      },
+      "typicalMicroAmpsAt100lx": 350,
+      "curveAt100lx": {
+        "volts": [
+          0.3,
+          5
+        ],
+        "microAmps": [
+          270,
+          350
+        ]
+      },
+      "lightSource": "CIE illuminant A, a filament bulb",
+      "typicalBasis": "Figs. 4 and 5 at 5 V. The p. 2 table gives 630 for the same test",
+      "maxDarkNanoAmps": 50,
+      "halfAngleDegrees": 20,
+      "peakNanoMetres": 570
+    },
+    "orientation": "The flat edge and the shorter lead mark the collector, C. That is the opposite of an LED, where the long lead goes to positive. The longer lead is the emitter, E.",
+    "assumptions": "Absolute maximum 6 V between collector and emitter. Use 5 V supplies only, never 9 V. It looks like a clear LED, so keep it in its labelled bag. Light levels are for filament-bulb light. White LED light gives about a third of the current at the same lux, estimated from Fig. 7. It sees about 20 degrees either side of its axis. Sensitivity varies about nine to one between parts. Never apply more than 1.5 V backwards.",
+    "sourcedOn": "2026-12-25",
+    "sample": "PT1",
+    "sampleProject": "B18"
+  },
+  "P61": {
+    "revision": 1,
+    "status": "draft",
+    "type": "ntc",
+    "description": "10 kΩ NTC thermistor",
+    "value": "10k",
+    "manufacturer": "Vishay BCcomponents",
+    "mpn": "NTCLE100E3103JB0A",
+    "source": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+    "drawing": "07-May-2025. Ordering and dimensions p. 2, resistance table p. 10",
+    "sourceSha256": "f9d6153738198dc705ed681c3b55e70a6571f8fee13a4ed7b2b41e49973cb9c9",
+    "aliases": [
+      "10k thermistor",
+      "NTC 10k",
+      "temperature sensor",
+      "NTCLE100E3",
+      "NTCLE100E3103JB0"
+    ],
+    "package": "Radial coated, 330 Ω to 470 kΩ size",
+    "bodyMM": {
+      "length": 3.8,
+      "width": 3,
+      "height": 6
+    },
+    "leadDiameterMM": 0.6,
+    "pitch": 2.54,
+    "span": 1,
+    "pins": [
+      "1",
+      "2"
+    ],
+    "internal": [],
+    "ratings": {
+      "ohms": 10000,
+      "tolerancePercent": 5,
+      "betaKelvin": 3977,
+      "betaTolerancePercent": 0.75,
+      "dissipationMilliWattsPerKelvin": 7,
+      "timeConstantSeconds": 15,
+      "ohmsAtC": {
+        "0": 32554,
+        "10": 19872,
+        "15": 15698,
+        "20": 12488,
+        "25": 10000,
+        "30": 8059,
+        "35": 6535,
+        "40": 5330,
+        "50": 3605
+      }
+    },
+    "orientation": "Either way. Grey coating with a blue dot on top.",
+    "assumptions": "Maximum body dimensions. The coating is not rated as insulation, so touch it only on a 5 V circuit that is isolated from mains. Resistance falls as temperature rises.",
+    "sourcedOn": "2026-12-25",
+    "sample": "TH1",
+    "sampleProject": "B17"
+  },
+  "P62": {
+    "revision": 1,
+    "status": "draft",
+    "type": "ecap",
+    "description": "100 µF electrolytic",
+    "value": "100 µF",
+    "manufacturer": "KEMET",
+    "mpn": "ESK107M025AE3AA",
+    "source": "https://content.kemet.com/datasheets/KEM_A4004_ESK.pdf",
+    "drawing": "A4004_ESK, 2026-06-30. Ordering p. 2, dimensions E3 p. 3, ratings p. 7",
+    "sourceSha256": "d94ccfdb1dc01360a1390b9cb0419a81e8916a776a438872e2385fa2a2609baf",
+    "aliases": [
+      "100 uF",
+      "100 MFD",
+      "large electrolytic",
+      "reservoir capacitor"
+    ],
+    "package": "Radial aluminium can",
+    "ratings": {
+      "farads": 0.0001,
+      "volts": 25,
+      "tolerancePercent": 20,
+      "maxLeakageMicroAmps": 25
+    },
+    "bodyMM": {
+      "length": 6.3,
+      "width": 6.3,
+      "height": 11
+    },
+    "toleranceMM": {
+      "length": 0.5,
+      "width": 0.5,
+      "height": 1.5
+    },
+    "leadDiameterMM": 0.5,
+    "pitch": 2.5,
+    "formedPitchMM": 2.54,
+    "span": 1,
+    "pins": [
+      "+",
+      "−"
+    ],
+    "internal": [],
+    "orientation": "Stripe marks negative. The longer lead is positive.",
+    "assumptions": "Nominal can size, up to 6.8 mm wide and 12.5 mm high. The 2.5 mm lead pitch fits adjacent 2.54 mm holes. Never reverse it.",
+    "sourcedOn": "2026-12-25",
+    "sample": "C1",
+    "sampleProject": "B19"
+  },
+  "P63": {
+    "revision": 1,
+    "status": "draft",
+    "type": "chip",
+    "family": "comparators",
+    "description": "LM393P dual comparator, DIP-8",
+    "n": 8,
+    "chipLabel": "LM393P",
+    "manufacturer": "Texas Instruments",
+    "mpn": "LM393P",
+    "source": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+    "drawing": "SLCS005AH, April 2025. Pins p. 3, limits p. 4, electrical p. 8, package P drawing p. 48",
+    "sourceSha256": "2f28cd8c18e853f4cb4131ed7d635eb4d5b7705862735df353f4d76fd5c353ab",
+    "aliases": [
+      "LM393",
+      "LM393 DIP-8",
+      "dual comparator",
+      "voltage comparator"
+    ],
+    "package": "P (R-PDIP-T8)",
+    "ratings": {
+      "supplyMinV": 2,
+      "supplyMaxV": 30,
+      "ambientC": [
+        0,
+        70
+      ],
+      "maxInputOffsetMilliVolts": 5,
+      "inputHeadroomVolts": 1.5,
+      "inputHeadroomVoltsOverTemperature": 2,
+      "maxLowOutputMilliVoltsAt4mA": 400,
+      "maxLowOutputMilliVoltsAt4mAOverTemperature": 700,
+      "minSinkMilliAmps": 6,
+      "maxSupplyMilliAmpsAt5V": 1
+    },
+    "bodyMM": {
+      "length": 10.16,
+      "width": 6.6,
+      "height": 4.57
+    },
+    "pitch": 2.54,
+    "rowSpacingMM": 7.62,
+    "sockets": [
+      {
+        "id": "P08",
+        "revision": 2
+      }
+    ],
+    "pins": [
+      "1OUT",
+      "1IN−",
+      "1IN+",
+      "GND",
+      "2IN+",
+      "2IN−",
+      "2OUT",
+      "VCC"
+    ],
+    "internal": [],
+    "orientation": "Align the pin 1 mark with the socket. Count counterclockwise from above. Insert after soldering and continuity checks.",
+    "assumptions": "Maximum body size. Height is the 5.08 mm maximum seated height less the 0.51 mm minimum standoff. Offset, headroom and low output are for 25 °C unless marked. At least one input must stay below the supply by the headroom. Outputs only pull low, so each needs a load to the supply. It has no protection against a reversed supply. Supply is VCC at pin 8 and ground at pin 4. It fits a 555 socket but is not a 555.",
+    "sourcedOn": "2026-12-25",
+    "sample": "U1",
+    "sampleProject": "B17"
+  }
+}

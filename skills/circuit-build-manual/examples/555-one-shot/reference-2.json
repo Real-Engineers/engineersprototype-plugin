@@ -1,0 +1,39 @@
+{
+  "revision": 2,
+  "status": "draft",
+  "description": "Push-button 555 one-shot",
+  "aliases": [
+    "555 monostable",
+    "one shot timer",
+    "555 one-shot"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "patterns": [
+    {
+      "id": "W04",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "Nominal pulse about 0.53 seconds for a short trigger using 1.1 × 48 kΩ × 10 µF. Hold time and component tolerances matter.",
+  "review": {
+    "preparedBy": "Codex",
+    "date": "2026-12-25",
+    "revision": 2,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "boards": {
+    "T02": {
+      "revision": 1,
+      "status": "draft",
+      "description": "phenolic perfboard 24 × 18, isolated pads",
+      "supplier": "Repository fixture",
+      "sku": "T02",
+      "source": "https://github.com/Real-Engineers/engineersprototype/blob/79f7e51/circuit-build-manual/examples/ic-tester-5x7/project.js",
+      "aliases": [
+        "24x18",
+        "18x24",
+        "5x7 cm"
+      ],
+      "cols": 24,
+      "rows": 18,
+      "pitch": 2.54,
+      "widthMM": 70,
+      "heightMM": 50,
+      "style": "phenolic",
+      "padTopology": "isolated",
+      "holeDiameterMM": null,
+      "unusableHoles": null,
+      "assumptions": "Fixture dimensions only. Count the rows and columns, inspect pad isolation and dry-fit the actual leads. Drill, margins and mounting holes are unmeasured.",
+      "sample": {
+        "id": "T02",
+        "revision": 1
+      }
+    }
+  },
+  "parts": {
+    "P18": {
+      "revision": 1,
+      "status": "draft",
+      "type": "led",
+      "description": "Yellow LED, 5 mm",
+      "manufacturer": "Kingbright",
+      "mpn": "WP7113YD",
+      "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113YD.pdf",
+      "aliases": [
+        "yellow 5 mm LED",
+        "yellow LED 5 mm",
+        "5mm yellow LED"
+      ],
+      "package": "Radial diffused LED",
+      "bodyMM": {
+        "length": 5,
+        "width": 5,
+        "height": 8.6,
+        "flange": 5.9
+      },
+      "pins": [
+        "A",
+        "K"
+      ],
+      "internal": [],
+      "orientation": "Long lead is anode. Flat side and short lead mark cathode.",
+      "assumptions": "Use flange for clearance. Verify polarity if trimmed. Derate for temperature and use a current limiter. Nominal lens and flange model. Confirm luminous intensity and current limits against the exact bin.",
+      "pitch": 2.54,
+      "span": 1,
+      "color": "yellow"
+    },
+    "P19": {
+      "revision": 1,
+      "status": "draft",
+      "type": "nano",
+      "description": "Classic Arduino Nano with male headers",
+      "manufacturer": "Arduino",
+      "mpn": "A000005",
+      "source": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf",
+      "aliases": [
+        "Arduino Nano",
+        "Nano classic",
+        "Nano with headers"
+      ],
+      "package": "Classic ATmega328P",
+      "bodyMM": {
+        "length": 45,
+        "width": 18,
+        "height": 8
+      },
+      "pins": [
+        "D12",
+        "D11",
+        "D10",
+        "D9",
+        "D8",
+        "D7",
+        "D6",
+        "D5",
+        "D4",
+        "D3",
+        "D2",
+        "GND",
+        "RESET",
+        "RX",
+        "TX",
+        "D13",
+        "3V3",
+        "AREF",
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "5V",
+        "RESET2",
+        "GND2",
+        "VIN"
+      ],
+      "internal": [],
+      "orientation": "USB at the pin-1 ends. D12 row first, D13 row second.",
+      "assumptions": "Select the classic Nano with two populated parallel 15-pin strips. Check the USB shell and protruding solder joints. Height is illustrative.",
+      "n": 30,
+      "pitch": 2.54,
+      "rowSpacingMM": 15.24,
+      "sockets": [{ "id": "P20", "revision": 1 }]
+    },
+    "P20": {
+      "revision": 1,
+      "status": "draft",
+      "type": "header",
+      "description": "1 × 15 female header",
+      "manufacturer": "Samtec",
+      "mpn": "SSQ-115-03-G-S",
+      "source": "https://www.samtec.com/products/SSQ-115-03-G-S",
+      "aliases": [
+        "15 pin female header",
+        "1x15 header",
+        "female socket strip 15"
+      ],
+      "package": "Single-row socket strip",
+      "bodyMM": {
+        "length": 38.1,
+        "width": 2.54,
+        "height": 8.5
+      },
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "internal": [],
+      "orientation": "Pin 1 starts the row. Check the open sockets face up.",
+      "assumptions": "Nominal model of a straight female strip. Verify housing height, pin tail, trim length and hole fit. Count each strip separately.",
+      "n": 15,
+      "pitch": 2.54,
+      "kind": "female"
+    },
+    "P21": {
+      "revision": 1,
+      "status": "draft",
+      "type": "uno",
+      "description": "Arduino Uno R3",
+      "manufacturer": "Arduino",
+      "mpn": "A000066",
+      "source": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf",
+      "aliases": [
+        "Uno",
+        "Arduino UNO R3"
+      ],
+      "package": "Off-board ATmega328P",
+      "bodyMM": {
+        "length": 68.6,
+        "width": 53.4,
+        "height": 15
+      },
+      "pins": [
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "5V",
+        "GND",
+        "GND2",
+        "GND3",
+        "3V3",
+        "RESET",
+        "VIN",
+        "AREF",
+        "IOREF",
+        "SDA",
+        "SCL"
+      ],
+      "internal": [],
+      "orientation": "USB at the left. A4 is SDA and A5 is SCL.",
+      "assumptions": "Keep D0 and D1 free for serial. Supply from one USB source. Check the exact R3 silkscreen. Header and shell detail is illustrative.",
+      "connector": "female",
+      "signals": {
+        "GND2": "GND",
+        "GND3": "GND",
+        "A4": "SDA",
+        "A5": "SCL"
+      }
+    },
+    "P22": {
+      "revision": 1,
+      "status": "draft",
+      "type": "lcd1602",
+      "description": "1602 LCD with I²C backpack",
+      "manufacturer": "DFRobot",
+      "mpn": "DFR0063",
+      "source": "https://wiki.dfrobot.com/I2C_TWI_LCD1602_Module__SKU__DFR0063_",
+      "aliases": [
+        "I2C LCD",
+        "1602 I2C display",
+        "LCD1602"
+      ],
+      "package": "Off-board 16 × 2",
+      "bodyMM": {
+        "length": 80,
+        "width": 36,
+        "height": 18
+      },
+      "pins": [
+        "GND",
+        "VCC",
+        "SDA",
+        "SCL"
+      ],
+      "internal": [],
+      "orientation": "Read the four marks on the backpack before plugging in.",
+      "assumptions": "Assume a 5 V four-pin male backpack. Verify pin order, address, library and pull-up voltage. Display text is illustrative.",
+      "connector": "male",
+      "signals": {
+        "VCC": "5V"
+      }
+    },
+    "P23": {
+      "revision": 1,
+      "status": "draft",
+      "type": "header",
+      "description": "1 × 3 female header",
+      "manufacturer": "Samtec",
+      "mpn": "SSQ-103-03-G-S",
+      "source": "https://www.samtec.com/products/SSQ-103-03-G-S",
+      "aliases": [
+        "3 pin female header",
+        "1x3 header",
+        "female socket strip 3"
+      ],
+      "package": "Single-row socket strip",
+      "bodyMM": {
+        "length": 7.62,
+        "width": 2.54,
+        "height": 8.5
+      },
+      "pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "internal": [],
+      "orientation": "Pin 1 starts the row. Check the open sockets face up.",
+      "assumptions": "Nominal model of a straight female strip. Verify housing height, pin tail, trim length and hole fit. Count each strip separately.",
+      "n": 3,
+      "pitch": 2.54,
+      "kind": "female"
+    }
+  }
+}

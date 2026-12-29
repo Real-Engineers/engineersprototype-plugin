@@ -1,0 +1,42 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "modules",
+  "description": "Arduino Nano traffic light",
+  "aliases": [
+    "Arduino Nano traffic light",
+    "Nano traffic light"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf",
+  "patterns": [
+    {
+      "id": "W06",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "USB only"
+  },
+  "expected": "With compatible firmware the three lamps follow D2 red, D3 yellow and D4 green. A press pulls D5 low.",
+  "firmware": {
+    "available": false,
+    "requirements": "Classic Nano. D2–D4 active high, D5 INPUT_PULLUP. USB supply only."
+  },
+  "review": {
+    "preparedBy": "Codex",
+    "date": "2026-12-20",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use.",
+      "Assembly only. Firmware is not included. Classic Nano. D2–D4 active high, D5 INPUT_PULLUP. USB supply only."
+    ]
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "id": "B04",
+  "revision": 2,
+  "mode": "build",
+  "title": "Push-button 555 one-shot",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "Regulated current-limited 5 V DC supply and leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder and tape",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P01",
+      "revision": 2,
+      "step": "timing",
+      "holes": [
+        "I-18",
+        "I-14"
+      ],
+      "nets": [
+        "MID",
+        "TIME"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P02",
+      "revision": 2,
+      "step": "timing",
+      "holes": [
+        "F-14",
+        "F-18"
+      ],
+      "nets": [
+        "VCC",
+        "MID"
+      ]
+    },
+    {
+      "id": "R3",
+      "part": "P03",
+      "revision": 2,
+      "step": "other",
+      "holes": [
+        "K-6",
+        "K-10"
+      ],
+      "nets": [
+        "OUT",
+        "LAMP"
+      ]
+    },
+    {
+      "id": "R4",
+      "part": "P12",
+      "revision": 1,
+      "step": "other",
+      "holes": [
+        "E-5",
+        "E-9"
+      ],
+      "nets": [
+        "TRIG",
+        "VCC"
+      ]
+    },
+    {
+      "id": "X1",
+      "part": "P08",
+      "revision": 2,
+      "step": "socket",
+      "holes": [
+        "F-9"
+      ],
+      "nets": [
+        "GND",
+        "TRIG",
+        "OUT",
+        "VCC",
+        null,
+        "TIME",
+        "TIME",
+        "VCC"
+      ],
+      "dir": "down"
+    },
+    {
+      "id": "C1",
+      "part": "P05",
+      "revision": 2,
+      "step": "caps",
+      "holes": [
+        "J-15",
+        "K-15"
+      ],
+      "nets": [
+        "TIME",
+        "GND"
+      ]
+    },
+    {
+      "id": "C2",
+      "part": "P04",
+      "revision": 2,
+      "step": "caps",
+      "holes": [
+        "D-12",
+        "D-13"
+      ],
+      "nets": [
+        "VCC",
+        "GND"
+      ]
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "step": "lamp",
+      "holes": [
+        "K-13",
+        "L-13"
+      ],
+      "nets": [
+        "LAMP",
+        "GND"
+      ]
+    },
+    {
+      "id": "SW1",
+      "part": "P14",
+      "revision": 1,
+      "step": "trigger",
+      "holes": [
+        "G-4"
+      ],
+      "nets": [
+        "TRIG",
+        "TRIG",
+        "GND",
+        "GND"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-2"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "dir": "right"
+    },
+    {
+      "id": "U1",
+      "part": "P07",
+      "revision": 2,
+      "into": "X1",
+      "step": "insert"
+    }
+  ],
+  "rails": [
+    {
+      "id": "rail0",
+      "net": "GND",
+      "step": "routes",
+      "color": "#2f4858",
+      "paths": [
+        [
+          "C-2",
+          "M-2",
+          "M-15",
+          "K-15"
+        ],
+        [
+          "M-13",
+          "L-13"
+        ],
+        [
+          "I-4",
+          "M-4"
+        ],
+        [
+          "F-9",
+          "F-8",
+          "D-8",
+          "D-2"
+        ],
+        [
+          "C-2",
+          "B-2",
+          "B-13",
+          "D-13"
+        ]
+      ]
+    },
+    {
+      "id": "rail1",
+      "net": "VCC",
+      "step": "routes",
+      "color": "#b33d36",
+      "paths": [
+        [
+          "C-4",
+          "C-12",
+          "F-12",
+          "F-14"
+        ],
+        [
+          "E-9",
+          "E-12"
+        ],
+        [
+          "I-9",
+          "I-10",
+          "F-10",
+          "F-12"
+        ]
+      ]
+    },
+    {
+      "id": "rail2",
+      "net": "TRIG",
+      "step": "pulse",
+      "color": "#176e87",
+      "paths": [
+        [
+          "E-5",
+          "G-5",
+          "G-9"
+        ]
+      ]
+    },
+    {
+      "id": "rail3",
+      "net": "TIME",
+      "step": "pulse",
+      "color": "#8d4cbb",
+      "paths": [
+        [
+          "G-12",
+          "H-12",
+          "H-14",
+          "I-14",
+          "J-14",
+          "J-15"
+        ]
+      ]
+    },
+    {
+      "id": "rail4",
+      "net": "MID",
+      "step": "pulse",
+      "color": "#a5620b",
+      "paths": [
+        [
+          "F-18",
+          "I-18"
+        ]
+      ]
+    },
+    {
+      "id": "rail5",
+      "net": "OUT",
+      "step": "lampwire",
+      "color": "#377651",
+      "paths": [
+        [
+          "H-9",
+          "H-8",
+          "K-8",
+          "K-6"
+        ]
+      ]
+    },
+    {
+      "id": "rail6",
+      "net": "LAMP",
+      "step": "lampwire",
+      "color": "#c13669",
+      "paths": [
+        [
+          "K-10",
+          "K-13"
+        ]
+      ]
+    }
+  ],
+  "solder": {
+    "joints": "joints"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Push-button 555 one-shot",
+      "say": "A quick tap produces one red flash of about half a second. Unlike the blinker, it waits for another tap.\nDraft for review. Use a 20 × 14 isolated-pad board. Check component fit and polarity with all power disconnected."
+    },
+    {
+      "id": "timing",
+      "phase": "place",
+      "title": "Build the timing resistance",
+      "say": "Fit 47 kΩ R2 from {R2.1} to {R2.2}, then 1 kΩ R1 from {R1.1} to {R1.2}. Together they give 48 kΩ."
+    },
+    {
+      "id": "other",
+      "phase": "place",
+      "title": "Fit the pull-up and LED resistor",
+      "say": "Put 10 kΩ R4 between {R4.1} and {R4.2}. Fit the 330 Ω R3 between {R3.1} and {R3.2}."
+    },
+    {
+      "id": "socket",
+      "phase": "place",
+      "title": "Leave the timer out",
+      "say": "Fit X1 with its notch toward row A, pin 1 at {X1.1} and pin 8 at {X1.8}."
+    },
+    {
+      "id": "caps",
+      "phase": "place",
+      "title": "Fit the capacitors",
+      "say": "Put 100 nF at {C2.1} and {C2.2}. Put the 10 µF positive at {C1.1} and its negative stripe at {C1.2}."
+    },
+    {
+      "id": "lamp",
+      "phase": "place",
+      "title": "Fit the red LED",
+      "say": "Long lead to {LED1.1}, short flat-side lead to {LED1.2}."
+    },
+    {
+      "id": "trigger",
+      "phase": "place",
+      "title": "Fit the trigger switch",
+      "say": "Use {SW1.1} and {SW1.2} for the first joined pair. The opposite pair starts at {SW1.3}. Verify before soldering."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Face the connector outward",
+      "say": "Fit J1 with its openings toward row A. Mark {J1.1} minus and {J1.2} plus. Leave the supply disconnected."
+    },
+    {
+      "id": "joints",
+      "phase": "solder",
+      "title": "Solder the leads",
+      "say": "Tape the parts in place and turn the board over. Solder {joints} joints. Inspect each pad for stray solder.",
+      "flip": true
+    },
+    {
+      "id": "routes",
+      "phase": "solder",
+      "title": "Wire the underside",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "pulse",
+      "phase": "solder",
+      "title": "Connect the trigger and timing network",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "lampwire",
+      "phase": "solder",
+      "title": "Route the output to the lamp",
+      "say": "Use the route table. Shape bare tinned wire along the named pads. Solder at the intended contacts and keep different nets apart.",
+      "flip": true
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check without power",
+      "say": "Trim loose ends and inspect neighboring pads for stray solder. With no supply and no chip, set the meter to continuity. {J1.1} and {J1.2} must not keep beeping. Check continuity from {J1.1} to {X1.1} and {LED1.2}. Check continuity from {J1.2} to {X1.4} and {X1.8}. Check continuity from {C1.1} to {X1.6} and {X1.7}. These pairs must not keep beeping: {X1.1} and {X1.2}; {X1.1} and {X1.3}; {X1.1} and {X1.6}; {X1.2} and {X1.3}; {X1.2} and {X1.4}; {X1.3} and {X1.4}; {X1.5} and {X1.6}; {X1.7} and {X1.8}; {X1.6} and {LED1.1}; {LED1.1} and {LED1.2}. A short chirp while a capacitor charges is normal. Hold SW1 down: {X1.1} and {X1.2} should beep. Let go: the beep should stop. Set the meter to ohms. From {J1.2} to {X1.2} the reading should settle near 10 kΩ, which is R4. From {X1.7} to {X1.8} it should settle near 48 kΩ, which is R1 and R2 together. Stop if any check fails."
+    },
+    {
+      "id": "insert",
+      "phase": "finish",
+      "title": "Seat the NE555",
+      "say": "With power still off, align both notches. Seat U1 with pin 1 at {X1.1}."
+    },
+    {
+      "id": "power",
+      "phase": "finish",
+      "title": "Tap and release",
+      "say": "Connect a regulated 5 V supply, minus at {J1.1} and plus at {J1.2}. Tap briefly. The LED should flash once. Holding the button low can extend the pulse."
+    }
+  ]
+}

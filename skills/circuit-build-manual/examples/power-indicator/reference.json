@@ -1,0 +1,40 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "5 V power indicator",
+  "aliases": [
+    "power light",
+    "power indicator",
+    "5 V LED indicator"
+  ],
+  "difficulty": "beginner",
+  "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+  "patterns": [
+    {
+      "id": "W02",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "Red LED on at 5 V. At a nominal 1.9 V forward drop, current is about 9.4 mA.",
+  "review": {
+    "preparedBy": "Codex",
+    "date": "2026-12-20",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

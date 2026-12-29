@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "tone-generator",
+  "revision": 1,
+  "title": "555 tone generator",
+  "mode": "build",
+  "board": { "id": "T01", "revision": 2 },
+  "supplies": [
+    {"kind": "external", "description": "9 V battery with insulated snap leads", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "X1", "part": "P08", "revision": 2, "holes": ["G-7"], "dir": "down", "nets": ["GND", "TIMING", "OUT", "VCC", null, "TIMING", "DISCHARGE", "VCC"], "step": "supply"},
+    {"id": "R1", "part": "P01", "revision": 2, "holes": ["B-11", "F-11"], "nets": ["VCC", "DISCHARGE"], "step": "resistors"},
+    {"id": "R2", "part": "P02", "revision": 2, "holes": ["H-15", "H-11"], "nets": ["TIMING", "DISCHARGE"], "step": "resistors"},
+    {"id": "R3", "part": "P03", "revision": 2, "holes": ["N-6", "J-6"], "nets": ["TONE", "OUT"], "step": "resistors"},
+    {"id": "C1", "part": "P49", "revision": 1, "holes": ["H-5", "G-5"], "nets": ["TIMING", "GND"], "step": "caps"},
+    {"id": "C2", "part": "P04", "revision": 2, "holes": ["E-8", "E-7"], "nets": ["VCC", "GND"], "step": "caps"},
+    {"id": "BZ1", "part": "P51", "revision": 1, "holes": ["L-3", "J-3"], "nets": ["TONE", "GND"], "step": "sounder"},
+    {"id": "U1", "part": "P07", "revision": 2, "into": "X1", "step": "insert"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "GND", "paths": [["E-7", "G-7"], ["G-7", "G-5"], ["G-5", "G-3", "J-3"], ["G-3", "C-3"]], "step": "route", "color": "#977622"},
+    {"id": "path1", "net": "VCC", "paths": [["E-8", "G-8", "G-10"], ["G-8", "J-8", "J-7"], ["E-8", "C-8", "C-5"], ["C-8", "B-8", "B-11"]], "step": "route", "color": "#b84036"},
+    {"id": "path2", "net": "TIMING", "paths": [["H-5", "H-7"], ["H-5", "K-5", "K-9", "I-9", "I-10"], ["I-10", "I-15", "H-15"]], "step": "route", "color": "#007d80"},
+    {"id": "path3", "net": "OUT", "paths": [["I-7", "I-6", "J-6"]], "step": "route", "color": "#354963"},
+    {"id": "path4", "net": "DISCHARGE", "paths": [["H-10", "H-11"], ["H-11", "F-11"]], "step": "route", "color": "#873c83"},
+    {"id": "path5", "net": "TONE", "paths": [["L-3", "L-6", "N-6"]], "step": "route", "color": "#2f6f4e"}
+  ],
+  "solder": { "joints": "join" },
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "555 tone generator", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Battery terminal and socket", "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Fit the 8-pin socket with pin 1 at {X1.1} and pin 8 at {X1.8}. Leave the chip out."},
+    {"id": "resistors", "phase": "place", "title": "Three resistors", "say": "Fit R1, 1 kΩ (brown-black-red), at {R1.1} and {R1.2}. Fit R2, 47 kΩ (yellow-violet-orange), at {R2.1} and {R2.2}. Fit R3, 330 Ω (orange-orange-brown), at {R3.1} and {R3.2}."},
+    {"id": "caps", "phase": "place", "title": "Two capacitors", "say": "Fit the timing capacitor C1, 4.7 nF (marked 472), at {C1.1} and {C1.2}. Fit C2, 100 nF (marked 104), at {C2.1} and {C2.2}. Both go either way."},
+    {"id": "sounder", "phase": "place", "title": "Piezo sounder", "say": "Fit BZ1 at {BZ1.1} and {BZ1.2}, either way round. Solder each pin for no more than two seconds."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no battery and the chip out, check each path for continuity and rule out a short across J1. From {X1.3} to {R3.1} the meter should read about 330 Ω."},
+    {"id": "insert", "phase": "finish", "title": "Insert the NE555", "say": "With the battery disconnected, line up the pin 1 mark with {X1.1} and press the chip in evenly. Then connect the 9 V battery."}
+  ]
+}

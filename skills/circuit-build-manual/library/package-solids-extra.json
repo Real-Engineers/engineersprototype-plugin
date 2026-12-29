@@ -1,0 +1,114 @@
+{
+  "sources": {
+    "8975715167d1a76f9b44be155ac02326f704cdbb": {
+      "sourceBase": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/8975715167d1a76f9b44be155ac02326f704cdbb/",
+      "license": "CC-BY-SA-4.0"
+    },
+    "fdd65b7b79d120b3c36b83c125297af7b4522f4f": {
+      "sourceBase": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/fdd65b7b79d120b3c36b83c125297af7b4522f4f/",
+      "license": "CC-BY-SA-4.0"
+    }
+  },
+  "models": {
+    "P5518": {
+      "path": "/catalogue/solid/P5518-1.glb",
+      "sourcePath": "Package_CSP.3dshapes/ST_WLCSP-25_Die425.step",
+      "sourceBlob": "4e91577724b992782b70019e691ba98f8d96d142",
+      "sourceRevision": "8975715167d1a76f9b44be155ac02326f704cdbb",
+      "boundsMM": {
+        "min": [
+          -1.0485,
+          -0.00625,
+          -1.2465
+        ],
+        "max": [
+          1.0485,
+          0.587,
+          1.2465
+        ]
+      },
+      "triangleCount": 28369,
+      "bytes": 562204
+    },
+    "P5519": {
+      "path": "/catalogue/solid/P5519-1.glb",
+      "sourcePath": "Package_CSP.3dshapes/ST_WLCSP-25_Die444.step",
+      "sourceBlob": "31c813d27e4a5a367d24fbc145ca6215629e9b65",
+      "sourceRevision": "8975715167d1a76f9b44be155ac02326f704cdbb",
+      "boundsMM": {
+        "min": [
+          -1.2115,
+          -0.00625,
+          -1.1625
+        ],
+        "max": [
+          1.2115,
+          0.587,
+          1.1625
+        ]
+      },
+      "triangleCount": 28369,
+      "bytes": 562208
+    },
+    "P5520": {
+      "path": "/catalogue/solid/P5520-1.glb",
+      "sourcePath": "Package_CSP.3dshapes/ST_WLCSP-25_Die457.step",
+      "sourceBlob": "32ddca4aca42f8165c01d789728df1e2f03e41a3",
+      "sourceRevision": "8975715167d1a76f9b44be155ac02326f704cdbb",
+      "boundsMM": {
+        "min": [
+          -1.0665,
+          -0.00625,
+          -1.035
+        ],
+        "max": [
+          1.0665,
+          0.587,
+          1.035
+        ]
+      },
+      "triangleCount": 28369,
+      "bytes": 562208
+    },
+    "P5571": {
+      "path": "/catalogue/solid/P5571-1.glb",
+      "sourcePath": "Package_DFN_QFN.3dshapes/WDFN-8-1EP_6x5mm_P1.27mm_EP3.4x4mm.step",
+      "sourceBlob": "15f8a29c475a3864f17c1a763fab0232ffa04a70",
+      "sourceRevision": "8975715167d1a76f9b44be155ac02326f704cdbb",
+      "boundsMM": {
+        "min": [
+          -3,
+          0,
+          -2.5
+        ],
+        "max": [
+          3,
+          0.8,
+          2.5
+        ]
+      },
+      "triangleCount": 680,
+      "bytes": 23864
+    },
+    "P5686": {
+      "path": "/catalogue/solid/P5686-1.glb",
+      "sourcePath": "Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step",
+      "sourceBlob": "ff02f4037aa1f79263a8b801cb8dd207b4486129",
+      "sourceRevision": "fdd65b7b79d120b3c36b83c125297af7b4522f4f",
+      "boundsMM": {
+        "min": [
+          -2.45,
+          0,
+          -1.5
+        ],
+        "max": [
+          2.45,
+          1.2,
+          1.5
+        ]
+      },
+      "triangleCount": 3068,
+      "bytes": 103328
+    }
+  }
+}

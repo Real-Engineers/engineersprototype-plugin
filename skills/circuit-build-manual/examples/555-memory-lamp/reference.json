@@ -1,0 +1,41 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "description": "555 two-button memory lamp",
+  "aliases": [
+    "555 bistable",
+    "set reset lamp",
+    "on and off button lamp",
+    "555 latch"
+  ],
+  "difficulty": "beginner",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "reference": "SLFS022K, sections 5.3, 5.5 and 6.4 (Table 6-1 function table), supply bypass guidance (7.3)",
+  "patterns": [
+    { "id": "W01", "revision": 1 },
+    { "id": "W02", "revision": 1 },
+    { "id": "W03", "revision": 1 }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "SW1 sets the lamp on and SW2 sets it off; it holds the last state while powered. About 5 mA through the red LED when lit. The state at power-up is not defined: the lamp may start lit or dark. While both buttons are held the lamp is dark.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": ["draft design", "source comparison", "nominal design calculation"],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Build it and confirm both buttons latch the lamp. Apply power many times and record which state it starts in.",
+      "Check the lamp does not change state on its own when the supply is switched, leads are moved or a hand is near the board.",
+      "Measure the board drill and clearances, check the terminal and socket and dry-fit both switches.",
+      "Obtain an independent pin-by-pin circuit and manual review before release."
+    ]
+  }
+}

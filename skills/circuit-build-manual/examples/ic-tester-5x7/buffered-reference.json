@@ -1,0 +1,40 @@
+{
+  "revision": 2,
+  "status": "draft",
+  "family": "modules",
+  "description": "74LS08 tester with buffered sensing",
+  "aliases": [
+    "74-series IC tester",
+    "IC tester",
+    "74LS08 tester",
+    "74HCT125 buffered IC tester"
+  ],
+  "difficulty": "advanced",
+  "source": "https://www.ti.com/lit/ds/symlink/sn74ls08.pdf",
+  "patterns": [],
+  "supply": {
+    "volts": 5,
+    "kind": "USB only"
+  },
+  "expected": "Assembly only. Four TTL levels pass through a 74HCT125 adapter before the Uno senses them. The tester firmware and powered behaviour require bench verification.",
+  "firmware": {
+    "available": false,
+    "requirements": "Configure Uno D4, D7, D8 and D11 as inputs without pull-ups. Drive the eight LS08 inputs only. Verify the A3 ladder, LCD address and all four AND truth tables."
+  },
+  "review": {
+    "preparedBy": "Codex",
+    "date": "2026-12-22",
+    "revision": 2,
+    "scope": [
+      "source comparison",
+      "logic margin calculation"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Build the P32 adapter from its included project. Verify the shared 4.75?5.25 V rail at both chips under load and check cable clearance.",
+      "Verify all four AND gates with reviewed firmware. Check the A3 ladder, actual ZIF fit, buzzer drive and turn-off protection."
+    ]
+  }
+}

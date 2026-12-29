@@ -1,0 +1,292 @@
+{
+  "boards": {},
+  "parts": {
+    "P10": {
+      "revision": 1,
+      "status": "draft",
+      "type": "res",
+      "description": "220 Ω axial resistor",
+      "value": "220",
+      "manufacturer": "YAGEO",
+      "mpn": "CFR-25JB-52-220R",
+      "source": "https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-220R/1295",
+      "aliases": [
+        "220",
+        "220Ω",
+        "220 ohm",
+        "220R"
+      ],
+      "package": "Axial carbon film",
+      "ratings": {
+        "ohms": 220,
+        "watts": 0.25,
+        "tolerancePercent": 5
+      },
+      "bodyMM": {
+        "length": 6.3,
+        "width": 2.4,
+        "height": 2.4
+      },
+      "span": 4,
+      "pins": [
+        "1",
+        "2"
+      ],
+      "internal": [],
+      "orientation": "Either way. Red, red, brown, gold.",
+      "assumptions": "Fit flat with a 10.16 mm formed span. Leave space for bends."
+    },
+    "P11": {
+      "revision": 1,
+      "status": "draft",
+      "type": "res",
+      "description": "4.7k Ω axial resistor",
+      "value": "4.7k",
+      "manufacturer": "YAGEO",
+      "mpn": "CFR-25JB-52-4K7",
+      "source": "https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-4K7/1846",
+      "aliases": [
+        "4.7k",
+        "4.7kΩ",
+        "4700 ohm",
+        "4K7"
+      ],
+      "package": "Axial carbon film",
+      "ratings": {
+        "ohms": 4700,
+        "watts": 0.25,
+        "tolerancePercent": 5
+      },
+      "bodyMM": {
+        "length": 6.3,
+        "width": 2.4,
+        "height": 2.4
+      },
+      "span": 4,
+      "pins": [
+        "1",
+        "2"
+      ],
+      "internal": [],
+      "orientation": "Either way. Yellow, violet, red, gold.",
+      "assumptions": "Fit flat with a 10.16 mm formed span. Leave space for bends."
+    },
+    "P12": {
+      "revision": 1,
+      "status": "draft",
+      "type": "res",
+      "description": "10k Ω axial resistor",
+      "value": "10k",
+      "manufacturer": "YAGEO",
+      "mpn": "CFR-25JB-52-10K",
+      "source": "https://www.digikey.com/en/products/detail/yageo/CFR-25JB-52-10K/338",
+      "aliases": [
+        "10k",
+        "10kΩ",
+        "10000 ohm",
+        "10K"
+      ],
+      "package": "Axial carbon film",
+      "ratings": {
+        "ohms": 10000,
+        "watts": 0.25,
+        "tolerancePercent": 5
+      },
+      "bodyMM": {
+        "length": 6.3,
+        "width": 2.4,
+        "height": 2.4
+      },
+      "pins": [
+        "1",
+        "2"
+      ],
+      "internal": [],
+      "orientation": "Either way. Brown, black, orange, gold.",
+      "assumptions": "Allow four or five grid intervals for formed leads. Check bend clearance.",
+      "spans": [
+        4,
+        5
+      ]
+    },
+    "P13": {
+      "revision": 1,
+      "status": "draft",
+      "type": "led",
+      "description": "Green LED, 5 mm",
+      "manufacturer": "Kingbright",
+      "mpn": "WP7113GD",
+      "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113GD.pdf",
+      "aliases": [
+        "green 5 mm LED",
+        "green LED 5 mm",
+        "5mm green LED"
+      ],
+      "package": "Radial diffused LED",
+      "bodyMM": {
+        "length": 5,
+        "width": 5,
+        "height": 8.6,
+        "flange": 5.9
+      },
+      "pins": [
+        "A",
+        "K"
+      ],
+      "internal": [],
+      "orientation": "Long lead is anode. Flat side and short lead mark cathode.",
+      "assumptions": "Use flange for clearance. Verify polarity if trimmed. Derate for temperature and use a current limiter. Nominal lens and flange model. Confirm luminous intensity and current limits against the exact bin.",
+      "pitch": 2.54,
+      "span": 1,
+      "color": "green"
+    },
+    "P14": {
+      "revision": 1,
+      "status": "draft",
+      "type": "tact",
+      "description": "Momentary tactile switch, 6 × 6 mm",
+      "manufacturer": "Omron",
+      "mpn": "B3F-1000",
+      "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf",
+      "aliases": [
+        "push button",
+        "push-button",
+        "6x6 switch",
+        "tactile button"
+      ],
+      "package": "Four-leg normally open",
+      "bodyMM": {
+        "length": 6,
+        "width": 6,
+        "height": 4.3
+      },
+      "pins": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "internal": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "orientation": "With dir right the top two pins are joined and the bottom two are joined. With down the pairs are columns.",
+      "assumptions": "Model uses formed 7.62 × 5.08 mm spacing. Dry-fit the nominal 6.5 × 4.5 mm legs without stressing the case. Verify both pairs with a meter before soldering.",
+      "pairSpans": [
+        3,
+        2
+      ]
+    },
+    "P15": {
+      "revision": 1,
+      "status": "draft",
+      "type": "to92",
+      "description": "2N7000 N-channel MOSFET",
+      "manufacturer": "Supertex",
+      "mpn": "2N7000-G",
+      "source": "https://www.mouser.com/catalog/specsheets/2n7000.pdf",
+      "aliases": [
+        "2N7000",
+        "N MOSFET",
+        "low side driver"
+      ],
+      "package": "TO-92",
+      "bodyMM": {
+        "length": 4.7,
+        "width": 3.6,
+        "height": 5.2
+      },
+      "pins": [
+        "S",
+        "G",
+        "D"
+      ],
+      "internal": [],
+      "orientation": "Flat face toward you, leads down. Source, gate, drain from left to right.",
+      "assumptions": "Confirm the exact manufacturer drawing and gate drive at 5 V. Spread leads to adjacent pads. The envelope is approximate.",
+      "names": [
+        "S",
+        "G",
+        "D"
+      ],
+      "value": "2N7000",
+      "span": 1
+    },
+    "P16": {
+      "revision": 1,
+      "status": "draft",
+      "type": "buzzer",
+      "description": "5 V active buzzer, 12 mm",
+      "manufacturer": "Hunston",
+      "mpn": "MB1295-23S5P",
+      "source": "https://hunston.com.hk/product/Buzzer/Magnetic%20Buzzer/MB1295-23S5P",
+      "aliases": [
+        "12 mm buzzer",
+        "active buzzer 12mm",
+        "5 V buzzer, 12 mm, three holes apart"
+      ],
+      "package": "Magnetic indicator",
+      "bodyMM": {
+        "length": 12,
+        "width": 12,
+        "height": 9.5
+      },
+      "pins": [
+        "+",
+        "-"
+      ],
+      "internal": [],
+      "orientation": "Match the marked positive pin to supply. Negative goes to the switched drain.",
+      "assumptions": "Internally driven, 30 mA maximum rated current. Verify polarity, formed pitch and transient suppression before powering. Do not substitute a bare coil or passive sounder.",
+      "pitch": 7.6,
+      "span": 3,
+      "dia": 12,
+      "value": "5 V active 12 mm",
+      "ratings": {
+        "volts": 5,
+        "maxMilliAmps": 30
+      }
+    },
+    "P17": {
+      "revision": 1,
+      "status": "draft",
+      "type": "buzzer",
+      "description": "5 V active buzzer, 9 mm",
+      "manufacturer": "Hunston",
+      "mpn": "MB9055-27S5P",
+      "source": "https://hunston.com.hk/product/Buzzer/Magnetic%20Buzzer/MB9055-27S5P",
+      "aliases": [
+        "9 mm buzzer",
+        "active buzzer 9mm",
+        "5 V buzzer, 9 mm, two holes apart"
+      ],
+      "package": "Magnetic indicator",
+      "bodyMM": {
+        "length": 9,
+        "width": 9,
+        "height": 5.5
+      },
+      "pins": [
+        "+",
+        "-"
+      ],
+      "internal": [],
+      "orientation": "Match the marked positive pin to supply. Negative goes to the switched drain.",
+      "assumptions": "Internally driven, 30 mA maximum rated current. Verify polarity, formed pitch and transient suppression before powering. Do not substitute a bare coil or passive sounder.",
+      "pitch": 5,
+      "span": 2,
+      "dia": 9,
+      "value": "5 V active 9 mm",
+      "ratings": {
+        "volts": 5,
+        "maxMilliAmps": 30
+      }
+    }
+  }
+}

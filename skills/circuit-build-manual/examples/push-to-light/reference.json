@@ -1,0 +1,29 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Push-to-light lamp with fade-out",
+  "aliases": ["push to light lamp", "afterglow lamp", "delay off LED lamp"],
+  "difficulty": "intermediate",
+  "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/2N7000-N-Channel-Enhancement-Mode-Vertical-DMOS-FET-Data-Sheet-20005695A.pdf",
+  "patterns": [
+    { "id": "W02", "revision": 1 },
+    { "id": "W03", "revision": 1 }
+  ],
+  "supply": { "volts": 5, "kind": "regulated DC", "positive": "J1.2", "negative": "J1.1" },
+  "expected": "About 9.3 mA through the red LED while the button is held. After release 94 kΩ and 10 µF drain the gate with a 0.94 s time constant. For the data sheet threshold range of 0.8 to 3 V, nominal parts reach about 1 mA between 0.5 and 1.7 s. Capacitor tolerance and leakage change this.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": ["draft design"],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure the hold time and fade on the built board. The gate threshold varies between transistors.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use.",
+      "Check the button still closes reliably at the 53 µA holding current."
+    ]
+  }
+}

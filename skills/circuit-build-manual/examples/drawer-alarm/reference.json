@@ -1,0 +1,40 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Light-triggered drawer alarm",
+  "aliases": [
+    "drawer alarm",
+    "light activated buzzer",
+    "fridge door buzzer",
+    "light alarm"
+  ],
+  "difficulty": "intermediate",
+  "source": "https://www.vishay.com/docs/84768/tept5600.pdf",
+  "patterns": [],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "For filament-bulb light aimed at the sensor, the buzzer sounds above 5 to 43 lux depending on the sensor, about 15 lux for the typical curve. White LED light needs about three times as much, roughly 14 to 130 lux. It is silent below about 4 lux with the most sensitive sensor. The buzzer takes up to 30 mA and gets at least 4.3 V from a 5 V supply.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Measure the light level that starts the buzzer under white LED room light with more than one sensor.",
+      "Measure the buzzer voltage at a 4.75 V supply. It is calculated as 4.09 V against a 4 V minimum.",
+      "Measure the voltage at the drain of Q1 as the buzzer switches off.",
+      "The buzzer data sheet gives no peak current and no reverse voltage limit.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

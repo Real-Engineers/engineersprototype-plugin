@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "id": "switch-changed",
+  "revision": 1,
+  "title": "Transistor switch",
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "holes": [
+        "C-8"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "step": "place",
+      "dir": "right"
+    },
+    {
+      "id": "R1",
+      "part": "P01",
+      "revision": 2,
+      "holes": [
+        "F-10",
+        "F-14"
+      ],
+      "nets": [
+        "VCC",
+        "LED"
+      ],
+      "step": "place"
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "holes": [
+        "H-14",
+        "H-13"
+      ],
+      "nets": [
+        "LED",
+        "COL"
+      ],
+      "step": "place"
+    },
+    {
+      "id": "Q1",
+      "part": "P35",
+      "revision": 1,
+      "holes": [
+        "J-13",
+        "J-14",
+        "J-15"
+      ],
+      "nets": [
+        "COL",
+        "BASE",
+        "GND"
+      ],
+      "step": "place"
+    },
+    {
+      "id": "SW1",
+      "part": "P36",
+      "revision": 1,
+      "holes": [
+        "F-3"
+      ],
+      "nets": [
+        "VCC",
+        "VCC",
+        "DRIVE",
+        "DRIVE"
+      ],
+      "step": "place",
+      "dir": "right"
+    },
+    {
+      "id": "R2",
+      "part": "P01",
+      "revision": 2,
+      "holes": [
+        "K-8",
+        "K-12"
+      ],
+      "nets": [
+        "DRIVE",
+        "BASE"
+      ],
+      "step": "place"
+    }
+  ],
+  "rails": [
+    {
+      "id": "path0",
+      "net": "VCC",
+      "paths": [
+        [
+          "C-10",
+          "F-10"
+        ],
+        [
+          "E-10",
+          "E-6",
+          "F-6"
+        ]
+      ],
+      "step": "route",
+      "color": "#b84036"
+    },
+    {
+      "id": "path1",
+      "net": "LED",
+      "paths": [
+        [
+          "F-14",
+          "H-14"
+        ]
+      ],
+      "step": "route",
+      "color": "#354963"
+    },
+    {
+      "id": "path2",
+      "net": "GND",
+      "paths": [
+        [
+          "C-8",
+          "B-8",
+          "B-17",
+          "J-17",
+          "J-15"
+        ]
+      ],
+      "step": "route",
+      "color": "#977622"
+    },
+    {
+      "id": "path3",
+      "net": "COL",
+      "paths": [
+        [
+          "H-13",
+          "J-13"
+        ]
+      ],
+      "step": "route",
+      "color": "#007d80"
+    },
+    {
+      "id": "path4",
+      "net": "DRIVE",
+      "paths": [
+        [
+          "H-6",
+          "K-6",
+          "K-8"
+        ]
+      ],
+      "step": "route",
+      "color": "#873c83"
+    },
+    {
+      "id": "path5",
+      "net": "BASE",
+      "paths": [
+        [
+          "K-12",
+          "K-14",
+          "J-14"
+        ]
+      ],
+      "step": "route",
+      "color": "#365bb8"
+    }
+  ],
+  "solder": {
+    "joints": "join"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Transistor switch",
+      "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."
+    },
+    {
+      "id": "place",
+      "phase": "place",
+      "title": "Fit the parts",
+      "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Fit R1 (1 kΩ) at {R1.1} and {R1.2}. LED long leg at {LED1.1}, flat edge at {LED1.2}. Place the 1 kΩ base resistor at {R2.1} and {R2.2}. Face Q1 flat side toward row N, C B E at {Q1.1}, {Q1.2}, {Q1.3}. Fit SW1 at {SW1.1}, {SW1.2}, {SW1.3}, {SW1.4}. Check each row is common and rows join only when pressed."
+    },
+    {
+      "id": "join",
+      "phase": "solder",
+      "title": "Solder each pad",
+      "say": "Make {joints} separate joints. Trim the leads.",
+      "flip": true
+    },
+    {
+      "id": "route",
+      "phase": "solder",
+      "title": "Connect the paths",
+      "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.",
+      "flip": true
+    },
+    {
+      "id": "test",
+      "phase": "check",
+      "title": "Check before power",
+      "say": "Check each path for continuity and rule out a short across J1 before applying 5 V DC."
+    }
+  ]
+}

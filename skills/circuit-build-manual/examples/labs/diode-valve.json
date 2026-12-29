@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "diode-valve",
+  "revision": 1,
+  "title": "Diode valve",
+  "mode": "build",
+  "board": { "id": "T01", "revision": 2 },
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-8"], "nets": ["GND", "VCC"], "step": "place", "dir": "right"},
+    {"id": "R1", "part": "P03", "revision": 2, "holes": ["F-10", "F-14"], "nets": ["VCC", "A"], "step": "place"},
+    {"id": "LED1", "part": "P06", "revision": 2, "holes": ["H-14", "H-13"], "nets": ["A", "K"], "step": "place"},
+    {"id": "D1", "part": "P40", "revision": 1, "holes": ["J-13", "J-17"], "nets": ["K", "GND"], "step": "place"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "VCC", "paths": [["C-10", "F-10"]], "step": "route", "color": "#b84036"},
+    {"id": "path1", "net": "A", "paths": [["F-14", "H-14"]], "step": "route", "color": "#354963"},
+    {"id": "path2", "net": "K", "paths": [["H-13", "J-13"]], "step": "route", "color": "#873c83"},
+    {"id": "path3", "net": "GND", "paths": [["J-17", "N-17", "N-8", "C-8"]], "step": "route", "color": "#977622"}
+  ],
+  "solder": { "joints": "join" },
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "Diode valve", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "place", "phase": "place", "title": "Fit the parts", "say": "Face J1 toward row A. Mark {J1.1} negative and {J1.2} positive. Fit R1 (330 Ω) at {R1.1} and {R1.2}. LED long leg at {LED1.1}, flat edge at {LED1.2}. Fit D1 with the black cathode band toward {D1.2}."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "Check each path for continuity and rule out a short across J1 before applying 5 V DC."}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "Two-player first-press game with transistor lockout",
+  "aliases": [
+    "quiz buzzer",
+    "first press wins",
+    "reaction game",
+    "lockout circuit",
+    "who pressed first"
+  ],
+  "difficulty": "beginner",
+  "source": "https://diotec.com/request/datasheet/2n3904.pdf",
+  "patterns": [
+    {
+      "id": "W02",
+      "revision": 1
+    },
+    {
+      "id": "W03",
+      "revision": 1
+    }
+  ],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "The first button held lights its own LED at about 8 mA and blocks the other. The second player’s transistor then gets about 0.2 V at its base and needs about 0.6 V. With both buttons up both LEDs are dark.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-29",
+    "revision": 1,
+    "scope": [
+      "draft design"
+    ],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Hold either button and press the other at least 50 times. The first lamp must not change.",
+      "Check with both buttons pressed together that exactly one lamp lights.",
+      "Look at the waiting LED in the dark while only the other button is held. It gets about 0.8 V and should show nothing.",
+      "Measure actual leads and drill sizes. Confirm ratings, clearance and routing with an independent reviewer before use."
+    ]
+  }
+}

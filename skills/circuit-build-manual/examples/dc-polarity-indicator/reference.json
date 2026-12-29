@@ -1,0 +1,37 @@
+{
+  "revision": 1,
+  "status": "draft",
+  "family": "indicators",
+  "description": "DC polarity indicator",
+  "aliases": [
+    "polarity tester",
+    "reverse polarity indicator",
+    "supply polarity checker",
+    "which wire is positive"
+  ],
+  "difficulty": "beginner",
+  "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113GD.pdf",
+  "reference": "DSAE9335 V.12B (green) and DSAF0012 V.14A (red), absolute maximum ratings and forward voltage",
+  "patterns": [],
+  "supply": {
+    "volts": 5,
+    "kind": "regulated DC",
+    "positive": "J1.2",
+    "negative": "J1.1"
+  },
+  "expected": "Green only when the supply’s positive lead goes to the plus side, red only when the two leads are swapped. With a 1 kΩ resistor and typical forward voltages the current is about 3 mA at 5 V.",
+  "review": {
+    "preparedBy": "Claude",
+    "date": "2026-12-25",
+    "revision": 1,
+    "scope": ["draft design", "source comparison", "nominal design calculation"],
+    "dimensionsReviewed": null,
+    "circuitReviewed": null,
+    "physicallyTested": null,
+    "open": [
+      "Try both lead orders at 5 V on the bench. Check that the dark LED stays dark and that both colours are easy to see.",
+      "Measure the actual leads and drill sizes and dry-fit the terminal.",
+      "Obtain an independent pin-by-pin circuit and manual review before release."
+    ]
+  }
+}

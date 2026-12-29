@@ -1,0 +1,16 @@
+{
+  "boards": {
+    "T01": { "revision": 1, "cols": 20, "rows": 14, "pitch": 2.54, "widthMM": 60, "heightMM": 40, "style": "green" }
+  },
+  "parts": {
+    "P01": { "description": "1 kΩ resistor", "revision": 1, "type": "res", "value": "1k" },
+    "P02": { "description": "47 kΩ resistor", "revision": 1, "type": "res", "value": "47k" },
+    "P03": { "description": "330 Ω resistor", "revision": 1, "type": "res", "value": "330" },
+    "P04": { "description": "100 nF ceramic", "revision": 1, "type": "cap", "value": "0.1 µF", "span": 1 },
+    "P05": { "description": "10 µF electrolytic", "revision": 1, "type": "ecap", "value": "10 µF", "dia": 5, "height": 11, "span": 1 },
+    "P06": { "description": "Red LED, 5 mm", "revision": 1, "type": "led", "color": "red", "size": 5, "span": 1 },
+    "P07": { "description": "NE555 DIP-8", "revision": 1, "type": "chip", "n": 8, "chipLabel": "NE555", "width": 3 },
+    "P08": { "description": "8-pin DIP socket", "revision": 1, "type": "dip", "n": 8, "socket": true },
+    "P09": { "description": "2-way terminal, 5.08 mm", "revision": 1, "type": "terminal", "n": 2, "names": ["−", "+"] }
+  }
+}

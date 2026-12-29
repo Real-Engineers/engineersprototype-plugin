@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "id": "duty-cycle",
+  "revision": 1,
+  "title": "Timer on and off times",
+  "mode": "build",
+  "board": {
+    "id": "T01",
+    "revision": 2
+  },
+  "supplies": [
+    {
+      "kind": "external",
+      "description": "9 V battery with insulated snap leads",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Soldering iron with stand",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Wire cutters and stripper",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Multimeter with continuity mode",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Small terminal screwdriver",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Electronics solder and tape",
+      "quantity": 1
+    },
+    {
+      "kind": "consumable",
+      "description": "Insulated wire for W1 and bare wire for the solder-side paths",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Desoldering braid or pump",
+      "quantity": 1
+    },
+    {
+      "kind": "tool",
+      "description": "Stopwatch or phone camera",
+      "quantity": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "part": "P01",
+      "revision": 2,
+      "step": "timing",
+      "holes": [
+        "F-14",
+        "F-18"
+      ],
+      "nets": [
+        "VCC",
+        "DISCHARGE"
+      ]
+    },
+    {
+      "id": "R2",
+      "part": "P02",
+      "revision": 2,
+      "step": "timing",
+      "holes": [
+        "H-14",
+        "H-18"
+      ],
+      "nets": [
+        "TIMING",
+        "DISCHARGE"
+      ]
+    },
+    {
+      "id": "R3",
+      "part": "P03",
+      "revision": 2,
+      "step": "lamp",
+      "holes": [
+        "I-4",
+        "I-8"
+      ],
+      "nets": [
+        "LED",
+        "OUT"
+      ]
+    },
+    {
+      "id": "X1",
+      "part": "P08",
+      "revision": 2,
+      "step": "socket",
+      "holes": [
+        "F-9"
+      ],
+      "dir": "down",
+      "nets": [
+        "GND",
+        "TIMING",
+        "OUT",
+        "VCC",
+        null,
+        "TIMING",
+        "DISCHARGE",
+        "VCC"
+      ]
+    },
+    {
+      "id": "C2",
+      "part": "P04",
+      "revision": 2,
+      "step": "caps",
+      "holes": [
+        "D-12",
+        "D-13"
+      ],
+      "nets": [
+        "VCC",
+        "GND"
+      ]
+    },
+    {
+      "id": "C1",
+      "part": "P05",
+      "revision": 2,
+      "step": "caps",
+      "holes": [
+        "J-15",
+        "K-15"
+      ],
+      "nets": [
+        "TIMING",
+        "GND"
+      ]
+    },
+    {
+      "id": "LED1",
+      "part": "P06",
+      "revision": 2,
+      "step": "led",
+      "holes": [
+        "I-3",
+        "H-3"
+      ],
+      "nets": [
+        "LED",
+        "GND"
+      ]
+    },
+    {
+      "id": "J1",
+      "part": "P09",
+      "revision": 2,
+      "step": "terminal",
+      "holes": [
+        "C-3"
+      ],
+      "dir": "right",
+      "nets": [
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "id": "U1",
+      "part": "P07",
+      "revision": 2,
+      "step": "insert",
+      "into": "X1"
+    }
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "step": "wire",
+      "net": "VCC",
+      "path": [
+        "E-6",
+        "E-12"
+      ],
+      "color": "#c43f36"
+    }
+  ],
+  "bridges": [
+    [
+      "I-3",
+      "I-4"
+    ],
+    [
+      "D-12",
+      "E-12"
+    ],
+    [
+      "E-12",
+      "F-12"
+    ]
+  ],
+  "links": [
+    {
+      "path": [
+        "F-14",
+        "F-12"
+      ],
+      "what": "R1 to socket pin 8"
+    },
+    {
+      "path": [
+        "I-8",
+        "H-8",
+        "H-9"
+      ],
+      "what": "R3 to socket pin 3"
+    }
+  ],
+  "rails": [
+    {
+      "id": "positive",
+      "net": "VCC",
+      "step": "power",
+      "color": "#cf413b",
+      "paths": [
+        [
+          "C-5",
+          "E-5",
+          "E-6",
+          "K-6",
+          "K-9",
+          "I-9"
+        ]
+      ]
+    },
+    {
+      "id": "zero",
+      "net": "GND",
+      "step": "ground",
+      "color": "#34465c",
+      "paths": [
+        [
+          "H-3",
+          "B-3",
+          "B-19",
+          "K-19",
+          "K-15"
+        ],
+        [
+          "B-9",
+          "F-9"
+        ],
+        [
+          "B-13",
+          "D-13"
+        ]
+      ]
+    },
+    {
+      "id": "discharge",
+      "net": "DISCHARGE",
+      "step": "signals",
+      "color": "#bd7a23",
+      "paths": [
+        [
+          "F-18",
+          "H-18"
+        ],
+        [
+          "G-12",
+          "G-18"
+        ]
+      ]
+    },
+    {
+      "id": "timingNet",
+      "net": "TIMING",
+      "step": "charge",
+      "color": "#007d80",
+      "paths": [
+        [
+          "G-9",
+          "G-10",
+          "H-10",
+          "H-14",
+          "J-14",
+          "J-15"
+        ]
+      ]
+    }
+  ],
+  "solder": {
+    "joints": "solder",
+    "bridges": "bridge",
+    "folds": "fold"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "phase": "cover",
+      "title": "Timer on and off times",
+      "say": "A 555 timer flashes a red LED. With R1 at 1 kΩ the LED should be lit and dark for about the same time. Tap a part to see its holes.\nDraft for review. Before using a battery, confirm the LED current limit, resistor ratings and polarity. This build has no reverse-polarity protection."
+    },
+    {
+      "id": "board",
+      "phase": "place",
+      "title": "Read the board",
+      "say": "Disconnect the battery. Use isolated pads, 20 columns by 14 rows. Keep the long edge facing you. Count rows A to N from the top and columns from 1 on the left. F-5 means row F, column 5."
+    },
+    {
+      "id": "wire",
+      "phase": "place",
+      "title": "Insulated supply wire",
+      "say": "Cut W1 as shown below. Strip 4 mm at each end and bend both ends down. Lay the insulated section flat on top."
+    },
+    {
+      "id": "timing",
+      "phase": "place",
+      "title": "Timing resistors",
+      "say": "R1 is 1 kΩ, brown-black-red, from {R1.1} to {R1.2}. R2 is 47 kΩ, yellow-violet-orange, from {R2.1} to {R2.2}."
+    },
+    {
+      "id": "lamp",
+      "phase": "place",
+      "title": "LED resistor",
+      "say": "Place R3, 330 Ω with orange-orange-brown bands, from {R3.1} to {R3.2}."
+    },
+    {
+      "id": "socket",
+      "phase": "place",
+      "title": "Eight-pin socket",
+      "say": "Place the socket with its notch toward row A and pin 1 at {X1.1}. Pin 8 goes at {X1.8}. Leave the chip out."
+    },
+    {
+      "id": "caps",
+      "phase": "place",
+      "title": "Two capacitors",
+      "say": "Put the 100 nF ceramic (104) at {C2.1} and {C2.2}, either way. Gently spread the 10 µF capacitor’s 2 mm leads to 2.54 mm without pulling on the base. Put the striped negative lead at {C1.2} and positive at {C1.1}."
+    },
+    {
+      "id": "led",
+      "phase": "place",
+      "title": "Red LED",
+      "say": "Put the long leg at {LED1.1} and the short leg beside the flat edge at {LED1.2}."
+    },
+    {
+      "id": "terminal",
+      "phase": "place",
+      "title": "Battery terminal",
+      "say": "Face the wire openings toward row A. Test the 5.08 mm terminal at {J1.1} and {J1.2}. Stop if the pins do not slide in freely. Mark {J1.1} negative and {J1.2} positive. Leave the battery disconnected. Tape loose parts before flipping."
+    },
+    {
+      "id": "solder",
+      "phase": "solder",
+      "flip": true,
+      "title": "Solder the leads",
+      "say": "Flip over the long edge. Solder each lead to its own pad, {joints} joints in all. Leave R1 and R3 leads long for folding."
+    },
+    {
+      "id": "bridge",
+      "phase": "solder",
+      "flip": true,
+      "title": "Bridge adjacent pads",
+      "say": "Join the {bridges} adjacent pairs listed below. Use a short lead offcut if needed."
+    },
+    {
+      "id": "fold",
+      "phase": "solder",
+      "flip": true,
+      "title": "Fold resistor leads",
+      "say": "Bend the {folds} leads along the indicated routes and solder the ends."
+    },
+    {
+      "id": "power",
+      "phase": "solder",
+      "flip": true,
+      "title": "Positive rail",
+      "say": "Form bare wire along the route below. Solder at the terminal, W1 and pin 4. The other end of W1 feeds pin 8."
+    },
+    {
+      "id": "ground",
+      "phase": "solder",
+      "flip": true,
+      "title": "Ground return",
+      "say": "Run the outside path first. Solder both branches to it, then solder all ground pins along the paths."
+    },
+    {
+      "id": "signals",
+      "phase": "solder",
+      "flip": true,
+      "title": "Discharge connection",
+      "say": "Join the two resistor ends and solder the branch from pin 7 where it meets that wire."
+    },
+    {
+      "id": "charge",
+      "phase": "solder",
+      "flip": true,
+      "title": "Timing connection",
+      "say": "Follow the bends from socket pin 2 through pin 6 and R2 to the positive leg of C1. Keep pin 5 isolated."
+    },
+    {
+      "id": "check",
+      "phase": "check",
+      "flip": true,
+      "title": "Check before power",
+      "say": "Trim loose ends. With no battery or chip, set the meter to continuity. {J1.1} and {J1.2} must not keep beeping. Verify continuity from {J1.1} to {X1.1}, from {J1.2} to both {X1.4} and {X1.8}, and between {X1.2} and {X1.6}. These pairs must not keep beeping: {X1.1} and {X1.2}; {X1.1} and {X1.7}; {X1.2} and {X1.3}; {X1.3} and {X1.4}; {X1.5} and {X1.6}; {X1.6} and {X1.7}; {X1.7} and {X1.8}; {LED1.1} and {LED1.2}. A short chirp while a capacitor charges is normal. Set the meter to ohms. From {J1.2} to {X1.7} the reading should settle near 1 kΩ, which is R1. From {X1.6} to {X1.7} it should settle near 47 kΩ, which is R2. Stop if any check fails."
+    },
+    {
+      "id": "insert",
+      "phase": "finish",
+      "title": "Insert the NE555",
+      "say": "With power off, match the chip and socket notches. Put pin 1 at {X1.1}. Clamp the battery clip’s black lead at {J1.1} and red lead at {J1.2}. Check the LED, capacitor and lead polarity again. Attach the 9 V battery last. Expect the LED lit for about a third of a second and dark for about a third of a second in each cycle. The first lit period after power-on is longer. Disconnect if the LED stays lit or dark for more than 5 seconds, or anything heats up."
+    }
+  ]
+}

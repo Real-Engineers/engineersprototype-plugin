@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "relay-driver-changed",
+  "revision": 1,
+  "title": "Relay driver",
+  "mode": "build",
+  "board": { "id": "T01", "revision": 2 },
+  "supplies": [
+    {"kind": "external", "description": "5 V regulated DC supply", "quantity": 1},
+    {"kind": "tool", "description": "Multimeter", "quantity": 1},
+    {"kind": "tool", "description": "Soldering iron with stand", "quantity": 1},
+    {"kind": "consumable", "description": "Solder and bare wire", "quantity": 1},
+    {"kind": "tool", "description": "Wire cutters", "quantity": 1},
+    {"kind": "tool", "description": "Small screwdriver", "quantity": 1}
+  ],
+  "parts": [
+    {"id": "J1", "part": "P09", "revision": 2, "holes": ["C-3"], "dir": "right", "nets": ["GND", "VCC"], "step": "supply"},
+    {"id": "R1", "part": "P45", "revision": 1, "holes": ["E-10", "E-6"], "nets": ["BUTTON", "BASE"], "step": "small"},
+    {"id": "D1", "part": "P40", "revision": 1, "holes": ["G-11", "C-11"], "nets": ["COIL", "VCC"], "step": "small"},
+    {"id": "R2", "part": "P03", "revision": 2, "holes": ["J-11", "J-7"], "nets": ["LAMP", "LED"], "step": "small"},
+    {"id": "SW1", "part": "P36", "revision": 1, "holes": ["B-7"], "dir": "right", "nets": ["VCC", "VCC", "BUTTON", "BUTTON"], "step": "switching"},
+    {"id": "Q1", "part": "P53", "revision": 1, "holes": ["G-5", "G-6", "G-7"], "nets": ["GND", "BASE", "COIL"], "step": "switching"},
+    {"id": "K1", "part": "P52", "revision": 1, "holes": ["C-12"], "dir": "down", "nets": ["VCC", "VCC", null, "LAMP", null, null, null, "COIL"], "step": "relay"},
+    {"id": "LED1", "part": "P37", "revision": 1, "holes": ["J-6", "J-5"], "nets": ["LED", "GND"], "step": "led"}
+  ],
+  "rails": [
+    {"id": "path0", "net": "GND", "paths": [["C-3", "G-3", "G-5"], ["G-5", "J-5"]], "step": "route", "color": "#977622"},
+    {"id": "path1", "net": "VCC", "paths": [["F-12", "C-12"], ["C-12", "C-11"], ["C-11", "C-10", "B-10"], ["B-10", "B-7"], ["B-7", "C-7", "C-5"]], "step": "route", "color": "#b84036"},
+    {"id": "path2", "net": "BUTTON", "paths": [["D-10", "E-10"], ["D-10", "D-7"]], "step": "route", "color": "#007d80"},
+    {"id": "path3", "net": "BASE", "paths": [["G-6", "E-6"]], "step": "route", "color": "#354963"},
+    {"id": "path4", "net": "COIL", "paths": [["C-15", "C-14", "G-14", "G-11"], ["G-11", "G-7"]], "step": "route", "color": "#873c83"},
+    {"id": "path5", "net": "LAMP", "paths": [["J-11", "J-12"]], "step": "route", "color": "#2f6f4e"},
+    {"id": "path6", "net": "LED", "paths": [["J-6", "J-7"]], "step": "route", "color": "#bd7a23"}
+  ],
+  "solder": { "joints": "join" },
+  "steps": [
+    {"id": "cover", "phase": "cover", "title": "Relay driver", "say": "Draft. Disconnect power. Count rows A to N from the top and columns 1 to 20 from the left."},
+    {"id": "supply", "phase": "place", "title": "Screw terminal", "say": "Face J1 toward row A. Fit it at {J1.1} and {J1.2}. Mark {J1.1} negative and {J1.2} positive."},
+    {"id": "small", "phase": "place", "title": "Resistors and diode", "say": "Fit R1, 100 kΩ (brown-black-yellow), at {R1.1} and {R1.2}. Fit R2, 330 Ω (orange-orange-brown), at {R2.1} and {R2.2}. Fit D1 with its plain end at {D1.1} and its black band at {D1.2}. The band must face the positive side. Backwards, the diode shorts the supply when you press the button."},
+    {"id": "switching", "phase": "place", "title": "Button and transistor", "say": "Fit SW1 at {SW1.1}, {SW1.2}, {SW1.3} and {SW1.4}. Check that the first two holes join only the last two when pressed. Fit Q1 with emitter at {Q1.1}, base at {Q1.2} and collector at {Q1.3}. With its flat side facing you and leads down, a PN2222A reads emitter, base, collector from left to right. That is the reverse of a BC547."},
+    {"id": "relay", "phase": "place", "title": "Relay", "say": "Fit K1 with its marked end at {K1.1} and {K1.8}. Those two pins are the coil. The common contact is at {K1.2} and the contact that closes is at {K1.4}. Press it in evenly."},
+    {"id": "led", "phase": "place", "title": "Green LED", "say": "Put the long leg at {LED1.1} and the flat edge at {LED1.2}."},
+    {"id": "join", "phase": "solder", "title": "Solder each pad", "say": "Make {joints} separate joints. Trim the leads.", "flip": true},
+    {"id": "route", "phase": "solder", "title": "Connect the paths", "say": "Run bare wire along each path. Solder at pins and branch points. Keep paths separate.", "flip": true},
+    {"id": "test", "phase": "check", "title": "Check before power", "say": "With no power, check each path for continuity. From {K1.1} to {K1.8} the meter should read about 50 Ω. A reading under 1 Ω means a short. Look at D1: its black band must be at {D1.2}. A meter cannot confirm that here, because the coil is across it. Rule out a short across J1. Then apply 5 V DC from a supply that can give at least 150 mA."}
+  ]
+}
